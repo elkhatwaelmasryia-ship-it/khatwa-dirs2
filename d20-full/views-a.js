@@ -24,19 +24,23 @@ function pcard(o){
       '<div class="cover" style="position:absolute;inset:0;border-radius:0">' + art(o.art) +
         '<div class="ct" style="padding:11px"><div class="top">' + (o.pill ? '<span class="pill">' + o.pill + '</span>' : '') + '</div><div class="btm"></div></div>' +
       '</div>' +
-      '<span class="pcard-tag">' + o.tag + '</span>' +
+      (o.tag ? '<span class="pcard-tag">' + o.tag + '</span>' : '') +
       (o.badge ? '<span class="pcard-badge">' + o.badge + '</span>' : '') +
     '</div>' +
     '<div class="pcard-body">' +
-      '<div class="inline" style="justify-content:space-between;align-items:flex-start;gap:9px">' +
+      '<div class="pcard-head">' +
         '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
           (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') + '</div>' +
-        '<div class="pcard-price"><b class="num">' + o.price + '</b>' + (o.unit === '' ? '' : '<span>' + (o.unit || 'ج.م') + '</span>') + '</div>' +
+        (o.link ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>' : '') +
       '</div>' +
       (o.resume || '') +
-      '<div class="inline" style="justify-content:space-between;margin-top:10px">' +
-        '<span class="pcard-chip">' + o.chip + '</span>' +
-        (o.link ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>' : '') +
+      '<div class="pcard-foot">' +
+        (o.chip ? '<span class="pcard-chip">' + o.chip + '</span>' : '<span class="pcard-chip empty"></span>') +
+        '<div class="pcard-price">' +
+          (o.unit === '' ? '' : '<span class="pcard-unit">' + (o.unit || 'ج.م') + '</span>') +
+          '<b class="num">' + o.price + '</b>' +
+          (o.old ? '<span class="pcard-old"><span>بدل</span> <s class="num">' + o.old + '</s></span>' : '') +
+        '</div>' +
       '</div>' +
       '<button class="pcard-cta" ' + (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"') + '>' + o.cta + '</button>' +
     '</div>' +
@@ -68,12 +72,11 @@ function pkgCard(p, opts){
   opts = opts || {};
   return pcard({
     art: 'hex',
-    pill: p.courses + ' كورسات',
-    tag: 'باقة',
     title: p.title,
     sub: p.sub,
     price: p.price.toLocaleString('en-US'),
-    chip: p.courses + ' كورسات · ' + p.hours + ' ساعة',
+    old: p.old ? p.old.toLocaleString('en-US') : '',
+    chip: '',
     link: 'تفاصيل', linkAct: 'pkgInfo', linkV: p.id,
     cta: 'اشترك في الباقة',
     ctaAct: 'payPkg', ctaV: p.id,
