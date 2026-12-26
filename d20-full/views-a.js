@@ -27,18 +27,20 @@ function pcard(o){
   const link = o.link
     ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>'
     : '';
-  return '<div class="pcard"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
+  return '<div class="pcard' + (o.pkg ? ' pkg' : '') + '"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
     '<div class="pcard-img">' +
       '<div class="cover" style="position:absolute;inset:0;border-radius:0">' + art(o.art) +
         '<div class="ct" style="padding:11px"><div class="top">' + (o.pill ? '<span class="pill">' + o.pill + '</span>' : '') + '</div><div class="btm"></div></div>' +
       '</div>' +
       (o.tag ? '<span class="pcard-tag">' + o.tag + '</span>' : '') +
       (o.badge ? '<span class="pcard-badge">' + o.badge + '</span>' : '') +
+      (o.rate ? '<span class="pcard-rate-chip">' + solid('star', 11) + '<b class="num">' + o.rate + '</b></span>' : '') +
     '</div>' +
     '<div class="pcard-body">' +
       '<div class="pcard-head">' +
         '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
           (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') +
+          (o.under ? '<div class="pcard-under">' + o.under + '</div>' : '') +
           (o.meta ? '<div class="pcard-meta">' + o.meta + '</div>' : '') + '</div>' +
         '<div class="pcard-side">' + price + (o.linkInline ? '' : link) + '</div>' +
       '</div>' +
@@ -70,20 +72,15 @@ function courseCard(c, opts){
 }
 function pkgCard(p, opts){
   opts = opts || {};
-  const meta =
-    '<span class="pcard-rate">' + solid('star', 13) + '<b class="num">' + (p.rating || '4.8') + '</b><span>من 5</span></span>' +
-    '<button class="pcard-link" data-act="pkgInfo" data-v="' + p.id + '">تفاصيل</button>';
   return pcard({
+    pkg: true,
     art: 'hex',
     title: p.title,
-    sub: '',
-    meta: meta,
-    linkInline: true,
+    under: '<button class="pcard-link" data-act="pkgInfo" data-v="' + p.id + '">تفاصيل</button>',
+    rate: p.rating || '4.8',
     price: p.price.toLocaleString('en-US'),
-    link: 'تفاصيل', linkAct: 'pkgInfo', linkV: p.id,
     cta: 'اشترك في الباقة',
     ctaAct: 'payPkg', ctaV: p.id,
-    go: '',
     badge: p.featured ? 'الأكثر توفيراً' : ''
   });
 }
