@@ -4,7 +4,7 @@ const V = {};
 /* ---------- شاشة الترحيب ---------- */
 V.splash = function(){
   return '<div class="splash">' +
-    '<div class="plate"><img src="logo.png" alt="الخطوة أكاديمي"></div>' +
+    '<img class="logo-hero" src="logo.png" alt="الخطوة أكاديمي">' +
     '<h1>كل خطوة بتبني مستقبلك</h1>' +
     '<p>منصة الخطوة أكاديمي — كورسات الثانوية العامة مع نخبة المدرسين، ومتابعة حقيقية لتقدّمك.</p>' +
     '<div class="load"><i></i></div>' +
@@ -17,7 +17,7 @@ V.splash = function(){
 V.login = function(){
   return '<div class="screen tight">' +
     '<div class="auth-head">' +
-      '<div class="plate"><img src="logo.png" alt="الخطوة أكاديمي"></div>' +
+      '<img class="logo-head" src="logo.png" alt="الخطوة أكاديمي">' +
       '<h2 style="margin:0 0 4px;font-size:17px">أهلاً بيك تاني</h2>' +
       '<p class="small muted" style="margin:0">ادخل رقمك وكلمة السر وابدأ من حيث ما سبت</p>' +
     '</div>' +
@@ -265,7 +265,7 @@ V.home = function(){
     '</div>' +
 
     '<div class="foot">' +
-      '<div class="logo-tile"><img src="logo.png" alt="الخطوة أكاديمي"></div>' +
+      '<img class="logo-foot" src="logo.png" alt="الخطوة أكاديمي">' +
       '<div class="grow"><b>الخطوة أكاديمي</b><div class="tiny">منصة تعليمية · جميع الحقوق محفوظة 2026</div></div>' +
     '</div>' +
   '</div>';

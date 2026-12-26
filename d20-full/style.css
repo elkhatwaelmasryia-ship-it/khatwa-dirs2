@@ -400,12 +400,18 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:32px 26px 40px;gap:18px;text-align:center;
 }
-.splash .plate{
-  background:#fff;border-radius:26px;padding:18px 20px;box-shadow:var(--out-lg);
-  display:flex;align-items:center;justify-content:center;
+/* اللوجو من غير أي خلفية — طاير */
+.logo-hero{
+  width:216px;height:auto;display:block;
+  filter:drop-shadow(0 20px 26px rgba(8,42,88,.22)) drop-shadow(0 4px 8px rgba(8,42,88,.10));
+  animation:floaty 6s ease-in-out infinite;
+  will-change:transform;
 }
-.splash .plate img{width:200px;height:auto}
-[data-theme="dark"] .splash .plate{background:#f6f7fa}
+@keyframes floaty{
+  0%,100%{transform:translateY(0) rotate(-1.4deg)}
+  50%{transform:translateY(-10px) rotate(1.4deg)}
+}
+@media (prefers-reduced-motion:reduce){.logo-hero,.logo-head,.logo-foot,.ava.logo,.promo .ava.ai{animation:none!important}}
 .splash h1{margin:6px 0 0;font-size:19px;font-weight:700;letter-spacing:-.3px}
 .splash p{margin:0;font-size:12.5px;color:var(--ink-2);max-width:260px}
 .splash .load{width:120px;height:5px;border-radius:4px;background:var(--grad-soft);box-shadow:var(--in-sm);overflow:hidden;margin-top:6px}
@@ -414,11 +420,15 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 
 /* ---------- Auth ---------- */
 .auth-head{padding:26px 2px 18px;text-align:center}
-.auth-head .plate{
-  background:#fff;border-radius:22px;padding:12px 16px;box-shadow:var(--out-lg);display:inline-flex;margin-bottom:14px;
+.logo-head{
+  display:block;margin:0 auto 14px;width:136px;height:auto;
+  filter:drop-shadow(0 14px 18px rgba(8,42,88,.18)) drop-shadow(0 3px 6px rgba(8,42,88,.10));
+  animation:floaty 6.6s ease-in-out infinite;
 }
-.auth-head .plate img{height:44px;width:auto}
-[data-theme="dark"] .auth-head .plate{background:#f6f7fa}
+.logo-foot{
+  width:64px;height:auto;flex:0 0 auto;
+  filter:drop-shadow(0 8px 12px rgba(8,42,88,.16));
+}
 .role{
   display:flex;align-items:center;gap:12px;padding:13px;border-radius:16px;
   background:var(--grad);box-shadow:var(--out-sm);margin-bottom:10px;
@@ -711,8 +721,8 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   position:absolute;inset-inline-end:-34px;top:-46px;width:132px;height:132px;border-radius:50%;
   background:radial-gradient(circle, rgba(77,115,150,.16), rgba(255,255,255,0) 70%);
 }
-.promo .ava.ai{background:#fff;box-shadow:var(--out-sm);width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
-.promo .ava.ai img{height:32px;width:auto}
+.promo .ava.ai{background:transparent;box-shadow:none;width:46px;height:46px;border-radius:0;display:grid;place-items:center;animation:floaty 6.8s ease-in-out infinite}
+.promo .ava.ai img{height:40px;width:auto;filter:drop-shadow(0 9px 12px rgba(8,42,88,.24))}
 .promo .grow{flex:1;min-width:0;position:relative}
 .promo b{font-size:12.5px;display:block}
 .promo .tiny{display:block;margin-top:2px}
@@ -748,5 +758,12 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 
 
 /* ---------- أفاتار اللوجو ---------- */
-.ava.logo{background:#fff;overflow:hidden;padding:0;box-shadow:var(--out-sm)}
-.ava.logo img{width:100%;height:100%;object-fit:contain;transform:scale(.94)}
+.ava.logo{background:transparent;box-shadow:none;overflow:visible;padding:0;animation:floaty 6.4s ease-in-out infinite}
+.ava.logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 9px 12px rgba(8,42,88,.26))}
+/* على الكروت الغامقة اللوجو بيتنوّر عشان يبان طاير */
+.card.gloss .ava.logo img{filter:drop-shadow(0 0 12px rgba(255,255,255,.5)) drop-shadow(0 10px 16px rgba(0,0,0,.4))}
+
+
+/* ---------- لوجو الحساب طاير فوق الكارت ---------- */
+.acct-logo{display:flex;justify-content:center;padding:2px 0 10px}
+.ava.logo.xl{width:72px;height:72px}

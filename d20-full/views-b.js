@@ -239,11 +239,11 @@ V.account = function(){
     ['headset', 'الدعم الفني', 'من 9ص لـ 11م', 'support']
   ];
   return '<div class="screen tight">' +
+    '<div class="acct-logo"><span class="ava logo xl"><img src="logo-circle.png" alt="الخطوة أكاديمي"></span></div>' +
     '<div class="card gloss" style="padding:18px 18px 20px;overflow:hidden">' +
       '<div style="position:absolute;inset-inline-end:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)"></div>' +
       '<div style="position:absolute;inset-inline-start:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%)"></div>' +
       '<div class="row" style="position:relative">' +
-        '<span class="ava lg logo" style="box-shadow:0 10px 22px -12px rgba(0,0,0,.6)"><img src="logo-circle.png" alt=""></span>' +
         '<div class="grow"><b style="font-size:16px">' + u.name + '</b>' +
           '<div class="tiny" style="margin-top:2px">' + u.grade + '</div>' +
           '<div class="tiny">' + u.track + '</div></div>' +
