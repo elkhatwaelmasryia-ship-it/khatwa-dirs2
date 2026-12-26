@@ -126,7 +126,7 @@ V.packages = function(){
   const feat = DB.packages.filter(p => p.featured)[0];
   const rest = DB.packages.filter(p => !p.featured);
   return '<div class="screen tight">' +
-    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><span class="tiny">توفير لحد ٨٠٠ ج.م</span></div>' +
+    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><span class="tiny">اختار اللي يناسبك</span></div>' +
     pkgCard(feat) +
     '<div class="sec" style="margin-top:16px">' +
       '<div class="sec-head"><h2>باقات تانية</h2><span class="tiny">تقدر ترقّي في أي وقت</span></div>' +

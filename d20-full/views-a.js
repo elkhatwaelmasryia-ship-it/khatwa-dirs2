@@ -19,6 +19,14 @@ function resumeTick(c){
   return '<button class="resume-tick" data-act="toggleResume" aria-label="كمّل من حيث وقفت">' + icon('chev', 12) + '</button>';
 }
 function pcard(o){
+  const price =
+    '<div class="pcard-price">' +
+      '<b class="num">' + o.price + '</b>' +
+      (o.unit === '' ? '' : '<span class="pcard-unit">' + (o.unit || 'ج.م') + '</span>') +
+    '</div>';
+  const link = o.link
+    ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>'
+    : '';
   return '<div class="pcard"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
     '<div class="pcard-img">' +
       '<div class="cover" style="position:absolute;inset:0;border-radius:0">' + art(o.art) +
@@ -31,19 +39,11 @@ function pcard(o){
       '<div class="pcard-head">' +
         '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
           (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') + '</div>' +
-        (o.link ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>' : '') +
+        '<div class="pcard-side">' + price + link + '</div>' +
       '</div>' +
       (o.resume || '') +
-      '<div class="pcard-foot">' +
-        (o.chip ? '<span class="pcard-chip">' + o.chip + '</span>' : '<span class="pcard-chip empty"></span>') +
-        '<div class="pcard-price">' +
-          (o.unit === '' ? '' : '<span class="pcard-unit">' + (o.unit || 'ج.م') + '</span>') +
-          '<b class="num">' + o.price + '</b>' +
-          (o.old ? '<span class="pcard-old"><span>بدل</span> <s class="num">' + o.old + '</s></span>' : '') +
-        '</div>' +
-      '</div>' +
-      '<button class="pcard-cta" ' + (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"') + '>' + o.cta + '</button>' +
     '</div>' +
+    '<button class="pcard-cta" ' + (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"') + '>' + o.cta + '</button>' +
   '</div>';
 }
 function courseCard(c, opts){
@@ -56,10 +56,9 @@ function courseCard(c, opts){
     pill: c.subject,
     tag: en ? 'كورسك' : 'كورس',
     title: c.title.split('—')[0].trim(),
-    sub: c.teacher,
+    sub: c.teacher + ' · ' + c.lessons + ' درس',
     price: en ? prog + '%' : c.price.toLocaleString('en-US'),
     unit: en ? '' : 'ج.م',
-    chip: c.lessons + ' درس',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     resume: (opts.resume && en) ? resumeChip(c) : '',
     tick: (opts.resume && en) ? resumeTick(c) : '',
@@ -75,8 +74,6 @@ function pkgCard(p, opts){
     title: p.title,
     sub: p.sub,
     price: p.price.toLocaleString('en-US'),
-    old: p.old ? p.old.toLocaleString('en-US') : '',
-    chip: '',
     link: 'تفاصيل', linkAct: 'pkgInfo', linkV: p.id,
     cta: 'اشترك في الباقة',
     ctaAct: 'payPkg', ctaV: p.id,
@@ -90,7 +87,7 @@ function liveCard(l){
     '<div class="grow">' +
       '<div class="inline" style="gap:6px"><span class="live-dot"></span><span class="live-k">مباشر</span><span class="tiny">' + l.at + '</span></div>' +
       '<b style="font-size:12.5px;display:block;margin-top:4px;line-height:1.5">' + l.title + '</b>' +
-      '<div class="tiny">' + l.teacher + ' · ' + l.subject + ' · <span class="num">' + l.viewers + '</span> متفرج</div>' +
+      '<div class="tiny">' + l.teacher + ' · ' + l.subject + '</div>' +
     '</div>' +
     '<span class="live-go">' + icon('play', 14) + '</span>' +
   '</div>';

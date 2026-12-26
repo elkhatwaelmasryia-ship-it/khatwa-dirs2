@@ -196,8 +196,8 @@ const ACT = {
       '<p class="small muted" style="margin:0 0 12px">' + p.sub + ' · ' + p.courses + ' كورسات · ' + p.hours + ' ساعة</p>' +
       '<div class="stack">' + p.items.map(i => '<div class="inline small" style="gap:8px">' + icon('check', 14) + '<span>' + i + '</span></div>').join('') + '</div>' +
       '<div class="inline" style="justify-content:space-between;margin-top:14px">' +
-        '<span class="price-line"><b style="font-size:20px">' + money(p.price) + '</b><span class="old">' + p.old + ' ج.م</span></span>' +
-        '<span class="badge ok">توفير ' + p.save + ' ج.م</span></div>' +
+        '<span class="price-line"><b style="font-size:20px">' + money(p.price) + '</b></span>' +
+        '<span class="tiny">' + p.courses + ' كورسات · ' + p.hours + ' ساعة</span></div>' +
       '<button class="btn primary block" style="margin-top:14px" data-act="payPkg" data-v="' + p.id + '">اشترك في الباقة</button>');
   },
   setTheme(v){
@@ -254,7 +254,6 @@ const ACT = {
     paySheet({
       title: p.title, sub: p.sub + ' · ' + p.courses + ' كورس', id: id, amount: p.price, confirmAct: 'confirmPkg',
       rows: '<div class="kv"><span>سعر الباقة</span><b>' + money(p.price) + '</b></div>' +
-            '<div class="kv"><span>بدل ' + p.old + ' ج.م</span><b style="color:var(--good)">توفير ' + p.save + ' ج.م</b></div>' +
             '<div class="kv"><span>الإجمالي</span><b>' + money(p.price) + '</b></div>'
     });
   },
