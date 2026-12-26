@@ -158,7 +158,7 @@ main{flex:1;padding:0 0 118px}
 .sec{margin:22px 0 0}
 .sec:first-child{margin-top:4px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:11px}
-.sec-head h2{font-size:15px;font-weight:700;margin:0;letter-spacing:-.15px}
+.sec-head h2{font-size:15px;font-weight:700;margin:0;letter-spacing:-.15px;display:flex;align-items:center;gap:1px}
 .sec-head a,.sec-head button{font-size:11.5px;color:var(--accent);font-weight:600;display:inline-flex;align-items:center;gap:4px}
 .muted{color:var(--ink-2)}
 .small{font-size:11.5px}
@@ -767,3 +767,76 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 /* ---------- لوجو الحساب طاير فوق الكارت ---------- */
 .acct-logo{display:flex;justify-content:center;padding:2px 0 10px}
 .ava.logo.xl{width:72px;height:72px}
+
+
+/* ---------- كروت الصور (مقاس وشكل المرجع) ---------- */
+.pcard{background:var(--grad);border-radius:20px;box-shadow:var(--out);overflow:hidden;margin-bottom:13px;position:relative}
+.pcard-img{position:relative;aspect-ratio:16/10;background:var(--grad-hero);border-radius:20px 20px 0 0;overflow:visible}
+.pcard-tag{
+  position:absolute;bottom:-11px;right:14px;left:auto;z-index:4;
+  background:#fff;color:var(--ink);font-size:10.5px;font-weight:700;
+  padding:5px 12px;border-radius:9px;box-shadow:0 8px 16px -9px rgba(8,20,40,.5);
+}
+.pcard-badge{
+  position:absolute;top:10px;inset-inline-end:10px;z-index:4;
+  font-size:9.5px;font-weight:700;color:#fff;background:rgba(6,20,40,.42);
+  backdrop-filter:blur(6px);padding:4px 9px;border-radius:8px;border:1px solid rgba(255,255,255,.18);
+}
+.pcard-body{padding:17px 14px 14px}
+.pcard-title{font-size:14.5px;font-weight:700;display:block;line-height:1.45;letter-spacing:-.2px}
+.pcard-sub{font-size:11px;color:var(--ink-2);margin-top:3px}
+.pcard-price{text-align:end;line-height:1.05;flex:0 0 auto}
+.pcard-price b{display:block;font-size:25px;font-weight:800;color:var(--accent);letter-spacing:-1.2px}
+.pcard-price span{font-size:10px;color:var(--ink-3);font-weight:600}
+.pcard-chip{font-size:10.5px;font-weight:700;color:var(--accent);background:rgba(8,73,154,.09);padding:5px 10px;border-radius:8px;white-space:nowrap}
+.pcard-link{font-size:11.5px;font-weight:700;color:var(--accent)}
+.pcard-cta{
+  position:relative;overflow:hidden;width:100%;height:44px;margin-top:11px;border-radius:13px;
+  background:var(--grad-accent);color:#f5f9fd;font-size:13px;font-weight:700;letter-spacing:-.1px;
+  box-shadow:var(--out-sm), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.pcard-cta::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.44),rgba(255,255,255,.1) 42%,rgba(255,255,255,0));
+}
+.pcard-cta:active{transform:scale(.99)}
+.hscroll .pcard{width:250px;flex:0 0 auto;margin-bottom:2px}
+.hscroll .pcard .pcard-title{font-size:13px}
+.hscroll .pcard .pcard-price b{font-size:21px}
+.hscroll .pcard .pcard-body{padding:16px 12px 12px}
+.hscroll .pcard .pcard-cta{height:41px;font-size:12px}
+
+/* ---------- كمّل من حيث وقفت (سهم صغير) ---------- */
+.resume{display:flex;align-items:center;gap:6px;margin-top:9px}
+.resume-go{
+  display:inline-flex;align-items:center;gap:5px;height:27px;padding:0 10px;border-radius:9px;
+  font-size:10.5px;font-weight:700;color:var(--accent);
+  background:rgba(8,73,154,.08);box-shadow:inset 0 0 0 1px rgba(8,73,154,.14);
+}
+.resume-arrow{
+  width:27px;height:27px;border-radius:9px;display:grid;place-items:center;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-3);
+}
+.resume-arrow:active{box-shadow:var(--in-sm);color:var(--accent)}
+.resume.mini .resume-arrow{color:var(--accent);animation:bob 2.4s var(--tap) infinite}
+@keyframes bob{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+
+/* ---------- لايف ---------- */
+.livecard{
+  display:flex;align-items:center;gap:11px;padding:9px;border-radius:16px;
+  background:var(--grad);box-shadow:var(--out-sm);margin-bottom:10px;
+}
+.livecard-thumb{position:relative;width:92px;height:70px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:var(--grad-hero);color:#cfe0f2}
+.livecard-thumb .art{position:absolute;inset:-6%;width:112%;height:112%;opacity:.5}
+.live-dot{width:7px;height:7px;border-radius:50%;background:#d2413a;box-shadow:0 0 0 3px rgba(210,65,58,.16);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
+.live-k{font-size:9.5px;font-weight:800;color:#d2413a}
+.live-go{
+  width:32px;height:32px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--grad-accent);color:#f5f9fd;
+  box-shadow:var(--out-sm), inset 0 1px 0 rgba(255,255,255,.4);
+}
+
+/* ---------- إيموجي العناوين ---------- */
+.emj{width:15px;height:15px;margin-inline-end:5px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
+.emj svg{width:100%;height:100%;display:block}

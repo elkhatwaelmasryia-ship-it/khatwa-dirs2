@@ -173,6 +173,11 @@ const DB = {
     { id: 'heba', name: 'أ. هبة كمال', subject: 'لغة عربية', courses: 3, students: '7,100', rating: 4.6, bio: 'معلمة لغة عربية للثانوية، متخصصة في النحو والبلاغة بأسلوب مبسط.', initials: 'هك' }
   ],
 
+  live: [
+    { id: 'lv1', title: 'مراجعة لايف — الحركة الدورانية', teacher: 'د. أحمد الشريف', subject: 'فيزياء', viewers: 240, at: 'بدأ من ١٢ دقيقة', course: 'phys3', art: 'orbit' },
+    { id: 'lv2', title: 'حل امتحان شامل — الكيمياء العضوية', teacher: 'د. منى السيد', subject: 'كيمياء', viewers: 168, at: 'بدأ من ٤٠ دقيقة', course: 'chem3', art: 'hex' }
+  ],
+
   packages: [
     { id: 'sci', title: 'باقة العلوم', sub: 'فيزياء + كيمياء + أحياء', price: 2100, old: 2550, save: 450, courses: 3, hours: 37, featured: true,
       items: ['الكورسات الثلاثة كاملة', 'بنك أسئلة على كل باب', 'مراجعات نهائية مباشرة', 'ملخصات PDF قابلة للتحميل'] },

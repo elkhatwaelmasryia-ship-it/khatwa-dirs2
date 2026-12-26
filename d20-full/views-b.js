@@ -126,36 +126,13 @@ V.packages = function(){
   const feat = DB.packages.filter(p => p.featured)[0];
   const rest = DB.packages.filter(p => !p.featured);
   return '<div class="screen tight">' +
-    '<div class="card gloss" style="padding:16px">' +
-      '<div class="inline" style="justify-content:space-between"><span class="badge" style="background:rgba(255,255,255,.18);box-shadow:none;color:#eef5fb">الأكثر توفيراً</span><span class="tiny">' + feat.courses + ' كورسات</span></div>' +
-      '<h3 style="margin:12px 0 2px;font-size:17px">' + feat.title + '</h3>' +
-      '<p class="small" style="margin:0 0 12px;opacity:.82">' + feat.sub + ' · ' + feat.hours + ' ساعة محتوى</p>' +
-      '<div class="price-line"><span style="font-size:24px;font-weight:700;letter-spacing:-.8px">' + money(feat.price) + '</span></div>' +
-      '<div class="price-line" style="margin-top:2px">' +
-        '<span class="old" style="opacity:.85">بدل ' + feat.old + ' ج.م</span>' +
-        '<span class="badge" style="background:rgba(255,255,255,.18);box-shadow:none;color:#eef5fb">توفير ' + feat.save + ' ج.م</span>' +
-      '</div>' +
-      '<div class="stack" style="margin-top:14px">' +
-        feat.items.map(i => '<div class="inline small" style="gap:8px;opacity:.94">' + icon('check', 14) + '<span>' + i + '</span></div>').join('') +
-      '</div>' +
-      '<button class="btn block" style="margin-top:15px;background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)" data-act="payPkg" data-v="' + feat.id + '">اشترك في الباقة</button>' +
-    '</div>' +
-
-    '<div class="sec">' +
+    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><span class="tiny">توفير لحد ٨٠٠ ج.م</span></div>' +
+    pkgCard(feat) +
+    '<div class="sec" style="margin-top:16px">' +
       '<div class="sec-head"><h2>باقات تانية</h2><span class="tiny">تقدر ترقّي في أي وقت</span></div>' +
-      rest.map(p =>
-        '<div class="card" style="padding:14px;margin-bottom:11px">' +
-          '<div class="inline" style="justify-content:space-between"><b style="font-size:13.5px">' + p.title + '</b><span class="badge">' + p.courses + ' كورس</span></div>' +
-          '<p class="tiny" style="margin:3px 0 10px">' + p.sub + ' · ' + p.hours + ' ساعة</p>' +
-          '<div class="inline" style="justify-content:space-between">' +
-            '<div class="price-line"><b style="font-size:14px">' + money(p.price) + '</b><span class="old">' + p.old + ' ج.م</span></div>' +
-            '<button class="btn sm" data-act="payPkg" data-v="' + p.id + '">اشترك</button>' +
-          '</div>' +
-        '</div>'
-      ).join('') +
+      rest.map(p => pkgCard(p)).join('') +
     '</div>' +
-
-    '<div class="card press" style="padding:14px;margin-top:6px">' +
+    '<div class="card press" style="padding:14px;margin-top:2px">' +
       '<div class="inline" style="gap:10px">' + icon('question', 18) + '<span class="small muted">الباقة بتفتح الكورسات كلها مرة واحدة، وبتفضل معاك لحد نهاية العام الدراسي.</span></div>' +
     '</div>' +
   '</div>';

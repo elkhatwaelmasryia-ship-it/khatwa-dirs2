@@ -13,7 +13,8 @@ const S = {
   typing: false,
   payMethod: 0,
   rate: 0,
-  lessonTab: 'files'
+  lessonTab: 'files',
+  resumeHidden: false
 };
 
 function load(){
@@ -183,6 +184,22 @@ function paySheet(opts){
 /* ---------- Actions ---------- */
 const ACT = {
   soon: () => toast('قريبًا على المنصة'),
+  toggleResume(){
+    S.resumeHidden = !S.resumeHidden;
+    save();
+    render();
+  },
+  pkgInfo(id){
+    const p = DB.packages.filter(x => x.id === id)[0];
+    if(!p) return;
+    openSheet('<h3>' + p.title + '</h3>' +
+      '<p class="small muted" style="margin:0 0 12px">' + p.sub + ' · ' + p.courses + ' كورسات · ' + p.hours + ' ساعة</p>' +
+      '<div class="stack">' + p.items.map(i => '<div class="inline small" style="gap:8px">' + icon('check', 14) + '<span>' + i + '</span></div>').join('') + '</div>' +
+      '<div class="inline" style="justify-content:space-between;margin-top:14px">' +
+        '<span class="price-line"><b style="font-size:20px">' + money(p.price) + '</b><span class="old">' + p.old + ' ج.م</span></span>' +
+        '<span class="badge ok">توفير ' + p.save + ' ج.م</span></div>' +
+      '<button class="btn primary block" style="margin-top:14px" data-act="payPkg" data-v="' + p.id + '">اشترك في الباقة</button>');
+  },
   setTheme(v){
     S.theme = v === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', S.theme);

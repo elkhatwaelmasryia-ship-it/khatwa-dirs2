@@ -1,6 +1,95 @@
 /* الشاشات — جزء أ: الترحيب، الدخول، الدور، إنشاء الحساب، الرئيسية، كورساتي، الكورسات، صفحة الكورس */
 const V = {};
 
+/* ---------- مكوّنات الكروت ---------- */
+function nextLessonOf(c){
+  const all = flatLessons(c);
+  return all.filter(l => !(l.done || isDone(c.id, l.n)))[0] || all[0];
+}
+function resumeChip(c){
+  const n = nextLessonOf(c);
+  if(S.resumeHidden){
+    return '<div class="resume mini"><button class="resume-arrow" data-act="toggleResume" aria-label="وريني مكان وقفت">' + icon('chev', 13) + '</button></div>';
+  }
+  return '<div class="resume">' +
+    '<button class="resume-go" data-go="lesson/' + c.id + '/' + n.n + '">' + icon('play', 12) + '<span>كمّل من حيث وقفت</span></button>' +
+    '<button class="resume-arrow" data-act="toggleResume" aria-label="إخفاء">' + icon('chevDown', 13) + '</button>' +
+  '</div>';
+}
+function pcard(o){
+  return '<div class="pcard"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
+    '<div class="pcard-img">' +
+      '<div class="cover" style="position:absolute;inset:0;border-radius:0">' + art(o.art) +
+        '<div class="ct" style="padding:11px"><div class="top">' + (o.pill ? '<span class="pill">' + o.pill + '</span>' : '') + '</div><div class="btm"></div></div>' +
+      '</div>' +
+      '<span class="pcard-tag">' + o.tag + '</span>' +
+      (o.badge ? '<span class="pcard-badge">' + o.badge + '</span>' : '') +
+    '</div>' +
+    '<div class="pcard-body">' +
+      '<div class="inline" style="justify-content:space-between;align-items:flex-start;gap:9px">' +
+        '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
+          (o.sub ? '<div class="pcard-sub">' + o.sub + '</div>' : '') + '</div>' +
+        '<div class="pcard-price"><b class="num">' + o.price + '</b>' + (o.unit === '' ? '' : '<span>' + (o.unit || 'ج.م') + '</span>') + '</div>' +
+      '</div>' +
+      (o.resume || '') +
+      '<div class="inline" style="justify-content:space-between;margin-top:10px">' +
+        '<span class="pcard-chip">' + o.chip + '</span>' +
+        (o.link ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>' : '') +
+      '</div>' +
+      '<button class="pcard-cta" ' + (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"') + '>' + o.cta + '</button>' +
+    '</div>' +
+  '</div>';
+}
+function courseCard(c, opts){
+  opts = opts || {};
+  const en = isEnrolled(c);
+  const prog = courseProgress(c);
+  const n = nextLessonOf(c);
+  return pcard({
+    art: c.art,
+    pill: c.subject,
+    tag: en ? 'كورسك' : 'كورس',
+    title: c.title.split('—')[0].trim(),
+    sub: c.teacher,
+    price: en ? prog + '%' : c.price.toLocaleString('en-US'),
+    unit: en ? '' : 'ج.م',
+    chip: c.lessons + ' درس',
+    link: 'تفاصيل', linkGo: 'course/' + c.id,
+    resume: (opts.resume && en) ? resumeChip(c) : '',
+    cta: en ? 'كمّل الدرس' : 'اشترك في الكورس',
+    ctaAct: en ? '' : 'pay', ctaV: c.id, ctaGo: 'lesson/' + c.id + '/' + n.n,
+    go: 'course/' + c.id
+  });
+}
+function pkgCard(p, opts){
+  opts = opts || {};
+  return pcard({
+    art: 'hex',
+    pill: p.courses + ' كورسات',
+    tag: 'باقة',
+    title: p.title,
+    sub: p.sub,
+    price: p.price.toLocaleString('en-US'),
+    chip: p.courses + ' كورسات · ' + p.hours + ' ساعة',
+    link: 'تفاصيل', linkAct: 'pkgInfo', linkV: p.id,
+    cta: 'اشترك في الباقة',
+    ctaAct: 'payPkg', ctaV: p.id,
+    go: '',
+    badge: p.featured ? 'الأكثر توفيراً' : ''
+  });
+}
+function liveCard(l){
+  return '<div class="livecard" data-go="course/' + l.course + '">' +
+    '<div class="livecard-thumb">' + art(l.art) + '</div>' +
+    '<div class="grow">' +
+      '<div class="inline" style="gap:6px"><span class="live-dot"></span><span class="live-k">مباشر</span><span class="tiny">' + l.at + '</span></div>' +
+      '<b style="font-size:12.5px;display:block;margin-top:4px;line-height:1.5">' + l.title + '</b>' +
+      '<div class="tiny">' + l.teacher + ' · ' + l.subject + ' · <span class="num">' + l.viewers + '</span> متفرج</div>' +
+    '</div>' +
+    '<span class="live-go">' + icon('play', 14) + '</span>' +
+  '</div>';
+}
+
 /* ---------- شاشة الترحيب ---------- */
 V.splash = function(){
   return '<div class="splash">' +
@@ -141,10 +230,10 @@ V.home = function(){
   const u = DB.user;
   const mine = DB.courses.filter(c => isEnrolled(c));
   const cur = mine[0] || DB.courses[0];
-  const all = flatLessons(cur);
-  const nextLesson = all.filter(l => !(l.done || isDone(cur.id, l.n)))[0] || all[0];
-  const locked = DB.courses.filter(c => !isEnrolled(c)).slice(0, 2);
+  const locked = DB.courses.filter(c => !isEnrolled(c));
   const max = Math.max.apply(null, DB.week.map(w => w.v));
+  const feat = DB.packages.filter(p => p.featured)[0];
+  const others = DB.packages.filter(p => !p.featured);
 
   return '<div class="screen">' +
     '<div class="row">' +
@@ -155,77 +244,26 @@ V.home = function(){
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="card gloss" style="padding:16px">' +
-        '<div class="inline" style="justify-content:space-between">' +
-          '<span class="badge" style="background:rgba(255,255,255,.16);box-shadow:none;color:#eef5fb">كمّل من حيث وقفت</span>' +
-          '<span class="tiny">' + cur.subject + '</span>' +
-        '</div>' +
-        '<h3 style="margin:12px 0 2px;font-size:15px;font-weight:700">' + nextLesson.title + '</h3>' +
-        '<p class="small" style="margin:0 0 12px;opacity:.82">' + cur.teacher + ' · الدرس ' + nextLesson.n + ' من ' + cur.lessons + '</p>' +
-        '<div class="bar" style="background:rgba(255,255,255,.18);box-shadow:inset 0 1px 3px rgba(0,0,0,.3)">' +
-          '<i style="width:' + courseProgress(cur) + '%;background:linear-gradient(90deg,#eaf3fb,#b9d5ec)"></i></div>' +
-        '<div class="inline" style="justify-content:space-between;margin-top:12px">' +
-          '<span class="tiny">أنجزت <span class="num">' + courseProgress(cur) + '%</span> من الكورس</span>' +
-          '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)" data-go="lesson/' + cur.id + '/' + nextLesson.n + '">كمّل الدرس ' + icon('play', 14) + '</button>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<div class="stats">' +
-        '<div class="stat"><div class="v num">' + u.hours + '</div><div class="k">ساعة مشاهدة</div></div>' +
-        '<div class="stat"><div class="v num">' + u.percent + '%</div><div class="k">إنجاز</div></div>' +
-        '<div class="stat"><div class="v num">' + u.steps.toLocaleString('en-US') + '</div><div class="k">خطوة</div></div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<button class="promo" style="width:100%;text-align:start" data-go="assistant">' +
-        '<span class="glow"></span>' +
-        '<span class="ava ai"><img src="logo-mark.png" alt=""></span>' +
-        '<span class="grow"><b>مساعد خطوة</b><span class="tiny">اسألني في أي درس أو خلّيني أرشحلك كورس</span></span>' +
-        '<span style="color:var(--accent)">' + icon('spark', 20) + '</span>' +
-      '</button>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>كورساتي</h2><button data-go="mycourses">كل كورساتي</button></div>' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><button data-go="packages">كل الباقات</button></div>' +
       '<div class="hscroll">' +
-        mine.concat(locked.slice(0, 1)).map(c => {
-          const en = isEnrolled(c);
-          return '<div class="card" style="padding:11px" data-go="course/' + c.id + '">' +
-            '<div class="cover" style="height:104px">' + art(c.art) +
-              '<div class="ct"><div class="top"><span class="pill">' + c.subject + '</span></div>' +
-              '<div class="btm"><div><h4>' + c.title.split('—')[0].trim() + '</h4><div class="sub">' + c.teacher + '</div></div></div></div>' +
-            '</div>' +
-            '<div class="inline" style="justify-content:space-between;margin-top:10px">' +
-              '<span class="tiny">' + (en ? courseProgress(c) + '% مكتمل' : money(c.price)) + '</span>' +
-              '<span class="tiny">' + c.lessons + ' درس</span>' +
-            '</div>' +
-            '<div class="bar thin" style="margin-top:6px"><i style="width:' + (en ? courseProgress(c) : 0) + '%"></i></div>' +
-          '</div>';
-        }).join('') +
+        [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') +
       '</div>' +
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><h2>الباقات</h2><button data-go="packages">كل الباقات</button></div>' +
-      '<div class="card" style="padding:13px" data-go="packages">' +
-        '<div class="row">' +
-          '<div class="cover" style="width:82px;height:66px;flex:0 0 auto">' + art('hex') +
-            '<div class="ct" style="padding:8px"><div class="top"></div><div class="btm"><span class="pill">باقة</span></div></div>' +
-          '</div>' +
-          '<div class="grow"><b>باقة العلوم</b><div class="tiny">فيزياء + كيمياء + أحياء · 3 كورسات</div>' +
-            '<div class="price-line" style="margin-top:6px"><b style="font-size:13px">' + money(2100) + '</b>' +
-            '<span class="old">2,550 ج.م</span></div>' +
-          '</div>' +
-          '<span class="badge" style="color:var(--good)">توفير 450</span>' +
-        '</div>' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي</h2><button data-go="courses">كل البثوث</button></div>' +
+      DB.live.map(liveCard).join('') +
+    '</div>' +
+
+    '<div class="sec">' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي</h2><button data-go="mycourses">كل كورساتي</button></div>' +
+      '<div class="hscroll">' +
+        mine.concat(locked.slice(0, 2)).map(c => courseCard(c, { resume: c.id === cur.id })).join('') +
       '</div>' +
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><h2>مدرسين المنصة</h2><button data-go="teachers">الكل</button></div>' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.teacher + '</span>' + ' مدرسين المنصة</h2><button data-go="teachers">الكل</button></div>' +
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
@@ -238,11 +276,11 @@ V.home = function(){
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><h2>المتجر</h2><button data-go="store">الكل</button></div>' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.bags + '</span>' + ' المتجر</h2><button data-go="store">الكل</button></div>' +
       '<div class="grid2">' +
         DB.store.slice(0, 2).map(s =>
           '<div class="card" style="padding:11px">' +
-            '<div class="cover" style="height:76px;border-radius:12px">' + art('book') +
+            '<div class="cover" style="height:86px;border-radius:12px">' + art('book') +
               '<div class="ct" style="padding:8px"><div class="top"><span class="pill" style="font-size:9px;padding:2px 6px">' + s.kind + '</span></div><div class="btm"></div></div>' +
             '</div>' +
             '<b style="font-size:11px;display:block;margin-top:8px;line-height:1.5">' + s.title + '</b>' +
@@ -256,7 +294,7 @@ V.home = function(){
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="sec-head"><h2>نشاطك الأسبوع ده</h2><span class="tiny">بالدقايق</span></div>' +
+      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.chart + '</span>' + ' نشاطك الأسبوع ده</h2><span class="tiny">بالدقايق</span></div>' +
       '<div class="card" style="padding:14px">' +
         '<div class="chart">' +
           DB.week.map(w => '<div class="col' + (w.v < 25 ? ' off' : '') + '"><i style="height:' + Math.round((w.v / max) * 66) + 'px"></i><span>' + w.d.slice(0, 3) + '</span></div>').join('') +
@@ -277,48 +315,17 @@ V.mycourses = function(){
   const rest = DB.courses.filter(c => !isEnrolled(c));
   const tab = S.myTab || 'all';
   const list = tab === 'all' ? mine.concat(rest.slice(0, 3)) : tab === 'active' ? mine : [];
-  const avg = mine.length ? Math.round(mine.reduce((a, c) => a + courseProgress(c), 0) / mine.length) : 0;
 
   return '<div class="screen tight">' +
-    '<div class="card gloss" style="padding:15px">' +
-      '<div class="inline" style="justify-content:space-between">' +
-        '<span class="badge" style="background:rgba(255,255,255,.18);box-shadow:none;color:#eef5fb">' + mine.length + ' كورس مشترك</span>' +
-        '<span class="tiny">' + DB.user.grade + '</span>' +
-      '</div>' +
-      '<div class="inline" style="justify-content:space-between;align-items:flex-end;margin-top:12px">' +
-        '<div><div class="tiny">متوسط تقدّمك</div>' +
-          '<div style="font-size:26px;font-weight:700;letter-spacing:-.9px;line-height:1.2" class="num">' + avg + '%</div></div>' +
-        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="courses">اكتشف كورسات</button>' +
-      '</div>' +
+    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي</h2>' +
+      '<button data-go="courses">اكتشف كورسات</button></div>' +
+    '<div class="seg" style="margin-bottom:14px">' +
+      [['all', 'الكل'], ['active', 'الجاري'], ['done', 'المكتمل']].map(t =>
+        '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
+      ).join('') +
     '</div>' +
-
-    '<div class="sec">' +
-      '<div class="seg" style="margin-bottom:14px">' +
-        [['all', 'الكل'], ['active', 'الجاري'], ['done', 'المكتمل']].map(t =>
-          '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
-        ).join('') +
-      '</div>' +
-      (list.length ? list.map(c => {
-        const en = isEnrolled(c);
-        const p = en ? courseProgress(c) : 0;
-        return '<div class="card" style="padding:12px;margin-bottom:11px" data-go="course/' + c.id + '">' +
-          '<div class="row">' +
-            '<div class="cover" style="width:88px;height:72px;flex:0 0 auto">' + art(c.art) +
-              '<div class="ct" style="padding:7px"><div class="top"><span class="pill" style="font-size:9px;padding:2px 6px">' + c.subject + '</span></div><div class="btm"></div></div>' +
-            '</div>' +
-            '<div class="grow">' +
-              '<b style="font-size:12.5px;line-height:1.45">' + c.title + '</b>' +
-              '<div class="meta"><span>' + c.teacher + '</span><span>' + c.lessons + ' درس</span></div>' +
-              (en
-                ? '<div class="mini-progress"><span class="bar thin"><i style="width:' + p + '%"></i></span><span class="tiny num">' + p + '%</span></div>'
-                : '<div class="inline" style="justify-content:space-between;margin-top:7px"><b style="font-size:12px">' + money(c.price) + '</b>' +
-                  '<span class="badge lock">' + icon('lock', 11) + ' مقفول</span></div>') +
-            '</div>' +
-          '</div>' +
-        '</div>';
-      }).join('') : '<div class="card press center" style="padding:24px"><p class="small muted" style="margin:0">مفيش كورسات في القسم ده لسه.</p></div>') +
-    '</div>' +
-
+    (list.length ? list.map(c => courseCard(c, { resume: isEnrolled(c) })).join('')
+      : '<div class="card press center" style="padding:24px"><p class="small muted" style="margin:0">مفيش كورسات في القسم ده لسه.</p></div>') +
     '<div class="soft-note">' + icon('clock', 15) +
       '<span>تقدّمك بيتحفظ تلقائي في كل درس، وتقدر تكمّل من أي جهاز بنفس الحساب.</span></div>' +
   '</div>';
@@ -338,30 +345,7 @@ V.courseList = function(){
 
   if(!list.length) return '<div class="card press center" style="padding:26px"><p class="small muted" style="margin:0">مفيش كورس بالاسم ده. جرّب كلمة تانية.</p></div>';
 
-  return list.map(c => {
-    const en = isEnrolled(c);
-    return '<div class="card" style="padding:11px;margin-bottom:11px" data-go="course/' + c.id + '">' +
-      '<div class="row">' +
-        '<div class="cover" style="width:96px;height:78px;flex:0 0 auto">' + art(c.art) +
-          '<div class="ct" style="padding:7px"><div class="top"><span class="pill" style="font-size:9px;padding:2px 6px">' + c.subject + '</span></div><div class="btm"></div></div>' +
-        '</div>' +
-        '<div class="grow">' +
-          '<b style="font-size:12.5px;line-height:1.45">' + c.title + '</b>' +
-          '<div class="meta"><span>' + c.teacher + '</span></div>' +
-          '<div class="meta">' +
-            '<span class="inline" style="gap:3px;color:#a97f45">' + icon('star', 12) + '<span class="num">' + c.rating + '</span></span>' +
-            '<span>' + c.lessons + ' درس</span><span>' + c.hours + ' ساعة</span>' +
-          '</div>' +
-          '<div class="inline" style="justify-content:space-between;margin-top:8px">' +
-            '<b style="font-size:12.5px">' + (en ? '<span style="font-weight:700">' + courseProgress(c) + '%</span> <span class="tiny">مكتمل</span>' : money(c.price)) + '</b>' +
-            (en
-              ? '<span class="badge ok">' + icon('check', 12) + ' أنت مشترك</span>'
-              : '<span class="badge lock">' + icon('lock', 12) + ' مقفول</span>') +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
+  return list.map(c => courseCard(c)).join('');
 };
 
 V.courses = function(){
