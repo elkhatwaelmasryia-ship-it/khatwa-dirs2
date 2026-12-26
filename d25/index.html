@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخطوة أكاديمي — d25</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="index" aria-label="فهرس الشاشات">
+  <p class="index__title">D25 · SCREENS</p>
+  <ol>
+    <li><a href="#/home">الرئيسية</a></li>
+    <li><a href="#/courses">الكورسات</a></li>
+    <li><a href="#/course">تفاصيل كورس</a></li>
+    <li><a href="#/lesson">الدرس</a></li>
+    <li><a href="#/quiz">الاختبار</a></li>
+    <li><a href="#/result">نتيجة الاختبار</a></li>
+    <li><a href="#/packages">الباقات</a></li>
+    <li><a href="#/teachers">المدرسون</a></li>
+    <li><a href="#/teacher">صفحة مدرس</a></li>
+    <li><a href="#/progress">تقدّمي</a></li>
+    <li><a href="#/account">الحساب</a></li>
+    <li><a href="#/notifications">الإشعارات</a></li>
+    <li><a href="#/saved">المحفوظات</a></li>
+    <li><a href="#/wallet">المحفظة</a></li>
+    <li><a href="#/support">الدعم</a></li>
+    <li><a href="#/settings">الإعدادات</a></li>
+  </ol>
+</nav>
+
+<div class="phone" id="phone">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen" id="s-home" data-screen="home">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="الخطوة أكاديمي" height="42"></a>
+      <div class="topbar__acts">
+        <a class="icon-btn" href="#/notifications" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M12 4.5a5.2 5.2 0 0 1 5.2 5.2v3l1.3 2.6H5.5L6.8 12.7v-3A5.2 5.2 0 0 1 12 4.5Z"/><path d="M9.8 18.2a2.3 2.3 0 0 0 4.4 0"/></svg><i class="dot"></i></a>
+        <a class="icon-btn" href="#/saved" aria-label="المحفوظات"><svg viewBox="0 0 24 24"><path d="M7 4.8h10v14.4l-5-3.3-5 3.3Z"/></svg></a>
+      </div>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">KHOTWA ACADEMY</p>
+      <h1 class="display">كل خطوة<br>بتبني مستقبلك</h1>
+      <p class="lede">محاضرات مصوّرة، ملازم، واختبارات على كل درس — منصة الخطوة أكاديمي لطلاب الثانوية.</p>
+
+      <a class="resume" href="#/lesson">
+        <span class="resume__glow"></span>
+        <span class="eyebrow eyebrow--light">كمّل من حيث وقفت</span>
+        <strong class="resume__title">الدرس ٥ · الحركة الدورانية</strong>
+        <span class="resume__meta">الفيزياء — د. منى السيد</span>
+        <span class="bar bar--light"><span style="width:62%"></span></span>
+        <span class="resume__foot"><span class="num">62<i>%</i></span><span class="resume__go">متابعة الدرس ←</span></span>
+      </a>
+
+      <div class="sec-head">
+        <div><p class="eyebrow">COURSES</p><h2 class="h2">كورساتك</h2></div>
+        <a class="link" href="#/courses">الكل</a>
+      </div>
+
+      <div class="stack" id="home-courses"></div>
+
+      <div class="sec-head">
+        <div><p class="eyebrow">PACKAGES</p><h2 class="h2">الباقات</h2></div>
+        <a class="link" href="#/packages">الكل</a>
+      </div>
+      <div class="rail" id="home-packages"></div>
+
+      <div class="sec-head">
+        <div><p class="eyebrow">FACULTY</p><h2 class="h2">المدرسون</h2></div>
+        <a class="link" href="#/teachers">الكل</a>
+      </div>
+      <ol class="index-list" id="home-teachers"></ol>
+
+      <footer class="brandfoot">
+        <img src="logo-mark.png" alt="الخطوة أكاديمي" height="34">
+        <p class="brandfoot__line">الخطوة أكاديمي — منصة تعليمية</p>
+        <p class="brandfoot__sub">القاهرة · جمهورية مصر العربية</p>
+      </footer>
+    </main>
+  </section>
+
+  <!-- ============ COURSES ============ -->
+  <section class="screen" id="s-courses" data-screen="courses">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="" height="42"></a>
+      <div class="topbar__acts"><a class="icon-btn" href="#/saved" aria-label="المحفوظات"><svg viewBox="0 0 24 24"><path d="M7 4.8h10v14.4l-5-3.3-5 3.3Z"/></svg></a></div>
+    </header>
+    <main class="page">
+      <p class="eyebrow">COLLECTION</p>
+      <h1 class="display display--sm">الكورسات</h1>
+      <p class="lede">٢٦ كورس في المواد العلمية والبرمجة، مع ملازم واختبارات على كل درس.</p>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 3.6 3.6"/></svg>
+        <input type="search" id="course-search" placeholder="ابحث عن كورس أو مدرس" aria-label="ابحث">
+      </label>
+
+      <div class="chips" id="course-chips">
+        <button class="chip is-on" data-filter="all">الكل</button>
+        <button class="chip" data-filter="فيزياء">فيزياء</button>
+        <button class="chip" data-filter="كيمياء">كيمياء</button>
+        <button class="chip" data-filter="أحياء">أحياء</button>
+        <button class="chip" data-filter="برمجة">برمجة</button>
+      </div>
+
+      <div class="stack stack--lg" id="course-list"></div>
+      <p class="empty" id="course-empty" hidden>لا يوجد كورس بهذا الاسم.</p>
+    </main>
+  </section>
+
+  <!-- ============ COURSE ============ -->
+  <section class="screen" id="s-course" data-screen="course">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/courses" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">تفاصيل الكورس</p>
+      <button class="icon-btn icon-btn--bare" type="button" data-share aria-label="مشاركة"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="m8.2 7.8 3.8-3.8 3.8 3.8"/><path d="M5.5 13.5v5.2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5.2"/></svg></button>
+    </header>
+    <main class="page page--flush">
+      <div class="cover cover--hero" style="--c1:#6E1631;--c2:#2A040D">
+        <span class="cover__no">03</span>
+        <span class="cover__sub">PHYSICS</span>
+        <span class="cover__t">الفيزياء</span>
+        <span class="cover__s">الصف الثالث الثانوي</span>
+      </div>
+
+      <div class="page page--inner">
+        <p class="eyebrow">CHAPTERS · 12</p>
+        <h1 class="display display--sm">الفيزياء — الترم الثاني</h1>
+        <a class="byline" href="#/teacher">
+          <span class="mono">م.س</span>
+          <span><strong>د. منى السيد</strong><i>أستاذ الفيزياء · ١٢ كورس</i></span>
+          <span class="byline__arrow">←</span>
+        </a>
+
+        <div class="facts">
+          <div><span class="num">24</span><i>درس</i></div>
+          <div><span class="num">18</span><i>ساعة</i></div>
+          <div><span class="num">4.9</span><i>تقييم</i></div>
+          <div><span class="num">312</span><i>طالب</i></div>
+        </div>
+
+        <div class="buy">
+          <div class="buy__price"><p><span class="num">950</span><span class="cur">ج.م</span></p><i>الترم كامل</i></div>
+          <a class="btn" href="#/lesson">اشترك في الكورس</a>
+        </div>
+
+        <p class="eyebrow">PROGRAMME</p>
+        <div class="chapters" id="chapters"></div>
+
+        <div class="note-card">
+          <p class="eyebrow">INCLUDED</p>
+          <ul class="ticks">
+            <li>١٢ ملزمة PDF قابلة للتحميل</li>
+            <li>اختبار على كل درس + مراجعة نهائية</li>
+            <li>متابعة مباشرة مع فريق المادة</li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ LESSON ============ -->
+  <section class="screen" id="s-lesson" data-screen="lesson">
+    <header class="topbar topbar--dark">
+      <a class="icon-btn icon-btn--bare" href="#/course" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">الفيزياء · الدرس ٥</p>
+      <a class="icon-btn icon-btn--bare" href="#/saved" aria-label="حفظ"><svg viewBox="0 0 24 24"><path d="M7 4.8h10v14.4l-5-3.3-5 3.3Z"/></svg></a>
+    </header>
+    <main class="page page--flush">
+      <div class="player">
+        <span class="player__glow"></span>
+        <button class="player__play" type="button" data-play aria-label="تشغيل"><svg viewBox="0 0 24 24"><path d="M9 6.5 18 12l-9 5.5Z"/></svg></button>
+        <div class="player__bar"><span style="width:34%"></span></div>
+        <div class="player__time"><span>08:14</span><span>24:18</span></div>
+      </div>
+
+      <div class="page page--inner">
+        <p class="eyebrow">LESSON 05 / 24</p>
+        <h1 class="display display--sm">الحركة الدورانية</h1>
+        <p class="lede">الجزء الثاني: عزم القصور الذاتي وتطبيقاته على الأجسام الممتدة.</p>
+
+        <div class="rail rail--cards">
+          <a class="mini" href="#/course"><span class="mini__k">PDF</span><strong>ملزمة الدرس</strong><i>٦ صفحات</i></a>
+          <a class="mini" href="#/quiz"><span class="mini__k">QUIZ</span><strong>اختبار الدرس</strong><i>١٠ أسئلة</i></a>
+          <a class="mini" href="#/progress"><span class="mini__k">NOTES</span><strong>ملاحظاتي</strong><i>٣ ملاحظات</i></a>
+          <a class="mini" href="#/course"><span class="mini__k">RATE</span><strong>تقييم الدرس</strong><i>٤.٩ من ٥</i></a>
+        </div>
+
+        <a class="next" href="#/lesson">
+          <span><span class="eyebrow">التالي</span><strong>الدرس ٦ · الحركة التوافقية البسيطة</strong></span>
+          <span class="next__arrow">←</span>
+        </a>
+
+        <p class="eyebrow">IN THIS CHAPTER</p>
+        <ol class="lessons" id="lesson-list"></ol>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ QUIZ ============ -->
+  <section class="screen" id="s-quiz" data-screen="quiz">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/lesson" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+      <p class="topbar__title">اختبار الدرس ٥</p>
+      <span class="timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="M12 8.4V12l2.6 1.6"/></svg>08:42</span>
+    </header>
+    <main class="page">
+      <div class="qbar"><span class="num">03</span><span class="qbar__of">من ١٠</span><span class="bar"><span style="width:30%"></span></span></div>
+
+      <h1 class="q">جسم يتحرك حركة دورانية منتظمة حول محور ثابت، أي العبارات التالية صحيحة؟</h1>
+
+      <div class="options" id="options">
+        <button class="option" type="button" data-opt="a"><span class="option__k">أ</span>السرعة الزاوية تزداد بمرور الزمن</button>
+        <button class="option" type="button" data-opt="b"><span class="option__k">ب</span>السرعة الزاوية تظل ثابتة</button>
+        <button class="option" type="button" data-opt="c"><span class="option__k">ج</span>التسارع الزاوي يساوي صفرًا والسرعة الخطية تتغير</button>
+        <button class="option" type="button" data-opt="d"><span class="option__k">د</span>العجلة المركزية تساوي صفرًا</button>
+      </div>
+
+      <p class="hint">اختر إجابة واحدة. يمكنك الرجوع للسؤال السابق قبل التسليم.</p>
+    </main>
+    <div class="dock">
+      <a class="btn" href="#/result">السؤال التالي</a>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="s-result" data-screen="result">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/lesson" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
+      <p class="topbar__title">نتيجة الاختبار</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <div class="score">
+        <div class="ring" style="--p:80"><div><span class="num">8</span><i>من ١٠</i></div></div>
+        <p class="eyebrow">LESSON 05 · RESULT</p>
+        <h1 class="display display--sm">أحسنت يا أحمد</h1>
+        <p class="lede">نتيجة أعلى من متوسط دفعتك بـ ١٤٪. أضفت ٢ خطوة لرصيدك.</p>
+      </div>
+
+      <div class="facts facts--tight">
+        <div><span class="num">8</span><i>صحيحة</i></div>
+        <div><span class="num">2</span><i>خاطئة</i></div>
+        <div><span class="num">06:12</span><i>الوقت</i></div>
+        <div><span class="num"><bdi>+2</bdi></span><i>خطوة</i></div>
+      </div>
+
+      <p class="eyebrow">REVIEW</p>
+      <ul class="review">
+        <li><span class="mark mark--ok">✓</span>السرعة الزاوية في الحركة المنتظمة</li>
+        <li><span class="mark mark--ok">✓</span>عزم القصور الذاتي للأجسام الممتدة</li>
+        <li><span class="mark mark--no">✕</span>العلاقة بين العجلة المركزية والسرعة الخطية</li>
+      </ul>
+
+      <div class="dock dock--static">
+        <a class="btn" href="#/lesson">الدرس التالي</a>
+        <a class="btn btn--ghost" href="#/quiz">راجع الأسئلة</a>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section class="screen" id="s-packages" data-screen="packages">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="" height="42"></a>
+      <div class="topbar__acts"><a class="icon-btn" href="#/wallet" aria-label="المحفظة"><svg viewBox="0 0 24 24"><rect x="4" y="6.5" width="16" height="11" rx="2"/><path d="M4 10.5h16"/></svg></a></div>
+    </header>
+    <main class="page">
+      <p class="eyebrow">MEMBERSHIP</p>
+      <h1 class="display display--sm">الباقات</h1>
+      <p class="lede">باقة واحدة تفتح لك كل المواد العلمية، الملازم، ومراجعات ليلة الامتحان.</p>
+
+      <article class="pack pack--feature">
+        <span class="pack__glow"></span>
+        <p class="eyebrow eyebrow--light">BEST VALUE · TERM</p>
+        <h2 class="pack__t">باقة الترم الثاني</h2>
+        <p class="pack__p"><span class="num">2,400</span><span class="cur">ج.م</span><s>3,600 ج.م</s></p>
+        <ul class="ticks ticks--light">
+          <li>كل المواد العلمية — فيزياء، كيمياء، أحياء</li>
+          <li>٩٠ درس مصوّر + ٩٠ ملزمة</li>
+          <li>اختبارات أسبوعية وتقرير لولي الأمر</li>
+        </ul>
+        <a class="btn btn--light" href="#/lesson">اشترك في الباقة</a>
+      </article>
+
+      <article class="pack">
+        <p class="eyebrow">FULL YEAR</p>
+        <h2 class="pack__t">باقة السنة كاملة</h2>
+        <p class="pack__p"><span class="num">4,200</span><span class="cur">ج.م</span><s>7,200 ج.م</s></p>
+        <ul class="ticks">
+          <li>الترم الأول والثاني + مراجعات نهائية</li>
+          <li>بنك أسئلة السنوات السابقة</li>
+          <li>أولوية في حصص المراجعة المباشرة</li>
+        </ul>
+        <a class="btn btn--ghost" href="#/lesson">اشترك</a>
+      </article>
+
+      <article class="pack">
+        <p class="eyebrow">SINGLE</p>
+        <h2 class="pack__t">مادة واحدة</h2>
+        <p class="pack__p"><span class="num">950</span><span class="cur">ج.م</span><s>1,200 ج.م</s></p>
+        <ul class="ticks">
+          <li>مادة واحدة كاملة للترم</li>
+          <li>٢٤ درس + ملازم + اختبارات</li>
+          <li>دعم فني على مدار اليوم</li>
+        </ul>
+        <a class="btn btn--ghost" href="#/lesson">اشترك</a>
+      </article>
+
+      <p class="fineprint">الأسعار بالجنيه المصري. الدفع بفيزا، ماستركارد، محفظة الخطوة، أو فوري.</p>
+    </main>
+  </section>
+
+  <!-- ============ TEACHERS ============ -->
+  <section class="screen" id="s-teachers" data-screen="teachers">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="" height="42"></a>
+      <div class="topbar__acts"><a class="icon-btn" href="#/courses" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="m16 16 3.6 3.6"/></svg></a></div>
+    </header>
+    <main class="page">
+      <p class="eyebrow">FACULTY</p>
+      <h1 class="display display--sm">المدرسون</h1>
+      <p class="lede">نخبة مدرسي الثانوية في مصر — كل مدرس مسؤول عن مادته من أول درس لمراجعة ليلة الامتحان.</p>
+      <ol class="index-list index-list--lg" id="teacher-list"></ol>
+      <p class="fineprint">المدرسون مرتبون حسب عدد الطلاب المشتركين في الترم الحالي.</p>
+    </main>
+  </section>
+
+  <!-- ============ TEACHER ============ -->
+  <section class="screen" id="s-teacher" data-screen="teacher">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/teachers" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">صفحة المدرس</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <div class="tprofile">
+        <span class="mono mono--xl">م.س</span>
+        <h1 class="display display--sm">د. منى السيد</h1>
+        <p class="tprofile__role">أستاذ الفيزياء · كلية العلوم، جامعة القاهرة</p>
+        <p class="tprofile__bio">١٤ سنة في تدريس الفيزياء لطلاب الثانوية. بتركز على الفهم قبل الحفظ، وكل درس بيخلص باختبار قصير يثبّت الفكرة.</p>
+        <div class="facts facts--tight">
+          <div><span class="num">12</span><i>كورس</i></div>
+          <div><span class="num">4.9</span><i>تقييم</i></div>
+          <div><span class="num">3.4k</span><i>طالب</i></div>
+        </div>
+      </div>
+
+      <p class="eyebrow">PHYSICS · BY GRADE</p>
+      <div class="playlist">
+        <p class="playlist__grade">الصف الثالث الثانوي</p>
+        <a class="playlist__row" href="#/course"><span class="num">01</span><span>الفيزياء — الترم الثاني</span><i>24 درس</i></a>
+        <a class="playlist__row" href="#/course"><span class="num">02</span><span>الفيزياء — الترم الأول</span><i>22 درس</i></a>
+        <a class="playlist__row" href="#/course"><span class="num">03</span><span>مراجعة ليلة الامتحان</span><i>8 دروس</i></a>
+      </div>
+      <div class="playlist">
+        <p class="playlist__grade">الصف الثاني الثانوي</p>
+        <a class="playlist__row" href="#/course"><span class="num">04</span><span>الفيزياء — الترم الثاني</span><i>20 درس</i></a>
+        <a class="playlist__row" href="#/course"><span class="num">05</span><span>الفيزياء — الترم الأول</span><i>18 درس</i></a>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="screen" id="s-progress" data-screen="progress">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="" height="42"></a>
+      <div class="topbar__acts"><a class="icon-btn" href="#/notifications" aria-label="الإشعارات"><svg viewBox="0 0 24 24"><path d="M12 4.5a5.2 5.2 0 0 1 5.2 5.2v3l1.3 2.6H5.5L6.8 12.7v-3A5.2 5.2 0 0 1 12 4.5Z"/><path d="M9.8 18.2a2.3 2.3 0 0 0 4.4 0"/></svg></a></div>
+    </header>
+    <main class="page">
+      <p class="eyebrow">PROGRESS</p>
+      <h1 class="display display--sm">تقدّمي</h1>
+      <div class="hero-stat">
+        <div class="ring ring--sm" style="--p:62"><div><span class="num">62</span><i>٪</i></div></div>
+        <p class="hero-stat__t">أنجزت <strong>٤٦</strong> درس من <strong>٧٤</strong><br>في الترم الثاني</p>
+      </div>
+
+      <div class="facts facts--tight">
+        <div><span class="num">38</span><i>ساعة مشاهدة</i></div>
+        <div><span class="num">12</span><i>يوم متواصل</i></div>
+        <div><span class="num">7</span><i>اختبارات</i></div>
+        <div><span class="num">340</span><i>خطوة</i></div>
+      </div>
+
+      <p class="eyebrow">THIS WEEK</p>
+      <div class="chart" id="chart"></div>
+
+      <p class="eyebrow">BY SUBJECT</p>
+      <ul class="bars" id="subject-bars"></ul>
+
+      <p class="eyebrow">MILESTONES</p>
+      <div class="rail rail--cards">
+        <div class="mini mini--badge"><span class="mini__k">365</span><strong>المشوار بدأ</strong><i>١٠٠ خطوة</i></div>
+        <div class="mini mini--badge"><span class="mini__k">12</span><strong>١٢ يوم متواصل</strong><i>١٢ يوم</i></div>
+        <div class="mini mini--badge"><span class="mini__k">90</span><strong>٩٠٪ في اختبار</strong><i>٤ مرات</i></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ============ ACCOUNT ============ -->
+  <section class="screen" id="s-account" data-screen="account">
+    <header class="topbar">
+      <a class="brand" href="#/home" aria-label="الخطوة أكاديمي"><img src="logo.png" alt="" height="42"></a>
+      <div class="topbar__acts"><a class="icon-btn" href="#/settings" aria-label="الإعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.9l1.9 1.1M17.2 15l1.9 1.1M4.9 16.1l1.9-1.1M17.2 9l1.9-1.1"/></svg></a></div>
+    </header>
+    <main class="page">
+      <p class="eyebrow">MEMBER</p>
+      <div class="idcard">
+        <span class="idcard__pattern"></span>
+        <span class="idcard__glow"></span>
+        <p class="idcard__k">طالب · الصف الثالث الثانوي</p>
+        <h1 class="idcard__name">أحمد زياد</h1>
+        <p class="idcard__meta">شعبة علوم · مدارس اللغات</p>
+        <div class="idcard__foot"><span>KH-4821</span><span>عضو منذ سبتمبر ٢٠٢٥</span></div>
+      </div>
+
+      <div class="facts facts--tight">
+        <div><span class="num">340</span><i>خطوة</i></div>
+        <div><span class="num">62</span><i>٪ إنجاز</i></div>
+        <div><span class="num">12</span><i>يوم متواصل</i></div>
+      </div>
+
+      <ul class="menu">
+        <li><a href="#/wallet"><svg viewBox="0 0 24 24"><rect x="4" y="6.5" width="16" height="11" rx="2"/><path d="M4 10.5h16"/></svg><span>المحفظة</span><i>340 ج.م</i></a></li>
+        <li><a href="#/saved"><svg viewBox="0 0 24 24"><path d="M7 4.8h10v14.4l-5-3.3-5 3.3Z"/></svg><span>المحفوظات</span><i>5</i></a></li>
+        <li><a href="#/notifications"><svg viewBox="0 0 24 24"><path d="M12 4.5a5.2 5.2 0 0 1 5.2 5.2v3l1.3 2.6H5.5L6.8 12.7v-3A5.2 5.2 0 0 1 12 4.5Z"/><path d="M9.8 18.2a2.3 2.3 0 0 0 4.4 0"/></svg><span>الإشعارات</span><i>3</i></a></li>
+        <li><a href="#/progress"><svg viewBox="0 0 24 24"><path d="M4.5 18.5V13M9.5 18.5V8M14.5 18.5v-4M19.5 18.5V5"/></svg><span>تقدّمي</span><i></i></a></li>
+        <li><a href="#/support"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="3"/><path d="m5 19 2.6-2.6M19 19l-2.6-2.6M5 5l2.6 2.6M19 5l-2.6 2.6"/></svg><span>الدعم الفني</span><i></i></a></li>
+        <li><a href="#/settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.9l1.9 1.1M17.2 15l1.9 1.1M4.9 16.1l1.9-1.1M17.2 9l1.9-1.1"/></svg><span>الإعدادات</span><i></i></a></li>
+      </ul>
+
+      <a class="signout" href="#/home">تسجيل الخروج</a>
+      <footer class="brandfoot brandfoot--tight">
+        <img src="logo-mark.png" alt="الخطوة أكاديمي" height="30">
+        <p class="brandfoot__sub">الإصدار 4.2 · الخطوة أكاديمي</p>
+      </footer>
+    </main>
+  </section>
+
+  <!-- ============ NOTIFICATIONS ============ -->
+  <section class="screen" id="s-notifications" data-screen="notifications">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/home" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">الإشعارات</p>
+      <button class="icon-btn icon-btn--bare" type="button" data-readall aria-label="تعليم الكل كمقروء"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg></button>
+    </header>
+    <main class="page">
+      <p class="eyebrow">TODAY</p>
+      <ul class="feed" id="feed-today"></ul>
+      <p class="eyebrow">EARLIER</p>
+      <ul class="feed" id="feed-earlier"></ul>
+    </main>
+  </section>
+
+  <!-- ============ SAVED ============ -->
+  <section class="screen" id="s-saved" data-screen="saved">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/home" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">المحفوظات</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <p class="eyebrow">ARCHIVE</p>
+      <h1 class="display display--sm">محفوظاتك</h1>
+      <p class="lede">الدروس والملازم اللي حفظتها للرجوع السريع.</p>
+      <ol class="saved" id="saved-list"></ol>
+    </main>
+  </section>
+
+  <!-- ============ WALLET ============ -->
+  <section class="screen" id="s-wallet" data-screen="wallet">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/account" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">المحفظة</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <div class="wallet">
+        <span class="wallet__glow"></span>
+        <p class="eyebrow eyebrow--light">KHOTWA WALLET</p>
+        <p class="wallet__bal"><span class="num">340</span><span class="cur">ج.م</span></p>
+        <p class="wallet__sub">رصيدك المتاح للاشتراك في أي كورس أو باقة.</p>
+        <div class="wallet__acts">
+          <a class="btn btn--light" href="#/packages">اشحن الرصيد</a>
+          <a class="btn btn--line" href="#/packages">استخدمه في باقة</a>
+        </div>
+      </div>
+
+      <p class="eyebrow">TRANSACTIONS</p>
+      <ul class="txs" id="tx-list"></ul>
+      <p class="fineprint">الشحن متاح بفيزا، ماستركارد، فوري، أو محفظة فودافون كاش.</p>
+    </main>
+  </section>
+
+  <!-- ============ SUPPORT ============ -->
+  <section class="screen" id="s-support" data-screen="support">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/account" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">الدعم الفني</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <p class="eyebrow">SUPPORT</p>
+      <h1 class="display display--sm">احنا معاك يا أحمد</h1>
+      <p class="lede">فريق الخطوة بيرد في أقل من ٣ دقايق، من ٩ الصبح لـ ١٢ بالليل.</p>
+
+      <ul class="channels">
+        <li><a href="#/support"><svg viewBox="0 0 24 24"><path d="M20 12.4c0 3.9-3.6 7.1-8 7.1a9.7 9.7 0 0 1-2.7-.4L5 20.5l1.2-3.1A6.6 6.6 0 0 1 4 12.4c0-3.9 3.6-7.1 8-7.1s8 3.2 8 7.1Z"/></svg><span><strong>محادثة واتساب</strong><i>أسرع طريقة — رد فوري</i></span><span class="channels__go">←</span></a></li>
+        <li><a href="#/support"><svg viewBox="0 0 24 24"><path d="M6.5 4.8h3l1.5 3.7-2 1.4a9.6 9.6 0 0 0 5.1 5.1l1.4-2 3.7 1.5v3a2 2 0 0 1-2.2 2A15.6 15.6 0 0 1 4.5 7a2 2 0 0 1 2-2.2Z"/></svg><span><strong>اتصال هاتفي</strong><i>0106 138 6911</i></span><span class="channels__go">←</span></a></li>
+        <li><a href="#/support"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="13" rx="2"/><path d="m4.6 6.8 7.4 5.6 7.4-5.6"/></svg><span><strong>راسلنا</strong><i>support@alkhotwa.com</i></span><span class="channels__go">←</span></a></li>
+      </ul>
+
+      <div class="note-card">
+        <p class="eyebrow">LAST TICKET</p>
+        <p class="ticket"><strong>#4821 — مشكلة في تشغيل الدرس ٥</strong><span>تم الحل · ٢٤ ديسمبر</span></p>
+      </div>
+
+      <p class="eyebrow">COMMON</p>
+      <ul class="faq">
+        <li><span>إزاي أسترجع كلمة السر؟</span><i>←</i></li>
+        <li><span>الدفع اتخصم والكورس مش مفتوح</span><i>←</i></li>
+        <li><span>إزاي أحمل الملازم PDF؟</span><i>←</i></li>
+      </ul>
+    </main>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="screen" id="s-settings" data-screen="settings">
+    <header class="topbar">
+      <a class="icon-btn icon-btn--bare" href="#/account" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></a>
+      <p class="topbar__title">الإعدادات</p>
+      <span class="icon-btn icon-btn--bare"></span>
+    </header>
+    <main class="page">
+      <p class="eyebrow">APPEARANCE</p>
+      <ul class="menu">
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><path d="M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15Z"/><path d="M12 4.5v15"/></svg></span><span>الوضع الداكن</span><button class="switch" type="button" data-dark aria-label="الوضع الداكن"><i></i></button></li>
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 12h10M5 18h6"/></svg></span><span>حجم الخط</span><i class="menu__val">عادي</i></li>
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><path d="M12 4.5a5.2 5.2 0 0 1 5.2 5.2v3l1.3 2.6H5.5L6.8 12.7v-3A5.2 5.2 0 0 1 12 4.5Z"/><path d="M9.8 18.2a2.3 2.3 0 0 0 4.4 0"/></svg></span><span>إشعارات الدروس</span><button class="switch is-on" type="button" aria-label="إشعارات الدروس"><i></i></button></li>
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m10 9.5 4.5 2.5-4.5 2.5Z"/></svg></span><span>تشغيل الفيديو على البيانات</span><button class="switch" type="button" aria-label="تشغيل الفيديو"><i></i></button></li>
+      </ul>
+
+      <p class="eyebrow">ACCOUNT</p>
+      <ul class="menu">
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="M4.5 12h15M12 4.4c2 2.1 3 4.8 3 7.6s-1 5.5-3 7.6c-2-2.1-3-4.8-3-7.6s1-5.5 3-7.6Z"/></svg></span><span>اللغة</span><i class="menu__val">العربية</i></li>
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><path d="M12 4.5 5 7.6v5.2c0 3.3 2.9 5.6 7 6.7 4.1-1.1 7-3.4 7-6.7V7.6Z"/></svg></span><span>الخصوصية والأمان</span><i class="menu__val">←</i></li>
+        <li><span class="menu__ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6"/><path d="M12 11v5M12 8.2v.2"/></svg></span><span>عن المنصة</span><i class="menu__val">4.2</i></li>
+      </ul>
+      <a class="signout" href="#/home">تسجيل الخروج</a>
+      <footer class="brandfoot brandfoot--tight">
+        <img src="logo.png" alt="الخطوة أكاديمي" height="26">
+        <p class="brandfoot__sub">الخطوة أكاديمي · جميع الحقوق محفوظة ٢٠٢٦</p>
+      </footer>
+    </main>
+  </section>
+
+  <nav class="tabbar" aria-label="التنقل">
+    <a href="#/home" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4.5 10.5 12 4.5l7.5 6v8a1.5 1.5 0 0 1-1.5 1.5H6a1.5 1.5 0 0 1-1.5-1.5Z"/><path d="M9.8 20v-5.2h4.4V20"/></svg><span>الرئيسية</span></a>
+    <a href="#/courses" data-tab="courses"><svg viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="6" height="6" rx="1"/><rect x="13.5" y="4.5" width="6" height="6" rx="1"/><rect x="4.5" y="13.5" width="6" height="6" rx="1"/><rect x="13.5" y="13.5" width="6" height="6" rx="1"/></svg><span>الكورسات</span></a>
+    <a href="#/progress" data-tab="progress"><svg viewBox="0 0 24 24"><path d="M4.5 18.5V13M9.5 18.5V8M14.5 18.5v-4M19.5 18.5V5"/></svg><span>تقدّمي</span></a>
+    <a href="#/account" data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.4"/><path d="M5.5 19.5c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/></svg><span>الحساب</span></a>
+  </nav>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
