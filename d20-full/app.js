@@ -1,0 +1,410 @@
+/* المحرّك — التوجيه، الهيدر، البار السفلي، الشيتات، الأحداث */
+const S = {
+  route: 'home', args: [], theme: 'light',
+  enrolled: { phys3: true }, done: {}, cart: 0, notes: {},
+  filter: 'الكل', sort: 'rating', view: 'list', search: '',
+  quiz: { picked: null, submitted: false },
+  role: 'student',
+  signup: { step: 1, stage: null, school: null, track: null },
+  savedTab: 'files',
+  myTab: 'all',
+  prefs: { notif: true, wifi: false, live: true },
+  msgs: null,
+  typing: false,
+  payMethod: 0,
+  rate: 0,
+  lessonTab: 'files'
+};
+
+function load(){
+  try{
+    const raw = localStorage.getItem('khatwa_d20_full');
+    if(raw){
+      const d = JSON.parse(raw);
+      if(d.theme) S.theme = d.theme;
+      if(d.enrolled) S.enrolled = d.enrolled;
+      if(d.done) S.done = d.done;
+      if(d.cart) S.cart = d.cart;
+      if(d.notes) S.notes = d.notes;
+      if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
+      if(d.role) S.role = d.role;
+    }
+  }catch(e){}
+}
+function save(){
+  try{
+    localStorage.setItem('khatwa_d20_full', JSON.stringify({
+      theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
+      notes: S.notes, prefs: S.prefs, role: S.role
+    }));
+  }catch(e){}
+}
+
+const HDR = {
+  splash:   { title: 'الخطوة أكاديمي', sub: 'شاشة الترحيب' },
+  login:    { title: 'تسجيل الدخول', sub: 'أهلاً بيك تاني' },
+  role:     { title: 'نوع الحساب', sub: 'اختار وابدأ' },
+  signup:   { title: 'إنشاء حساب', sub: '٣ خطوات بس' },
+  home:     { title: 'الخطوة أكاديمي', sub: 'منصة تعليمية' },
+  mycourses:{ title: 'كورساتي', sub: 'اللي مشترك فيه' },
+  courses:  { title: 'الكورسات', sub: 'اختر مادتك وابدأ' },
+  course:   { title: 'تفاصيل الكورس', back: true },
+  lesson:   { title: 'الدرس', back: true },
+  quiz:     { title: 'كويز الدرس', back: true },
+  packages: { title: 'الباقات والعروض', sub: 'وفّر أكتر' },
+  teachers: { title: 'المدرسين', sub: 'نخبة الثانوية العامة' },
+  teacher:  { title: 'صفحة المدرس', back: true },
+  account:  { title: 'حسابي', sub: 'بياناتك واشتراكاتك' },
+  progress: { title: 'تقدّمي', back: true },
+  notifications: { title: 'الإشعارات', back: true },
+  store:    { title: 'المتجر', back: true },
+  saved:    { title: 'المحفوظات والمحفظة', back: true },
+  settings: { title: 'الإعدادات', back: true },
+  support:  { title: 'الدعم الفني', back: true },
+  assistant:{ title: 'مساعد خطوة', ai: true, back: true }
+};
+
+const TABS = [
+  { r: 'home', label: 'الرئيسية', i: 'home' },
+  { r: 'mycourses', label: 'كورساتي', i: 'book' },
+  { r: 'packages', label: 'الباقات', i: 'layers' },
+  { r: 'teachers', label: 'المدرسين', i: 'users' },
+  { r: 'account', label: 'حسابي', i: 'user' }
+];
+
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','progress','notifications','store','saved','settings','support','assistant'];
+
+function parseRoute(){
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  const parts = h.split('/').filter(Boolean);
+  return { name: parts[0] || 'home', args: parts.slice(1) };
+}
+function go(path){ location.hash = '#/' + path; }
+
+function courseById(id){ return DB.courses.filter(c => c.id === id)[0]; }
+function isEnrolled(c){ return !!(c.enrolled || S.enrolled[c.id]); }
+function lessonKey(cid, n){ return cid + ':' + n; }
+function isDone(cid, n){ return !!S.done[lessonKey(cid, n)]; }
+function flatLessons(c){
+  const out = [];
+  c.chapters.forEach(ch => ch.lessons.forEach(l => out.push(l)));
+  return out;
+}
+function courseProgress(c){
+  const ls = flatLessons(c);
+  const done = ls.filter(l => l.done || isDone(c.id, l.n)).length;
+  return Math.round((done / ls.length) * 100);
+}
+function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
+
+/* ---------- Header ---------- */
+function renderHeader(name){
+  const cfg = HDR[name] || { title: 'الخطوة أكاديمي' };
+  const el = document.getElementById('hdr');
+  if(name === 'splash'){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  const back = cfg.back
+    ? '<button class="icon-btn" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>'
+    : '';
+  const bell = (name === 'home' || name === 'mycourses' || name === 'courses' || name === 'packages' || name === 'teachers')
+    ? '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>'
+    : '';
+  const spark = (name === 'home' || name === 'mycourses' || name === 'courses')
+    ? '<button class="icon-btn accent" data-go="assistant" aria-label="مساعد خطوة">' + icon('spark', 18) + '</button>'
+    : '<button class="icon-btn accent" data-go="support" aria-label="الدعم">' + icon('headset', 18) + '</button>';
+
+  if(cfg.ai){
+    el.innerHTML = back +
+      '<div class="hdr-brand"><div class="logo-tile" style="width:40px"><img src="logo-mark.png" alt="مساعد خطوة"></div>' +
+      '<div class="hdr-titles"><b>مساعد خطوة</b><span style="color:var(--good)">متصل · بيرد في ثواني</span></div></div>' +
+      '<div class="hdr-spacer"></div>' +
+      '<div class="hdr-actions"><button class="icon-btn" data-act="chatReset" aria-label="محادثة جديدة">' + icon('history', 18) + '</button></div>';
+    return;
+  }
+
+  const title = back
+    ? '<div class="hdr-titles"><b>' + cfg.title + '</b>' + (cfg.sub ? '<span>' + cfg.sub + '</span>' : '') + '</div>'
+    : '<div class="hdr-brand"><div class="logo-tile"><img src="logo-mark.png" alt="الخطوة أكاديمي"></div>' +
+      '<div class="hdr-titles"><b>' + cfg.title + '</b>' + (cfg.sub ? '<span>' + cfg.sub + '</span>' : '') + '</div></div>';
+  el.innerHTML = back + title + '<div class="hdr-spacer"></div><div class="hdr-actions">' + bell + spark + '</div>';
+}
+
+/* ---------- Tab bar ---------- */
+function renderTabbar(name){
+  const hide = ['splash', 'login', 'role', 'signup', 'lesson', 'quiz', 'assistant'].indexOf(name) >= 0;
+  const el = document.getElementById('tabbar');
+  if(hide){ el.style.display = 'none'; el.innerHTML = ''; return; }
+  el.style.display = '';
+  el.innerHTML = TABS.map(t =>
+    '<button class="tab' + (t.r === name ? ' on' : '') + '" data-go="' + t.r + '">' + icon(t.i, 19) + '<span>' + t.label + '</span></button>'
+  ).join('');
+}
+
+/* ---------- Render ---------- */
+let lastScroll = 0;
+function render(){
+  const { name, args } = parseRoute();
+  const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
+  S.route = route; S.args = args;
+  const view = (typeof V !== 'undefined' && V[route]) ? V[route](args) : '<div class="screen"><p>الصفحة غير موجودة</p></div>';
+  renderHeader(route);
+  renderTabbar(route);
+  document.getElementById('main').innerHTML = view;
+  document.documentElement.setAttribute('data-theme', S.theme);
+  window.scrollTo(0, 0);
+  lastScroll = 0;
+  const tb = document.getElementById('tabbar');
+  if(tb) tb.classList.remove('hide');
+  if(route === 'assistant') scrollChat();
+}
+function scrollChat(){
+  requestAnimationFrame(function(){
+    window.scrollTo(0, document.body.scrollHeight);
+  });
+}
+
+/* ---------- Sheet ---------- */
+function openSheet(html){
+  const w = document.getElementById('sheet');
+  w.className = 'sheet-wrap open';
+  w.innerHTML = '<div class="sheet-scrim" data-close-sheet></div><div class="sheet"><div class="grab"></div>' +
+    '<button class="sheet-close" data-close-sheet aria-label="إغلاق">' + icon('close', 16) + '</button>' + html + '</div>';
+}
+function closeSheet(){
+  const w = document.getElementById('sheet');
+  w.className = 'sheet-wrap';
+  w.innerHTML = '';
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ---------- Payment sheet ---------- */
+function paySheet(opts){
+  openSheet(
+    '<h3>' + opts.title + '</h3>' +
+    '<p class="small muted" style="margin:0 0 12px">' + opts.sub + '</p>' +
+    '<div class="card press" style="padding:12px 14px">' + opts.rows + '</div>' +
+    '<p class="tiny" style="margin:13px 0 4px">اختر طريقة الدفع</p>' +
+    DB.pays.map((m, i) =>
+      '<button class="pay-opt' + (S.payMethod === i ? ' on' : '') + '" data-act="pickPay" data-v="' + i + '">' +
+        '<span class="mark">' + payMark(m.mark) + '</span>' +
+        '<span class="grow">' + m.label + '<span class="tiny" style="display:block;font-weight:500;margin-top:1px">' + m.hint + '</span></span>' +
+        icon('check', 16) +
+      '</button>'
+    ).join('') +
+    '<button class="btn primary block" style="margin-top:16px" data-act="' + opts.confirmAct + '" data-v="' + opts.id + '">ادفع ' + money(opts.amount) + '</button>' +
+    '<p class="tiny center" style="margin:10px 0 0">دفع آمن · استرداد خلال 14 يوم</p>'
+  );
+}
+
+/* ---------- Actions ---------- */
+const ACT = {
+  soon: () => toast('قريبًا على المنصة'),
+  setTheme(v){
+    S.theme = v === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', S.theme);
+    save(); render();
+  },
+  filter(v){ S.filter = v; render(); },
+  sort(v){ S.sort = v; render(); },
+  view(v){ S.view = v; render(); },
+  search(v){ S.search = v; render(); },
+  role(v){ S.role = v; save(); render(); },
+  savedTab(v){ S.savedTab = v; render(); },
+  myTab(v){ S.myTab = v; render(); },
+  setTab(v){ S.lessonTab = v; render(); },
+
+  /* إنشاء حساب */
+  pickStage(v){ S.signup.stage = v; S.signup.step = 2; render(); },
+  pickSchool(v){ S.signup.school = v; S.signup.step = 3; render(); },
+  pickTrack(v){ S.signup.track = v; render(); },
+  signupBack(){
+    if(S.signup.step > 1){ S.signup.step -= 1; render(); }
+    else go('login');
+  },
+  finishSignup(){
+    if(!S.signup.track){ toast('اختار المسار الأول'); return; }
+    S.role = 'student'; save();
+    toast('تم إنشاء حسابك يا ' + DB.user.short + ' — أهلاً بيك');
+    go('home');
+  },
+
+  /* الدفع */
+  pay(cid){
+    const c = courseById(cid);
+    paySheet({
+      title: 'إتمام الاشتراك', sub: c.title, id: cid, amount: c.price, confirmAct: 'confirmPay',
+      rows: '<div class="kv"><span>سعر الكورس</span><b>' + money(c.price) + '</b></div>' +
+            '<div class="kv"><span>رسوم المنصة</span><b>0 ج.م</b></div>' +
+            '<div class="kv"><span>الإجمالي</span><b>' + money(c.price) + '</b></div>'
+    });
+  },
+  pickPay(v, el){
+    S.payMethod = Number(v);
+    document.querySelectorAll('.pay-opt').forEach(function(b){ b.classList.remove('on'); });
+    if(el) el.classList.add('on');
+  },
+  confirmPay(cid){
+    const c = courseById(cid);
+    S.enrolled[cid] = true; save(); closeSheet(); render();
+    toast('تم تفعيل «' + c.subject + '» — بالتوفيق يا ' + DB.user.short);
+  },
+  payPkg(id){
+    const p = DB.packages.filter(x => x.id === id)[0];
+    paySheet({
+      title: p.title, sub: p.sub + ' · ' + p.courses + ' كورس', id: id, amount: p.price, confirmAct: 'confirmPkg',
+      rows: '<div class="kv"><span>سعر الباقة</span><b>' + money(p.price) + '</b></div>' +
+            '<div class="kv"><span>بدل ' + p.old + ' ج.م</span><b style="color:var(--good)">توفير ' + p.save + ' ج.م</b></div>' +
+            '<div class="kv"><span>الإجمالي</span><b>' + money(p.price) + '</b></div>'
+    });
+  },
+  confirmPkg(id){
+    const p = DB.packages.filter(x => x.id === id)[0];
+    if(p.id === 'sci'){ S.enrolled.chem3 = true; S.enrolled.bio3 = true; S.enrolled.phys3 = true; }
+    if(p.id === 'all'){ DB.courses.forEach(c => { S.enrolled[c.id] = true; }); }
+    if(p.id === 'py'){ S.enrolled.py = true; }
+    save(); closeSheet(); render();
+    toast('تم تفعيل ' + p.title);
+  },
+
+  /* الدرس والكويز */
+  complete(cid, n){
+    S.done[lessonKey(cid, n)] = !S.done[lessonKey(cid, n)];
+    save(); render();
+    toast(S.done[lessonKey(cid, n)] ? 'تم تسجيل الدرس كمكتمل' : 'تم إلغاء الإكمال');
+  },
+  quizPick(i){ S.quiz.picked = Number(i); render(); },
+  quizSubmit(){ if(S.quiz.picked === null){ toast('اختر إجابة الأول'); return; } S.quiz.submitted = true; render(); },
+  quizReset(){ S.quiz = { picked: null, submitted: false }; render(); },
+  play(){ toast('الفيديو بيشتغل على المنصة — ده نموذج تصميم'); },
+  rate(v){ S.rate = Number(v); render(); toast('سجّلنا تقييمك ' + v + ' من 5'); },
+  saveNote(cid, n){
+    const el = document.querySelector('[data-note-input]');
+    if(el){ S.notes[lessonKey(cid, n)] = el.value; save(); toast('تم حفظ الملاحظة'); }
+  },
+
+  /* المتجر والحساب */
+  addCart(){ S.cart += 1; save(); render(); toast('تمت الإضافة للسلة'); },
+  readAll(){ DB.notifications.forEach(n => n.unread = false); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
+  supportSend(){
+    const el = document.querySelector('[data-support-input]');
+    if(el && el.value.trim().length < 4){ toast('اكتب رسالتك الأول'); return; }
+    if(el) el.value = '';
+    toast('وصلتنا رسالتك — هيرد عليك فريق الدعم');
+  },
+  copyCode(){ toast('تم نسخ كود الطالب'); },
+  togglePref(v){ S.prefs[v] = !S.prefs[v]; save(); render(); },
+
+  /* مساعد خطوة */
+  chatReset(){
+    S.msgs = DB.chat.map(m => Object.assign({}, m));
+    S.typing = false;
+    render();
+    toast('بدأنا محادثة جديدة');
+  },
+  chatQuick(v){
+    const text = v;
+    pushMe(text);
+    render(); scrollChat();
+    setTimeout(function(){
+      const reply = DB.chatReplies[text] || 'تحت أمرك — أقدر أشرح الدرس خطوة بخطوة، أو أجيبلك أسئلة عليه. تحب نبدأ بإيه؟';
+      S.msgs.push({ from: 'ai', text: reply });
+      S.typing = false;
+      render(); scrollChat();
+    }, 900);
+  },
+  chatSend(){
+    const el = document.querySelector('[data-chat-input]');
+    if(!el) return;
+    const text = el.value.trim();
+    if(text.length < 2){ toast('اكتب سؤالك الأول'); return; }
+    pushMe(text);
+    el.value = '';
+    render(); scrollChat();
+    setTimeout(function(){
+      const reply = replyFor(text);
+      S.msgs.push({ from: 'ai', text: reply });
+      S.typing = false;
+      render(); scrollChat();
+    }, 950);
+  }
+};
+
+function pushMe(text){
+  S.msgs.push({ from: 'me', text: text });
+  S.typing = true;
+}
+function replyFor(text){
+  const t = text.toLowerCase();
+  if(/قصور|عزم/.test(t)) return 'عزم القصور الذاتي بيقيس مقاومة الجسم للدوران، وبيزيد مع مربع نصف القطر: <b>I = Σ m r²</b>. تحب نطبّقها على مسألة من الدرس ٤؟';
+  if(/سعر|اشتراك|باقة|فلوس|دفع/.test(t)) return 'الباقات عندنا: <b>باقة العلوم</b> 2,100 ج.م، <b>الباقة الشاملة</b> 3,400 ج.م، و<b>باقة البرمجة</b> 1,200 ج.م. وكلها بتتقسم على فوري وإنستاباي وفودافون كاش وتيلدا.';
+  if(/كويز|امتحان|أسئلة/.test(t)) return 'أقدر أعملك كويز قصير على الدرس اللي وقفت عنده — ٥ أسئلة ومراجعة بعد التسليم.';
+  if(/كورس|ترشيح|أذاكر/.test(t)) return 'على مسارك (علمي علوم · لغات)، أهم ٣ كورسات: الفيزياء مع د. أحمد الشريف، الكيمياء مع د. منى السيد، والأحياء مع د. شريف صبحي.';
+  if(/فين وقفت|وقفت/.test(t)) return 'وقفت عند <b>الدرس ٧ — توصيل المقاومات على التوالي والتوازي</b> في كورس الفيزياء. فاضلك ٣ دروس وتخلص الفصل التاني.';
+  return 'فهمت سؤالك. أقدر أساعدك في: شرح درس، تلخيص فصل، أسئلة تدريبية، أو اختيار الكورس المناسب. تحب نبدأ بإيه؟';
+}
+
+/* ---------- Events ---------- */
+document.addEventListener('click', function(e){
+  const t = e.target.closest('[data-go],[data-back],[data-act],[data-close-sheet]');
+  if(!t) return;
+  if(t.hasAttribute('data-close-sheet')){ closeSheet(); return; }
+  if(t.hasAttribute('data-back')){ history.length > 1 ? history.back() : go('home'); return; }
+  if(t.hasAttribute('data-go')){ go(t.getAttribute('data-go')); return; }
+  const act = t.getAttribute('data-act');
+  const fn = ACT[act];
+  if(fn){
+    const v = t.getAttribute('data-v');
+    fn(v, t);
+  }
+});
+
+document.addEventListener('input', function(e){
+  const el = e.target;
+  if(el.hasAttribute('data-search')){
+    S.search = el.value;
+    const list = document.getElementById('course-list');
+    if(list && typeof V !== 'undefined' && V.courseList) list.innerHTML = V.courseList();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && e.target && e.target.hasAttribute('data-chat-input')){
+    e.preventDefault();
+    ACT.chatSend();
+  }
+});
+
+let ticking = false;
+window.addEventListener('scroll', function(){
+  if(ticking) return;
+  ticking = true;
+  requestAnimationFrame(function(){
+    const y = window.scrollY || 0;
+    const tb = document.getElementById('tabbar');
+    if(tb && tb.style.display !== 'none'){
+      if(y > lastScroll + 14 && y > 70) tb.classList.add('hide');
+      else if(y < lastScroll - 8) tb.classList.remove('hide');
+    }
+    lastScroll = y;
+    ticking = false;
+  });
+}, { passive: true });
+
+window.addEventListener('hashchange', render);
+
+/* ---------- Boot ---------- */
+function boot(){
+  load();
+  S.msgs = DB.chat.map(m => Object.assign({}, m));
+  if(!location.hash) location.hash = '#/home';
+  render();
+}
