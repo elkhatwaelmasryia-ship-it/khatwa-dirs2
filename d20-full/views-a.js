@@ -151,8 +151,9 @@ V.home = function(){
       '<span class="ava md acc">أم</span>' +
       '<div class="grow"><b style="font-size:15px">أهلاً بيك، ' + u.short + '</b>' +
         '<div class="tiny">' + u.grade + ' · علمي علوم</div></div>' +
-      '<span class="badge ok">' + icon('fire', 12) + ' <span class="num">' + u.streak + '</span> يوم متواصل</span>' +
+      '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
     '</div>' +
+    '<div class="inline" style="margin-top:8px"><span class="badge ok">' + icon('fire', 12) + ' <span class="num">' + u.streak + '</span> يوم متواصل</span></div>' +
 
     '<div class="sec">' +
       '<div class="card gloss" style="padding:16px">' +
@@ -166,7 +167,7 @@ V.home = function(){
           '<i style="width:' + courseProgress(cur) + '%;background:linear-gradient(90deg,#eaf3fb,#b9d5ec)"></i></div>' +
         '<div class="inline" style="justify-content:space-between;margin-top:12px">' +
           '<span class="tiny">أنجزت <span class="num">' + courseProgress(cur) + '%</span> من الكورس</span>' +
-          '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)" data-go="lesson/' + cur.id + '/' + nextLesson.n + '">كمّل الدرس ' + icon('play', 14) + '</button>' +
+          '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)" data-go="lesson/' + cur.id + '/' + nextLesson.n + '">كمّل الدرس ' + icon('play', 14) + '</button>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -288,7 +289,7 @@ V.mycourses = function(){
       '<div class="inline" style="justify-content:space-between;align-items:flex-end;margin-top:12px">' +
         '<div><div class="tiny">متوسط تقدّمك</div>' +
           '<div style="font-size:26px;font-weight:700;letter-spacing:-.9px;line-height:1.2" class="num">' + avg + '%</div></div>' +
-        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="courses">اكتشف كورسات</button>' +
+        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="courses">اكتشف كورسات</button>' +
       '</div>' +
     '</div>' +
 
@@ -431,7 +432,7 @@ V.course = function(args){
               '<div><span class="tiny">سعر الكورس كامل</span>' +
                 '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">' + money(c.price) + '</span>' +
                 '<span class="old">' + c.old + ' ج.م</span></div></div>' +
-              '<button class="btn" style="background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button>' +
+              '<button class="btn" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button>' +
             '</div>' +
           '</div>') +
     '</div>' +

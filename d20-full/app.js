@@ -97,37 +97,9 @@ function courseProgress(c){
 }
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
-/* ---------- Header ---------- */
-function renderHeader(name){
-  const cfg = HDR[name] || { title: 'الخطوة أكاديمي' };
-  const el = document.getElementById('hdr');
-  if(name === 'splash'){ el.style.display = 'none'; el.innerHTML = ''; return; }
-  el.style.display = '';
-  const back = cfg.back
-    ? '<button class="icon-btn" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>'
-    : '';
-  const bell = (name === 'home' || name === 'mycourses' || name === 'courses' || name === 'packages' || name === 'teachers')
-    ? '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>'
-    : '';
-  const spark = (name === 'home' || name === 'mycourses' || name === 'courses')
-    ? '<button class="icon-btn accent" data-go="assistant" aria-label="مساعد خطوة">' + icon('spark', 18) + '</button>'
-    : '<button class="icon-btn accent" data-go="support" aria-label="الدعم">' + icon('headset', 18) + '</button>';
-
-  if(cfg.ai){
-    el.innerHTML = back +
-      '<div class="hdr-brand"><div class="logo-tile" style="width:40px"><img src="logo-mark.png" alt="مساعد خطوة"></div>' +
-      '<div class="hdr-titles"><b>مساعد خطوة</b><span style="color:var(--good)">متصل · بيرد في ثواني</span></div></div>' +
-      '<div class="hdr-spacer"></div>' +
-      '<div class="hdr-actions"><button class="icon-btn" data-act="chatReset" aria-label="محادثة جديدة">' + icon('history', 18) + '</button></div>';
-    return;
-  }
-
-  const title = back
-    ? '<div class="hdr-titles"><b>' + cfg.title + '</b>' + (cfg.sub ? '<span>' + cfg.sub + '</span>' : '') + '</div>'
-    : '<div class="hdr-brand"><div class="logo-tile"><img src="logo-mark.png" alt="الخطوة أكاديمي"></div>' +
-      '<div class="hdr-titles"><b>' + cfg.title + '</b>' + (cfg.sub ? '<span>' + cfg.sub + '</span>' : '') + '</div></div>';
-  el.innerHTML = back + title + '<div class="hdr-spacer"></div><div class="hdr-actions">' + bell + spark + '</div>';
-}
+/* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
+const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','settings','support','assistant'];
+function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
 function renderTabbar(name){
@@ -146,9 +118,12 @@ function render(){
   const { name, args } = parseRoute();
   const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
   S.route = route; S.args = args;
-  const view = (typeof V !== 'undefined' && V[route]) ? V[route](args) : '<div class="screen"><p>الصفحة غير موجودة</p></div>';
+  let view = (typeof V !== 'undefined' && V[route]) ? V[route](args) : '<div class="screen"><p>الصفحة غير موجودة</p></div>';
   renderHeader(route);
   renderTabbar(route);
+  if(NEED_BACK.indexOf(route) >= 0){
+    view = '<div class="topnav"><button class="icon-btn" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button></div>' + view;
+  }
   document.getElementById('main').innerHTML = view;
   document.documentElement.setAttribute('data-theme', S.theme);
   window.scrollTo(0, 0);

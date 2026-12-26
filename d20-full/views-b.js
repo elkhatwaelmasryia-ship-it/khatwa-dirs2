@@ -138,7 +138,7 @@ V.packages = function(){
       '<div class="stack" style="margin-top:14px">' +
         feat.items.map(i => '<div class="inline small" style="gap:8px;opacity:.94">' + icon('check', 14) + '<span>' + i + '</span></div>').join('') +
       '</div>' +
-      '<button class="btn block" style="margin-top:15px;background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)" data-act="payPkg" data-v="' + feat.id + '">اشترك في الباقة</button>' +
+      '<button class="btn block" style="margin-top:15px;background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)" data-act="payPkg" data-v="' + feat.id + '">اشترك في الباقة</button>' +
     '</div>' +
 
     '<div class="sec">' +
@@ -243,7 +243,7 @@ V.account = function(){
       '<div style="position:absolute;inset-inline-end:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)"></div>' +
       '<div style="position:absolute;inset-inline-start:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%)"></div>' +
       '<div class="row" style="position:relative">' +
-        '<span class="ava lg" style="background:rgba(255,255,255,.92);color:#25405a;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)">أم</span>' +
+        '<span class="ava lg" style="background:rgba(255,255,255,.92);color:#0a3f7d;box-shadow:0 10px 22px -12px rgba(0,0,0,.6)">أم</span>' +
         '<div class="grow"><b style="font-size:16px">' + u.name + '</b>' +
           '<div class="tiny" style="margin-top:2px">' + u.grade + '</div>' +
           '<div class="tiny">' + u.track + '</div></div>' +
@@ -408,7 +408,7 @@ V.saved = function(args){
       '<div class="inline" style="justify-content:space-between;align-items:flex-end;margin-top:12px">' +
         '<div><div class="tiny">حجم المحفوظات</div>' +
           '<div style="font-size:22px;font-weight:700;letter-spacing:-.8px;line-height:1.2" class="num">12.4 <span style="font-size:12px;font-weight:600">ميجا</span></div></div>' +
-        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="store">زود ملفات</button>' +
+        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="store">زود ملفات</button>' +
       '</div>' +
     '</div>' +
     DB.saved.map(f =>
@@ -426,7 +426,7 @@ V.saved = function(args){
       '<div style="font-size:28px;font-weight:700;letter-spacing:-1px;margin-top:14px">' + money(DB.wallet.balance) + '</div>' +
       '<p class="tiny" style="margin:4px 0 14px">تقدر تشحن وتدفع كورساتك من المحفظة مباشرة</p>' +
       '<div class="inline" style="gap:9px">' +
-        '<button class="btn sm block" style="background:rgba(255,255,255,.94);color:#25405a;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="soon">شحن الرصيد</button>' +
+        '<button class="btn sm block" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="soon">شحن الرصيد</button>' +
         '<button class="btn sm block" style="background:rgba(255,255,255,.16);color:#eef5fb;box-shadow:none;border:1px solid rgba(255,255,255,.24)" data-act="soon">كود شحن</button>' +
       '</div>' +
     '</div>' +
