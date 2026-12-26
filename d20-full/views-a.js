@@ -8,13 +8,15 @@ function nextLessonOf(c){
 }
 function resumeChip(c){
   const n = nextLessonOf(c);
-  if(S.resumeHidden){
-    return '<div class="resume mini"><button class="resume-arrow" data-act="toggleResume" aria-label="وريني مكان وقفت">' + icon('chev', 13) + '</button></div>';
-  }
+  if(S.resumeHidden) return '';
   return '<div class="resume">' +
     '<button class="resume-go" data-go="lesson/' + c.id + '/' + n.n + '">' + icon('play', 12) + '<span>كمّل من حيث وقفت</span></button>' +
     '<button class="resume-arrow" data-act="toggleResume" aria-label="إخفاء">' + icon('chevDown', 13) + '</button>' +
   '</div>';
+}
+function resumeTick(c){
+  if(!S.resumeHidden) return '';
+  return '<button class="resume-tick" data-act="toggleResume" aria-label="كمّل من حيث وقفت">' + icon('chev', 12) + '</button>';
 }
 function pcard(o){
   return '<div class="pcard"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
@@ -28,7 +30,7 @@ function pcard(o){
     '<div class="pcard-body">' +
       '<div class="inline" style="justify-content:space-between;align-items:flex-start;gap:9px">' +
         '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
-          (o.sub ? '<div class="pcard-sub">' + o.sub + '</div>' : '') + '</div>' +
+          (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') + '</div>' +
         '<div class="pcard-price"><b class="num">' + o.price + '</b>' + (o.unit === '' ? '' : '<span>' + (o.unit || 'ج.م') + '</span>') + '</div>' +
       '</div>' +
       (o.resume || '') +
@@ -56,6 +58,7 @@ function courseCard(c, opts){
     chip: c.lessons + ' درس',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     resume: (opts.resume && en) ? resumeChip(c) : '',
+    tick: (opts.resume && en) ? resumeTick(c) : '',
     cta: en ? 'كمّل الدرس' : 'اشترك في الكورس',
     ctaAct: en ? '' : 'pay', ctaV: c.id, ctaGo: 'lesson/' + c.id + '/' + n.n,
     go: 'course/' + c.id
