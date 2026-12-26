@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخطوة أكاديمي — d24 · أرابيسك حديث</title>
+<meta name="description" content="اتجاه تصميم d24 لمنصة الخطوة أكاديمي: أرابيسك حديث، إنديجو غامق وتركواز.">
+<link rel="icon" href="assets/logo-mark.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.4 12 3.6l8 6.8V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.6A2.6 2.6 0 0 1 7.1 3H19v15.4H7.1a2.6 2.6 0 0 0-2.6 2.6z"/><path d="M19 18.4V21H7.1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="m20.2 20.2-3.9-3.9"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6.2 9.4a5.8 5.8 0 0 1 11.6 0c0 4 1.5 5.6 1.5 5.6H4.7s1.5-1.6 1.5-5.6z"/><path d="M10 18.6a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.4a7.2 7.2 0 0 1 14.4 0"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.6"/><path d="M8.6 10V7.6a3.4 3.4 0 0 1 6.8 0V10"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol id="i-chev-r" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.9"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.8 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.9l5.8-.8z"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M5 19.5h14"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v6.8a2.6 2.6 0 0 1-2.6 2.6H10l-4.6 3.4V16H6.6A2.6 2.6 0 0 1 4 13.4z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.2c3 3.9 5 5.9 5 8.9a5 5 0 0 1-10 0c0-1.7.8-3 1.9-4.3.4 1.1 1.3 1.7 1.3 2.6.8-2.1.6-4.7 1.8-7.2z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4.5 4.5v15h15"/><path d="M8.5 16v-4.5M12.5 16V8M16.5 16v-2.5"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.6"/><path d="M3 10.2h18"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.4 19 6v6c0 4-3 6.7-7 8-4-1.3-7-4-7-8V6z"/><path d="m9.2 12 2 2 3.6-3.6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m0 0-5.4-5.4M19 12l-5.4 5.4"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v3.4M12 17.6V21M3 12h3.4M17.6 12H21M5.8 5.8l2.4 2.4M15.8 15.8l2.4 2.4M18.2 5.8l-2.4 2.4M8.2 15.8l-2.4 2.4"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 4h11v16.5L12 16.6l-5.5 3.9z"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7.2h7.6M17.4 7.2h2.6M4 12h2.6M12.4 12h7.6M4 16.8h7.6M17.4 16.8h2.6"/><circle cx="14.6" cy="7.2" r="2.2"/><circle cx="9.4" cy="12" r="2.2"/><circle cx="14.6" cy="16.8" r="2.2"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9.5 4H5v16h4.5"/><path d="M14 8l4 4-4 4M9 12h9"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="12.4" height="12" rx="2.6"/><path d="m15.4 10.4 5.6-2.8v8.8l-5.6-2.8z"/></symbol>
+<symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3.4h8l4.4 4.4v12.8H6z"/><path d="M14 3.4v4.4h4.4"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.3c-.7.4-1.1 1-1.1 1.8"/><circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v4.2a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.2H4.4v1.6a3 3 0 0 0 3.1 3M16.5 5.2h3.1v1.6a3 3 0 0 1-3.1 3"/><path d="M9.2 20h5.6M12 13v7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8.5h3l1.4-2.2h8.2l1.4 2.2h3v11h-17z"/><circle cx="12" cy="13.4" r="3.3"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-star8" viewBox="0 0 24 24"><path d="M12 2.6 15 9l6.4 3-6.4 3-3 6.4L9 15 2.6 12 9 9z"/></symbol>
+</defs>
+</svg>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brandline">
+      <div class="plate"><img src="assets/logo.png" alt="الخطوة أكاديمي"><span class="sep"></span><img src="assets/logo-mark.png" alt="علامة الخطوة أكاديمي"></div>
+      <div>
+        <h1>الخطوة أكاديمي — <em>d24</em> أرابيسك حديث</h1>
+        <p>هندسة إسلامية معاصرة · إنديجو غامق وتركواز · أسطح لامعة · خط هندسي</p>
+      </div>
+    </div>
+    <div class="toolbar" role="group" aria-label="طريقة العرض">
+      <button type="button" data-view="gallery" aria-pressed="true">كل الشاشات</button>
+      <button type="button" data-view="single" aria-pressed="false">شاشة واحدة</button>
+    </div>
+  </header>
+  <div class="meta-row">
+    <span><b>18</b> شاشة</span>
+    <span>مقاس <b>390×844</b></span>
+    <span>عربي <b>RTL</b></span>
+    <span><b>0</b> أخطاء كونسول</span>
+  </div>
+
+  <main class="grid" id="grid">
+
+<!-- 1 · الدخول -->
+<div class="frame-wrap" data-frame="login">
+<section class="screen" data-screen="login" data-name="الدخول">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="body" style="padding:0 24px">
+    <div style="padding-top:26px"><div class="plate" style="padding:18px 26px;border-radius:22px;justify-content:center"><img src="assets/logo.png" alt="الخطوة أكاديمي" style="height:64px"></div></div>
+    <div style="margin-top:38px">
+      <div class="eyebrow">منصة تعليمية · مصر</div>
+      <h1 class="h-lg" style="font-size:32px;margin-top:12px;line-height:1.28">كل خطوة<br><span style="color:var(--turq)">بتبني مستقبلك</span></h1>
+      <p class="muted small" style="margin:14px 0 0;max-width:302px;line-height:1.7">كورسات ومراجعات وامتحانات مع مدرسين معتمدين، ومتابعة لحظية لكل خطوة بتعملها.</p>
+    </div>
+    <div style="margin-top:30px">
+      <label class="tiny muted-2" for="phone">رقم الموبايل</label>
+      <div class="field"><span class="cc">+20</span><span class="vline"></span><input id="phone" type="tel" value="106 138 6911" dir="ltr" aria-label="رقم الموبايل"></div>
+      <button class="btn btn-p" style="margin-top:14px" data-go="home">متابعة <svg><use href="#i-arrow"/></svg></button>
+      <div class="orline">أو</div>
+      <div class="row" style="gap:10px">
+        <button class="btn btn-g" style="font-size:13px"><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:currentColor;stroke:none"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.7.8-3.4.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.2 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.6-1-2.6-3.8zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2-.5 2.7-1.3z"/></svg>آبل</button>
+        <button class="btn btn-g" style="font-size:13px"><svg viewBox="0 0 48 48" style="width:17px;height:17px;stroke:none"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.4 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.1h12.7c-.3 2.1-1.6 5.2-4.6 7.3l7.6 5.9c4.5-4.2 6.8-10.3 6.8-17.2z"/><path fill="#FBBC05" d="M10.3 28.7A14.6 14.6 0 0 1 9.5 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.5 10.8z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.6l-7.6-5.9c-2 1.4-4.7 2.4-7.7 2.4-6.4 0-11.8-3.9-13.7-9.4l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>جوجل</button>
+      </div>
+      <p class="tiny muted-3" style="text-align:center;margin:18px 0 0;line-height:1.7">بالدخول أنت توافق على <span style="color:var(--muted)">شروط الاستخدام</span> و<span style="color:var(--muted)">سياسة الخصوصية</span></p>
+      <div class="orn-line" style="margin:22px 0 0"><svg><use href="#i-star8"/></svg></div>
+      <div class="row" style="justify-content:center;gap:18px;margin-top:20px">
+        <div style="text-align:center"><div class="num" style="font-family:var(--font-d);font-weight:800;font-size:16px">12,400</div><div class="tiny muted-3">طالب</div></div>
+        <div style="width:1px;height:26px;background:var(--line)"></div>
+        <div style="text-align:center"><div class="num" style="font-family:var(--font-d);font-weight:800;font-size:16px">40</div><div class="tiny muted-3">مدرس معتمد</div></div>
+        <div style="width:1px;height:26px;background:var(--line)"></div>
+        <div style="text-align:center"><div class="num" style="font-family:var(--font-d);font-weight:800;font-size:16px">4.9</div><div class="tiny muted-3">تقييم المنصة</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 2 · الرئيسية -->
+<div class="frame-wrap" data-frame="home">
+<section class="screen" data-screen="home" data-name="الرئيسية">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="body">
+    <div class="between" style="margin:2px 0 12px">
+      <div>
+        <div class="tiny muted-2">مساء الخير</div>
+        <div class="h-md" style="font-size:20px">أحمد مصطفى</div>
+      </div>
+      <div class="row" style="gap:8px">
+        <button class="iconbtn" data-go="search" aria-label="بحث"><svg><use href="#i-search"/></svg></button>
+        <button class="iconbtn" data-go="notifications" aria-label="إشعارات" style="position:relative"><svg><use href="#i-bell"/></svg><span style="position:absolute;top:9px;inset-inline-start:10px;width:6px;height:6px;border-radius:50%;background:var(--turq);box-shadow:0 0 8px var(--turq)"></span></button>
+        <div class="avatar" data-go="account" role="button" tabindex="0" aria-label="حسابي">أ</div>
+      </div>
+    </div>
+    <div class="hero" data-go="lesson" role="button" tabindex="0">
+      <svg class="arch" viewBox="0 0 150 180" aria-hidden="true"><path d="M75 10c30 0 51 23 51 56v104H24V66C24 33 45 10 75 10Z"/><path d="M75 30c19 0 33 16 33 39v101H42V69c0-23 14-39 33-39Z" opacity=".55"/></svg>
+      <div class="top">
+        <div>
+          <div class="eyebrow">كمّل من حيث وقفت</div>
+          <h4>الفيزياء — الحركة الدورانية</h4>
+          <div class="meta">الدرس 4 · 18:42 · أ. محمود الشريف</div>
+        </div>
+        <div class="play"><svg><use href="#i-play"/></svg></div>
+      </div>
+      <div class="prog"><div class="between"><span>62% من الدرس</span><span class="num">11:34 / 18:42</span></div><div class="bar"><i style="width:62%"></i></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><svg><use href="#i-spark"/></svg><b class="num">1,240</b><span>نقطة خطوة</span></div>
+      <div class="stat"><svg><use href="#i-flame"/></svg><b class="num">7</b><span>أيام متواصلة</span></div>
+      <div class="stat"><svg><use href="#i-chart"/></svg><b class="num">68%</b><span>نسبة الإنجاز</span></div>
+    </div>
+    <div class="sect"><h3>كورساتك</h3><a data-go="courses">كل الكورسات</a></div>
+    <div class="hscroll">
+      <article class="crs" data-go="course">
+        <div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg><span class="tag">3 ثانوي</span></div>
+        <div class="info"><h5>الفيزياء</h5><div class="sub">أ. محمود الشريف</div><div class="prog"><div class="bar"><i style="width:76%"></i></div><b>76%</b></div></div>
+      </article>
+      <article class="crs" data-go="course">
+        <div class="cover cv-chem"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(178,170,255,.48)" stroke-width="1"><path d="M108 26l24 14v28l-24 14-24-14V40z"/><circle cx="108" cy="54" r="11" opacity=".6"/><path d="M136 32l16 9v18" opacity=".45"/><path d="M80 76l-16 9" opacity=".45"/><path d="M100 44h16M100 64h16" opacity=".35"/></g><circle cx="108" cy="54" r="2.6" fill="#BEB8FF"/></svg><span class="tag">3 ثانوي</span></div>
+        <div class="info"><h5>الكيمياء</h5><div class="sub">د. منى السيد</div><div class="prog"><div class="bar"><i style="width:54%"></i></div><b>54%</b></div></div>
+      </article>
+      <article class="crs" data-go="course">
+        <div class="cover cv-py"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1.4"><path d="M94 34 72 60l22 26M126 34l22 26-22 26"/><path d="M113 24l-8 72" opacity=".4"/></g><circle cx="58" cy="92" r="2.2" fill="rgba(124,243,226,.65)"/><circle cx="152" cy="30" r="2.2" fill="rgba(124,243,226,.65)"/></svg><span class="tag">برمجة</span></div>
+        <div class="info"><h5>Python من الصفر</h5><div class="sub">م. يوسف عادل</div><div class="prog"><div class="bar"><i style="width:12%"></i></div><b>12%</b></div></div>
+      </article>
+    </div>
+    <div class="sect"><h3>باقة مقترحة لك</h3><a data-go="packages">كل الباقات</a></div>
+    <div class="card sheen" data-go="packages" role="button" tabindex="0" style="cursor:pointer">
+      <div class="row" style="padding:13px 14px;gap:12px">
+        <div class="cover cv-pkg" style="width:58px;height:58px;border-radius:15px;flex:0 0 58px;border:1px solid rgba(255,255,255,.14)"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.5)" stroke-width="1"><path d="M112 18 164 58 112 98 60 58Z"/><path d="M86 34h52v48H86z" opacity=".4"/><path d="M112 38 136 58 112 78 88 58Z" opacity=".6"/></g></svg>
+        </div>
+        <div style="flex:1;min-width:0">
+          <div class="row" style="gap:6px"><b class="h-sm" style="font-size:14px">باقة الثانوية العامة</b><span class="badge gold">خصم 15%</span></div>
+          <div class="tiny muted-2" style="margin-top:2px">فيزياء + كيمياء + أحياء · 3 كورسات</div>
+        </div>
+        <div style="text-align:left;flex:0 0 auto">
+          <div class="num" style="font-family:var(--font-d);font-weight:800;font-size:16px">1,950 <span class="tiny muted-2">ج.م</span></div>
+          <div class="tiny muted-3 num" style="text-decoration:line-through;font-size:10px">2,300</div>
+        </div>
+      </div>
+    </div>
+    <div class="orn-line" style="margin:20px 0 6px"><svg><use href="#i-star8"/></svg></div>
+    <div class="row" style="justify-content:center;gap:8px;padding-bottom:12px">
+      <div class="plate" style="padding:4px 8px;border-radius:8px"><img src="assets/logo-mark.png" alt="" style="height:15px"></div>
+      <span class="tiny muted-3">منصة تعليمية معتمدة · الخطوة أكاديمي</span>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button class="tab on" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 3 · البحث -->
+<div class="frame-wrap" data-frame="search">
+<section class="screen" data-screen="search" data-name="البحث">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>البحث</h2><button class="iconbtn" data-go="courses" aria-label="فلترة"><svg><use href="#i-filter"/></svg></button></div>
+  <div class="body">
+    <div class="field" style="margin-top:2px"><svg style="width:17px;height:17px;fill:none;stroke:var(--muted-2);stroke-width:1.8"><use href="#i-search"/></svg><input type="search" placeholder="ابحث عن كورس، مدرس، أو درس" aria-label="بحث"></div>
+    <div class="chip-row" style="margin-top:14px">
+      <span class="chip on">الكل</span><span class="chip">فيزياء</span><span class="chip">كيمياء</span><span class="chip">أحياء</span><span class="chip">برمجة</span><span class="chip">مراجعات</span>
+    </div>
+    <div class="sect"><h3>آخر ما بحثت عنه</h3><a>مسح</a></div>
+    <div class="stack" style="gap:8px">
+      <div class="li" data-go="course"><div class="ico"><svg><use href="#i-search"/></svg></div><div class="txt"><b>العجلة المركزية</b><span>فيزياء · 3 ثانوي</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li" data-go="course"><div class="ico"><svg><use href="#i-search"/></svg></div><div class="txt"><b>التفاعلات العضوية</b><span>كيمياء · 3 ثانوي</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li" data-go="teacher"><div class="ico"><svg><use href="#i-search"/></svg></div><div class="txt"><b>م. يوسف عادل</b><span>مدرس برمجة</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+    </div>
+    <div class="sect"><h3>الأكثر مشاهدة هذا الأسبوع</h3></div>
+    <div class="stack" style="gap:10px;padding-bottom:18px">
+      <article class="crs wide" data-go="course"><div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg></div><div class="info"><h5>الفيزياء — 3 ثانوي</h5><div class="sub">48 درس · 12 ساعة</div><div class="between"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="price">850 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+      <article class="crs wide" data-go="course"><div class="cover cv-chem"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(178,170,255,.48)" stroke-width="1"><path d="M108 26l24 14v28l-24 14-24-14V40z"/><circle cx="108" cy="54" r="11" opacity=".6"/><path d="M136 32l16 9v18" opacity=".45"/><path d="M80 76l-16 9" opacity=".45"/><path d="M100 44h16M100 64h16" opacity=".35"/></g><circle cx="108" cy="54" r="2.6" fill="#BEB8FF"/></svg></div><div class="info"><h5>الكيمياء — 3 ثانوي</h5><div class="sub">42 درس · 10 ساعات</div><div class="between"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="price">750 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+      <article class="crs wide" data-go="course"><div class="cover cv-py"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1.4"><path d="M94 34 72 60l22 26M126 34l22 26-22 26"/><path d="M113 24l-8 72" opacity=".4"/></g><circle cx="58" cy="92" r="2.2" fill="rgba(124,243,226,.65)"/><circle cx="152" cy="30" r="2.2" fill="rgba(124,243,226,.65)"/></svg></div><div class="info"><h5>Python من الصفر</h5><div class="sub">30 درس · 8 ساعات</div><div class="between"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="price">950 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button class="tab" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 4 · كورساتي -->
+<div class="frame-wrap" data-frame="courses">
+<section class="screen" data-screen="courses" data-name="كورساتي">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g3"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>كورساتي</h2><button class="iconbtn" data-go="search" aria-label="بحث"><svg><use href="#i-search"/></svg></button></div>
+  <div class="body">
+    <div class="card sheen" style="padding:16px">
+      <div class="row" style="gap:16px">
+        <div class="ring" style="--p:68"><div><b class="num">68%</b><span>إنجازك</span></div></div>
+        <div style="flex:1">
+          <div class="tiny muted-2">تقدّمك في الترم الأول</div>
+          <div class="h-sm" style="margin:4px 0 8px">12 درس من أصل 18</div>
+          <div class="row" style="gap:6px"><span class="badge"><svg><use href="#i-flame"/></svg>7 أيام</span><span class="badge dim">+320 نقطة</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="seg" style="margin-top:16px">
+      <button class="on" type="button">الجارية</button><button type="button">المكتملة</button><button type="button">كل الكورسات</button>
+    </div>
+    <div class="stack" style="gap:12px;margin-top:14px">
+      <article class="crs wide" data-go="course" style="min-height:118px">
+        <div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg><span class="tag">3 ثانوي</span></div>
+        <div class="info">
+          <div class="between"><h5 style="font-size:15px">الفيزياء</h5><span class="badge">مشترك</span></div>
+          <div class="sub">أ. محمود الشريف · 48 درس</div>
+          <div class="prog"><div class="bar"><i style="width:76%"></i></div><b>76%</b></div>
+          <div class="tiny muted-3" style="margin-top:7px">الدرس التالي: تطبيقات على الحركة الدورانية</div>
+        </div>
+      </article>
+      <article class="crs wide" data-go="course" style="min-height:118px">
+        <div class="cover cv-chem"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(178,170,255,.48)" stroke-width="1"><path d="M108 26l24 14v28l-24 14-24-14V40z"/><circle cx="108" cy="54" r="11" opacity=".6"/><path d="M136 32l16 9v18" opacity=".45"/><path d="M80 76l-16 9" opacity=".45"/><path d="M100 44h16M100 64h16" opacity=".35"/></g><circle cx="108" cy="54" r="2.6" fill="#BEB8FF"/></svg><span class="tag">3 ثانوي</span></div>
+        <div class="info">
+          <div class="between"><h5 style="font-size:15px">الكيمياء</h5><span class="badge">مشترك</span></div>
+          <div class="sub">د. منى السيد · 42 درس</div>
+          <div class="prog"><div class="bar"><i style="width:54%"></i></div><b>54%</b></div>
+          <div class="tiny muted-3" style="margin-top:7px">الدرس التالي: الكحولات والإيثرات</div>
+        </div>
+      </article>
+      <article class="crs wide" data-go="course" style="min-height:118px">
+        <div class="cover cv-bio"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(120,220,245,.45)" stroke-width="1"><path d="M112 4c26 20-26 32 0 56s-26 36 0 56"/><path d="M112 4c-26 20 26 32 0 56s26 36 0 56"/><path d="M99 26h26M95 44h34M99 62h26M95 80h34M99 98h26" opacity=".4"/></g><circle cx="112" cy="60" r="2.6" fill="rgba(150,235,250,.9)"/></svg><span class="tag">3 ثانوي</span></div>
+        <div class="info">
+          <div class="between"><h5 style="font-size:15px">الأحياء</h5><span class="badge">مشترك</span></div>
+          <div class="sub">أ. كريم فتحي · 36 درس</div>
+          <div class="prog"><div class="bar"><i style="width:38%"></i></div><b>38%</b></div>
+          <div class="tiny muted-3" style="margin-top:7px">الدرس التالي: الوراثة المندلية</div>
+        </div>
+      </article>
+      <article class="crs wide" data-go="course" style="min-height:118px">
+        <div class="cover cv-py"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1.4"><path d="M94 34 72 60l22 26M126 34l22 26-22 26"/><path d="M113 24l-8 72" opacity=".4"/></g><circle cx="58" cy="92" r="2.2" fill="rgba(124,243,226,.65)"/><circle cx="152" cy="30" r="2.2" fill="rgba(124,243,226,.65)"/></svg><span class="tag">برمجة</span></div>
+        <div class="info">
+          <div class="between"><h5 style="font-size:15px">Python من الصفر</h5><span class="badge dim">مشتريات</span></div>
+          <div class="sub">م. يوسف عادل · 30 درس</div>
+          <div class="prog"><div class="bar"><i style="width:12%"></i></div><b>12%</b></div>
+          <div class="tiny muted-3" style="margin-top:7px">الدرس التالي: المتغيرات والأنواع</div>
+        </div>
+      </article>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button class="tab" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab on" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 5 · تفاصيل كورس -->
+<div class="frame-wrap" data-frame="course">
+<section class="screen" data-screen="course" data-name="تفاصيل الكورس">
+  <div class="bg"><span class="glow g1"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="body flush">
+    <div class="cover cv-phy" style="height:186px"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg>
+      <div style="position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(180deg,transparent,rgba(8,12,34,.92))"></div>
+      <div style="position:absolute;top:10px;inset-inline:14px;display:flex;justify-content:space-between">
+        <button class="iconbtn" data-go="back" aria-label="رجوع" style="background:rgba(5,8,27,.45);backdrop-filter:blur(8px)"><svg><use href="#i-arrow"/></svg></button>
+        <button class="iconbtn" aria-label="حفظ" style="background:rgba(5,8,27,.45);backdrop-filter:blur(8px)"><svg><use href="#i-bookmark"/></svg></button>
+      </div>
+      <div style="position:absolute;bottom:12px;inset-inline:16px">
+        <span class="badge">الثانوية العامة · علمي</span>
+        <h3 class="h-md" style="margin:8px 0 0;font-size:21px">الفيزياء — الصف الثالث الثانوي</h3>
+      </div>
+    </div>
+    <div style="padding:14px 18px 0">
+      <div class="row" style="justify-content:space-between">
+        <div class="row" style="gap:9px">
+          <div class="avatar sm">م</div>
+          <div><div style="font-size:12.5px;font-weight:500">أ. محمود الشريف</div><div class="tiny muted-2">مدرس فيزياء · 12 سنة خبرة</div></div>
+        </div>
+        <div style="text-align:left">
+          <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <div class="tiny muted-2 num" style="margin-top:2px">4.9 · 1,284 تقييم</div>
+        </div>
+      </div>
+      <div class="row" style="gap:8px;margin-top:14px">
+        <div class="tile" style="flex:1;padding:11px 12px"><b class="num" style="font-size:15px">48</b><span>درس</span></div>
+        <div class="tile" style="flex:1;padding:11px 12px"><b class="num" style="font-size:15px">12<span style="font-size:11px">س</span></b><span>مدة الكورس</span></div>
+        <div class="tile" style="flex:1;padding:11px 12px"><b class="num" style="font-size:15px">6</b><span>امتحانات</span></div>
+      </div>
+      <div class="between" style="margin-top:16px">
+        <div>
+          <div class="tiny muted-2">سعر الكورس كامل</div>
+          <div style="font-family:var(--font-d);font-size:23px;font-weight:600">850 <span class="small muted">ج.م</span></div>
+        </div>
+        <button class="btn btn-p" style="width:auto;padding:13px 22px" data-go="checkout">اشترك في الكورس <svg><use href="#i-arrow"/></svg></button>
+      </div>
+      <div class="seg" style="margin-top:18px"><button class="on" type="button">المحتوى</button><button type="button">المرفقات</button><button type="button">التقييمات</button></div>
+      <div class="divider-label">الفصل الأول · الحركة الدورانية</div>
+      <div>
+        <div class="lesson-row done"><span class="n"><svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4"><use href="#i-check"/></svg></span><div class="t"><b>مقدمة في الحركة الدورانية</b><span>12:08 · تم</span></div><div class="lock"><span class="tiny" style="color:var(--turq);font-weight:500">تم</span></div></div>
+        <div class="lesson-row done"><span class="n"><svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4"><use href="#i-check"/></svg></span><div class="t"><b>الإزاحة الزاوية والسرعة الزاوية</b><span>16:40 · تم</span></div><div class="lock"><span class="tiny" style="color:var(--turq);font-weight:500">تم</span></div></div>
+        <div class="lesson-row done"><span class="n"><svg style="width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4"><use href="#i-check"/></svg></span><div class="t"><b>العجلة الزاوية</b><span>14:22 · تم</span></div><div class="lock"><span class="tiny" style="color:var(--turq);font-weight:500">تم</span></div></div>
+        <div class="lesson-row now"><span class="n" style="color:var(--turq);border-color:rgba(76,231,214,.4)">4</span><div class="t"><b>العجلة المركزية والتطبيقات</b><span>18:42 · 62% مشاهدة</span></div><div class="lock"><span class="tiny" style="color:var(--turq);font-weight:500">تم</span></div></div>
+        <div class="lesson-row"><span class="n">5</span><div class="t"><b>مسائل محلولة — الحركة الدائرية</b><span>21:10</span></div><div class="lock"><svg><use href="#i-lock"/></svg></div></div>
+        <div class="lesson-row"><span class="n">6</span><div class="t"><b>كويز الفصل الأول</b><span>10 أسئلة · 15 دقيقة</span></div><div class="lock"><svg><use href="#i-lock"/></svg></div></div>
+      </div>
+      <div class="divider-label">الفصل الثاني · الجاذبية</div>
+      <div style="padding-bottom:20px">
+        <div class="lesson-row"><span class="n">7</span><div class="t"><b>قانون الجذب العام</b><span>19:30</span></div><div class="lock"><svg><use href="#i-lock"/></svg></div></div>
+        <div class="lesson-row"><span class="n">8</span><div class="t"><b>الأقمار الصناعية</b><span>17:15</span></div><div class="lock"><svg><use href="#i-lock"/></svg></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 6 · الدرس -->
+<div class="frame-wrap" data-frame="lesson">
+<section class="screen" data-screen="lesson" data-name="الدرس / الفيديو">
+  <div class="bg"><span class="glow g1"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="body flush">
+    <div class="player">
+      <svg class="motif" viewBox="0 0 390 220" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.3)" stroke-width="1"><ellipse cx="200" cy="110" rx="150" ry="52" transform="rotate(-14 200 110)"/><ellipse cx="200" cy="110" rx="96" ry="34" transform="rotate(-14 200 110)" opacity=".6"/><path d="M0 200h390" opacity=".2"/></g></svg>
+      <div style="position:absolute;top:8px;inset-inline:14px;display:flex;justify-content:space-between">
+        <button class="iconbtn" data-go="course" aria-label="رجوع" style="background:rgba(5,8,27,.4)"><svg><use href="#i-arrow"/></svg></button>
+        <span class="badge" style="background:rgba(5,8,27,.5)">الدرس 4 من 48</span>
+      </div>
+      <div class="bigplay"><svg><use href="#i-play"/></svg></div>
+      <div class="ctrl">
+        <div class="between"><span class="num">11:34</span><span class="num">18:42</span></div>
+        <div class="bar" style="height:4px"><i style="width:62%"></i></div>
+      </div>
+    </div>
+    <div style="padding:14px 18px 0">
+      <div class="tiny muted-2">الفيزياء · الفصل الأول</div>
+      <h3 class="h-md" style="margin:5px 0 0;font-size:19px">الدرس 4 — العجلة المركزية والتطبيقات</h3>
+      <div class="row" style="gap:9px;margin-top:10px">
+        <div class="avatar sm">م</div>
+        <div style="flex:1"><div style="font-size:12.5px">أ. محمود الشريف</div><div class="tiny muted-2">مدرس فيزياء · 3 ثانوي</div></div>
+        <button class="btn btn-g btn-sm"><svg><use href="#i-bookmark"/></svg>علامة</button>
+      </div>
+      <div class="seg" style="margin-top:16px"><button class="on" type="button">المرفقات</button><button type="button">الكويز</button><button type="button">النقاش</button></div>
+      <div class="stack" style="gap:9px;margin-top:12px">
+        <div class="li"><div class="ico"><svg><use href="#i-paper"/></svg></div><div class="txt"><b>ملزمة الدرس الرابع</b><span>PDF · 2.4 ميجابايت</span></div><div class="end"><svg><use href="#i-download"/></svg></div></div>
+        <div class="li"><div class="ico"><svg><use href="#i-paper"/></svg></div><div class="txt"><b>مسائل الحركة الدائرية — محلولة</b><span>PDF · 1.1 ميجابايت</span></div><div class="end"><svg><use href="#i-download"/></svg></div></div>
+      </div>
+      <div class="divider-label">التالي في الكورس</div>
+      <div class="card" style="padding:12px 13px;margin-bottom:16px">
+        <div class="between">
+          <div><div style="font-size:13px;font-weight:500">مسائل محلولة — الحركة الدائرية</div><div class="tiny muted-2" style="margin-top:2px">الدرس 5 · 21:10</div></div>
+          <button class="btn btn-p btn-sm" style="padding:9px 14px">التالي</button>
+        </div>
+      </div>
+      <div class="sect"><h3>نقاش الدرس</h3><a>كل الأسئلة (24)</a></div>
+      <div class="card" style="padding:13px;margin-bottom:10px">
+        <div class="row" style="gap:9px;align-items:flex-start">
+          <div class="avatar sm" style="width:30px;height:30px;font-size:11px">س</div>
+          <div style="flex:1">
+            <div class="between"><b style="font-size:12px;font-weight:500">سارة عبد الله</b><span class="tiny muted-3">منذ ساعة</span></div>
+            <p class="tiny muted" style="margin:4px 0 0;line-height:1.7">في المسألة 3، ليه قسمنا على 2؟ مش المفروض العجلة = v²/r؟</p>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;margin-top:10px;padding-inline-start:39px">
+          <div class="avatar sm" style="width:22px;height:22px;font-size:9px;background:linear-gradient(140deg,#8FA6FF,#4B5BD6);color:#fff">م</div>
+          <span class="tiny muted-2">ردّ أ. محمود: لأن نصف القطر 2 متر، فالقسمة على 2 مش على الناتج…</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 7 · الكويز -->
+<div class="frame-wrap" data-frame="quiz">
+<section class="screen" data-screen="quiz" data-name="الكويز">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="course" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button><h2 style="font-size:15px">كويز الفصل الأول — الفيزياء</h2><span class="timer"><svg><use href="#i-clock"/></svg><span class="num">07:42</span></span></div>
+  <div class="body">
+    <div class="between" style="margin-top:4px">
+      <div class="qdots"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="tiny muted-2 num">3 / 10</span>
+    </div>
+    <div class="card sheen" style="padding:18px;margin-top:14px">
+      <div class="eyebrow">الحركة الدائرية</div>
+      <p style="font-size:15.5px;line-height:1.75;margin:10px 0 0;font-weight:500">جسم يتحرك في مسار دائري نصف قطره <span class="num">2</span> متر بسرعة ثابتة مقدارها <span class="num">6</span> م/ث. ما مقدار العجلة المركزية؟</p>
+    </div>
+    <div class="stack" style="gap:9px;margin-top:16px">
+      <button class="qopt" type="button"><span class="k">أ</span> 18 م/ث²</button>
+      <button class="qopt on" type="button"><span class="k">ب</span> 12 م/ث²</button>
+      <button class="qopt" type="button"><span class="k">ج</span> 3 م/ث²</button>
+      <button class="qopt" type="button"><span class="k">د</span> 36 م/ث²</button>
+    </div>
+    <div class="row" style="gap:8px;margin-top:16px">
+      <button class="btn btn-g btn-sm" style="flex:1"><svg><use href="#i-bookmark"/></svg>علّم للمراجعة</button>
+      <button class="btn btn-g btn-sm" style="flex:1"><svg><use href="#i-help"/></svg>تلميح</button>
+    </div>
+    <div class="card" style="padding:13px;margin-top:16px;border-color:rgba(76,231,214,.18)">
+      <div class="row" style="gap:9px"><svg style="width:15px;height:15px;fill:none;stroke:var(--turq);stroke-width:1.8"><use href="#i-spark"/></svg><span class="tiny muted">الكويز عليه <b style="color:var(--pearl)">60 نقطة</b> — لازم 70% للنجاح</span></div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(7,10,28,.7)">
+    <button class="btn btn-p" data-go="result">السؤال التالي <svg><use href="#i-arrow"/></svg></button>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 8 · نتيجة الكويز -->
+<div class="frame-wrap" data-frame="result">
+<section class="screen" data-screen="result" data-name="نتيجة الكويز">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="course" aria-label="إغلاق"><svg><use href="#i-close"/></svg></button><h2 style="font-size:15px">نتيجة الكويز</h2><button class="iconbtn" aria-label="المزيد"><svg><use href="#i-more"/></svg></button></div>
+  <div class="body">
+    <div class="card sheen" style="padding:22px 18px;text-align:center">
+      <div class="ring" style="--p:80;margin:0 auto;width:118px;height:118px"><div><b class="num" style="font-size:28px">80%</b><span>النتيجة</span></div></div>
+      <h3 class="h-md" style="margin:16px 0 4px">أحسنت يا أحمد</h3>
+      <p class="small muted" style="margin:0">8 إجابات صحيحة من 10 — نجحت بفارق مريح</p>
+      <div class="row" style="gap:8px;justify-content:center;margin-top:14px">
+        <span class="badge"><svg><use href="#i-spark"/></svg>+60 نقطة</span>
+        <span class="badge dim"><svg><use href="#i-clock"/></svg>6:12</span>
+        <span class="badge gold">الأول في مجموعتك</span>
+      </div>
+    </div>
+    <div class="sect"><h3>مراجعة الإجابات</h3><span class="tiny muted-2 num">10 أسئلة</span></div>
+    <div class="stack" style="gap:9px">
+      <div class="li"><div class="ico" style="background:rgba(76,231,214,.12)"><svg><use href="#i-check"/></svg></div><div class="txt"><b>العجلة المركزية</b><span>18 م/ث² · إجابتك صحيحة</span></div><div class="end tiny" style="color:var(--turq)">صحيح</div></div>
+      <div class="li"><div class="ico" style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.25);color:#FF9B9B"><svg><use href="#i-close"/></svg></div><div class="txt"><b>السرعة الزاوية</b><span>الإجابة الصحيحة: 4 rad/s</span></div><div class="end tiny" style="color:#FF9B9B">خطأ</div></div>
+      <div class="li"><div class="ico" style="background:rgba(76,231,214,.12)"><svg><use href="#i-check"/></svg></div><div class="txt"><b>قانون الجذب العام</b><span>يتناسب عكسيًا مع مربع المسافة</span></div><div class="end tiny" style="color:var(--turq)">صحيح</div></div>
+      <div class="li"><div class="ico" style="background:rgba(255,120,120,.1);border-color:rgba(255,120,120,.25);color:#FF9B9B"><svg><use href="#i-close"/></svg></div><div class="txt"><b>عزم القصور الذاتي</b><span>الإجابة الصحيحة: يزداد بمربع المسافة</span></div><div class="end tiny" style="color:#FF9B9B">خطأ</div></div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(7,10,28,.7)">
+    <div class="row" style="gap:10px">
+      <button class="btn btn-g" style="flex:1" data-go="quiz">أعد المحاولة</button>
+      <button class="btn btn-p" style="flex:1.4" data-go="lesson">الدرس التالي <svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 9 · الباقات -->
+<div class="frame-wrap" data-frame="packages">
+<section class="screen" data-screen="packages" data-name="الباقات">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>الباقات</h2><button class="iconbtn" data-go="help" aria-label="مساعدة"><svg><use href="#i-help"/></svg></button></div>
+  <div class="body">
+    <p class="muted small" style="margin:2px 0 16px;line-height:1.75">باقات مجمّعة بخصم يصل إلى 15%، تشمل الكورسات والامتحانات والمراجعات النهائية.</p>
+    <div class="pkg feat">
+      <div class="body">
+        <div class="between">
+          <div class="row" style="gap:7px"><span class="badge gold">الأكثر اختيارًا</span><span class="badge dim">وفّر 350 ج.م</span></div>
+          <span class="tiny muted-2">3 كورسات</span>
+        </div>
+        <h3 class="h-md" style="margin:10px 0 2px;font-size:18px">باقة الثانوية العامة</h3>
+        <div class="tiny muted-2">فيزياء + كيمياء + أحياء — الترم الأول</div>
+        <div class="row" style="gap:10px;align-items:baseline;margin-top:12px">
+          <div class="price num">1,950 <small>ج.م</small></div>
+          <div class="small muted-3 num" style="text-decoration:line-through">2,300&nbsp;ج.م</div>
+        </div>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>126 درس فيديو + ملازم PDF</li>
+          <li><svg><use href="#i-check"/></svg>18 امتحان ومراجعة نهائية</li>
+          <li><svg><use href="#i-check"/></svg>متابعة مباشرة من المدرسين</li>
+        </ul>
+        <button class="btn btn-p" style="margin-top:14px" data-go="checkout">اشترك في الباقة <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="pkg" style="margin-top:12px">
+      <div class="body">
+        <div class="between"><span class="badge dim">باقة</span><span class="tiny muted-2">3 كورسات + مشروع</span></div>
+        <h3 class="h-md" style="margin:10px 0 2px;font-size:17px">باقة العلوم الكاملة</h3>
+        <div class="tiny muted-2">فيزياء + كيمياء + أحياء + مراجعات ليلة الامتحان</div>
+        <div class="row" style="gap:10px;align-items:baseline;margin-top:10px">
+          <div class="price num" style="font-size:22px">2,450 <small>ج.م</small></div>
+          <div class="small muted-3 num" style="text-decoration:line-through">2,900&nbsp;ج.م</div>
+        </div>
+        <button class="btn btn-g" style="margin-top:12px" data-go="checkout">اشترك في الباقة</button>
+      </div>
+    </div>
+    <div class="pkg" style="margin-top:12px">
+      <div class="body">
+        <div class="between"><span class="badge dim">باقة</span><span class="tiny muted-2">كورس + مشروع</span></div>
+        <h3 class="h-md" style="margin:10px 0 2px;font-size:17px">باقة البرمجة</h3>
+        <div class="tiny muted-2">Python من الصفر + مشروع تخرّج مراجَع</div>
+        <div class="row" style="gap:10px;align-items:baseline;margin-top:10px">
+          <div class="price num" style="font-size:22px">950 <small>ج.م</small></div>
+        </div>
+        <button class="btn btn-g" style="margin-top:12px" data-go="checkout">اشترك في الباقة</button>
+      </div>
+    </div>
+    <p class="tiny muted-3" style="text-align:center;margin:16px 0 20px;line-height:1.7">الأسعار شاملة ضريبة القيمة المضافة · إلغاء واسترداد خلال 7 أيام</p>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 10 · المدرسين -->
+<div class="frame-wrap" data-frame="teachers">
+<section class="screen" data-screen="teachers" data-name="المدرسين">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g3"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>المدرسين</h2><div class="row" style="gap:6px"><button class="iconbtn" aria-label="عرض قائمة"><svg><use href="#i-list"/></svg></button><button class="iconbtn" aria-label="عرض شبكة" style="color:var(--turq);border-color:rgba(76,231,214,.3)"><svg><use href="#i-grid"/></svg></button></div></div>
+  <div class="body">
+    <div class="chip-row"><span class="chip on">كل المواد</span><span class="chip">فيزياء</span><span class="chip">كيمياء</span><span class="chip">أحياء</span><span class="chip">برمجة</span></div>
+    <div class="stack" style="gap:10px;margin-top:14px">
+      <div class="teacher" data-go="teacher">
+        <div class="avatar lg">م</div>
+        <div class="meta" style="flex:1">
+          <div class="row" style="gap:6px"><b>أ. محمود الشريف</b><span class="badge" style="padding:2px 7px"><svg><use href="#i-check"/></svg>موثّق</span></div>
+          <span>فيزياء · الثانوية العامة · 4 كورسات</span>
+          <div class="row" style="gap:8px;margin-top:6px"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="tiny muted-2 num">4.9 · 1,284</span></div>
+        </div>
+        <svg style="width:16px;height:16px;fill:none;stroke:var(--muted-3);stroke-width:1.8"><use href="#i-chev"/></svg>
+      </div>
+      <div class="teacher" data-go="teacher">
+        <div class="avatar lg">م</div>
+        <div class="meta" style="flex:1">
+          <div class="row" style="gap:6px"><b>د. منى السيد</b><span class="badge" style="padding:2px 7px"><svg><use href="#i-check"/></svg>موثّق</span></div>
+          <span>كيمياء · الثانوية العامة · 3 كورسات</span>
+          <div class="row" style="gap:8px;margin-top:6px"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="tiny muted-2 num">4.8 · 962</span></div>
+        </div>
+        <svg style="width:16px;height:16px;fill:none;stroke:var(--muted-3);stroke-width:1.8"><use href="#i-chev"/></svg>
+      </div>
+      <div class="teacher" data-go="teacher">
+        <div class="avatar lg">ك</div>
+        <div class="meta" style="flex:1">
+          <div class="row" style="gap:6px"><b>أ. كريم فتحي</b><span class="badge" style="padding:2px 7px"><svg><use href="#i-check"/></svg>موثّق</span></div>
+          <span>أحياء · الثانوية العامة · 2 كورس</span>
+          <div class="row" style="gap:8px;margin-top:6px"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="tiny muted-2 num">4.7 · 540</span></div>
+        </div>
+        <svg style="width:16px;height:16px;fill:none;stroke:var(--muted-3);stroke-width:1.8"><use href="#i-chev"/></svg>
+      </div>
+      <div class="teacher" data-go="teacher">
+        <div class="avatar lg">ي</div>
+        <div class="meta" style="flex:1">
+          <div class="row" style="gap:6px"><b>م. يوسف عادل</b><span class="badge" style="padding:2px 7px"><svg><use href="#i-check"/></svg>موثّق</span></div>
+          <span>برمجة · Python · 3 كورسات</span>
+          <div class="row" style="gap:8px;margin-top:6px"><span class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="tiny muted-2 num">4.9 · 733</span></div>
+        </div>
+        <svg style="width:16px;height:16px;fill:none;stroke:var(--muted-3);stroke-width:1.8"><use href="#i-chev"/></svg>
+      </div>
+    </div>
+    <div class="card" style="padding:14px;margin-top:16px">
+      <div class="between"><div><b class="h-sm">عندك مدرس بتحبه؟</b><div class="tiny muted-2" style="margin-top:3px">اقترحه لينا وبنضيفه للمنصة</div></div><button class="btn btn-g btn-sm">اقترح</button></div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button class="tab" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab on" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 11 · صفحة المدرس -->
+<div class="frame-wrap" data-frame="teacher">
+<section class="screen" data-screen="teacher" data-name="صفحة المدرس">
+  <div class="bg"><span class="glow g1"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="body flush">
+    <div class="cover cv-phy" style="height:150px"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="150" cy="70" r="3.4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg>
+      <div style="position:absolute;inset:auto 0 0 0;height:80px;background:linear-gradient(180deg,transparent,rgba(8,12,34,.95))"></div>
+      <div style="position:absolute;top:10px;inset-inline:14px;display:flex;justify-content:space-between">
+        <button class="iconbtn" data-go="back" aria-label="رجوع" style="background:rgba(5,8,27,.45)"><svg><use href="#i-arrow"/></svg></button>
+        <button class="iconbtn" aria-label="المزيد" style="background:rgba(5,8,27,.45)"><svg><use href="#i-more"/></svg></button>
+      </div>
+    </div>
+    <div style="padding:0 18px;margin-top:-34px;position:relative">
+      <div class="avatar lg" style="width:74px;height:74px;font-size:28px;box-shadow:0 0 0 4px #0A0F2C,0 0 0 5px rgba(76,231,214,.4)">م</div>
+      <div class="row" style="gap:7px;margin-top:10px"><h3 class="h-md" style="font-size:19px">أ. محمود الشريف</h3><span class="badge" style="padding:2px 7px"><svg><use href="#i-check"/></svg>موثّق</span></div>
+      <div class="tiny muted-2" style="margin-top:3px">مدرس الفيزياء · الثانوية العامة · خبرة 12 سنة</div>
+      <div class="row" style="gap:8px;margin-top:12px">
+        <div class="tile" style="flex:1;padding:10px 11px"><b class="num" style="font-size:16px">4.9</b><span>التقييم</span></div>
+        <div class="tile" style="flex:1;padding:10px 11px"><b class="num" style="font-size:16px">1,284</b><span>طالب</span></div>
+        <div class="tile" style="flex:1;padding:10px 11px"><b class="num" style="font-size:16px">48</b><span>درس</span></div>
+      </div>
+      <p class="small muted" style="margin:14px 0 0;line-height:1.8">شرح الفيزياء بأسلوب مبني على الفهم مش الحفظ، مع مسائل محلولة وامتحانات على نمط الوزارة. خبرة 12 سنة في تدريس الثانوية العامة.</p>
+      <div class="sect"><h3>كورساته</h3><span class="tiny muted-2">4 كورسات</span></div>
+      <div class="stack" style="gap:10px;padding-bottom:18px">
+        <article class="crs wide" data-go="course"><div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg></div><div class="info"><h5>الفيزياء — 3 ثانوي</h5><div class="sub">48 درس · 12 ساعة</div><div class="between"><span class="badge">مشترك</span><span class="price">850 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+        <article class="crs wide" data-go="course"><div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg></div><div class="info"><h5>مراجعة الفيزياء النهائية</h5><div class="sub">16 درس · 5 ساعات</div><div class="between"><span class="badge dim">قريبًا</span><span class="price">450 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+        <article class="crs wide" data-go="course"><div class="cover cv-phy"><svg class="motif" viewBox="0 0 180 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="rgba(150,245,235,.42)" stroke-width="1"><ellipse cx="106" cy="58" rx="74" ry="26" transform="rotate(-16 106 58)" opacity=".5"/><ellipse cx="106" cy="58" rx="54" ry="18" transform="rotate(-16 106 58)"/><ellipse cx="106" cy="58" rx="34" ry="11" transform="rotate(-16 106 58)" opacity=".65"/><circle cx="106" cy="58" r="6"/></g><circle cx="160" cy="24" r="4" fill="#7CF3E2"/><circle cx="48" cy="88" r="2.2" fill="rgba(124,243,226,.7)"/></svg></div><div class="info"><h5>أساسيات الفيزياء — 2 ثانوي</h5><div class="sub">32 درس · 9 ساعات</div><div class="between"><span class="badge dim">مغلق</span><span class="price">650 <span class="tiny muted-2">ج.م</span></span></div></div></article>
+      </div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 12 · تقدّمي -->
+<div class="frame-wrap" data-frame="progress">
+<section class="screen" data-screen="progress" data-name="تقدّمي">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>تقدّمي</h2><button class="iconbtn" aria-label="المزيد"><svg><use href="#i-more"/></svg></button></div>
+  <div class="body">
+    <div class="card sheen" style="padding:18px">
+      <div class="row" style="gap:16px">
+        <div class="ring" style="--p:68;width:104px;height:104px"><div><b class="num">68%</b><span>إنجازك</span></div></div>
+        <div style="flex:1">
+          <div class="h-sm">الترم الأول</div>
+          <div class="tiny muted-2" style="margin:4px 0 10px">32 درس مكتمل من 47 · 8 امتحانات</div>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><span class="badge"><svg><use href="#i-flame"/></svg>7 أيام</span><span class="badge dim">12 ساعة مشاهدة</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sect"><h3>تقدّمك في كل مادة</h3><span class="tiny muted-2">4 مواد</span></div>
+    <div class="stack" style="gap:12px">
+      <div><div class="between tiny" style="margin-bottom:6px"><span>الفيزياء</span><span class="num muted-2">76% · 36 درس</span></div><div class="bar"><i style="width:76%"></i></div></div>
+      <div><div class="between tiny" style="margin-bottom:6px"><span>الكيمياء</span><span class="num muted-2">54% · 42 درس</span></div><div class="bar"><i style="width:54%"></i></div></div>
+      <div><div class="between tiny" style="margin-bottom:6px"><span>الأحياء</span><span class="num muted-2">38% · 36 درس</span></div><div class="bar"><i style="width:38%"></i></div></div>
+      <div><div class="between tiny" style="margin-bottom:6px"><span>Python</span><span class="num muted-2">12% · 30 درس</span></div><div class="bar"><i style="width:12%"></i></div></div>
+    </div>
+    <div class="sect"><h3>مشاهدة هذا الأسبوع</h3><span class="tiny muted-2 num">6:40 ساعة</span></div>
+    <div class="card" style="padding:14px 14px 10px">
+      <div class="week">
+        <div class="d"><i style="height:38%"></i><span>سبت</span></div>
+        <div class="d"><i style="height:62%"></i><span>حد</span></div>
+        <div class="d"><i style="height:26%"></i><span>اثنين</span></div>
+        <div class="d"><i style="height:88%"></i><span>تلات</span></div>
+        <div class="d"><i style="height:54%"></i><span>أربع</span></div>
+        <div class="d mut"><i style="height:14%"></i><span>خميس</span></div>
+        <div class="d mut"><i style="height:8%"></i><span>جمعة</span></div>
+      </div>
+    </div>
+    <div class="sect"><h3>نقاط خطوة</h3><span class="badge gold">1,240 نقطة</span></div>
+    <div class="card" style="padding:15px">
+      <div class="between tiny" style="margin-bottom:8px"><span class="muted">للكورس المجاني القادم</span><span class="num muted-2" dir="ltr">1,240 / 1,460</span></div>
+      <div class="bar"><i style="width:85%"></i></div>
+      <div class="row" style="gap:9px;margin-top:12px"><span class="badge"><svg><use href="#i-trophy"/></svg>3 كورسات مجانية متاحة</span></div>
+      <p class="tiny muted-3" style="margin:10px 0 0;line-height:1.7">365 نقطة = كورس مجاني كامل. النقاط بتتجمع مع كل فيديو تكمل أكتر من 90%.</p>
+    </div>
+    <div class="sect"><h3>أوسمة</h3><a>الكل</a></div>
+    <div class="row" style="gap:9px;padding-bottom:20px">
+      <div class="tile" style="flex:1;text-align:center;padding:12px 8px"><svg style="stroke:#F0C97C;margin:0 auto 6px;display:block"><use href="#i-trophy"/></svg><b style="font-size:11.5px">مثابر</b><span style="font-size:9.5px">7 أيام</span></div>
+      <div class="tile" style="flex:1;text-align:center;padding:12px 8px"><svg style="margin:0 auto 6px;display:block"><use href="#i-flame"/></svg><b style="font-size:11.5px">سريع</b><span style="font-size:9.5px">5 دروس/يوم</span></div>
+      <div class="tile" style="flex:1;text-align:center;padding:12px 8px"><svg style="margin:0 auto 6px;display:block"><use href="#i-star"/></svg><b style="font-size:11.5px">متفوّق</b><span style="font-size:9.5px">كويز 100%</span></div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 13 · حسابي -->
+<div class="frame-wrap" data-frame="account">
+<section class="screen" data-screen="account" data-name="حسابي">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><span style="width:38px"></span><h2>حسابي</h2><button class="iconbtn" data-go="settings" aria-label="إعدادات"><svg><use href="#i-settings"/></svg></button></div>
+  <div class="body">
+    <div class="profile-head">
+      <span class="lattice"></span>
+      <div class="row" style="gap:13px;position:relative">
+        <div class="avatar lg" style="width:60px;height:60px;font-size:23px">أ</div>
+        <div style="flex:1">
+          <div class="h-sm" style="font-size:16px">أحمد مصطفى</div>
+          <div class="tiny muted" style="margin-top:2px">الصف الثالث الثانوي · مدارس اللغات</div>
+          <div class="row" style="gap:6px;margin-top:7px"><span class="badge"><svg><use href="#i-spark"/></svg>1,240 نقطة</span><span class="badge dim">عضو منذ 2025</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stack" style="gap:2px;margin-top:14px">
+      <div class="li plain" data-go="progress"><div class="ico"><svg><use href="#i-chart"/></svg></div><div class="txt"><b>تقدّمي</b><span>النتائج والإنجاز</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li plain" data-go="saved"><div class="ico"><svg><use href="#i-bookmark"/></svg></div><div class="txt"><b>المحفوظات</b><span>دروس محفوظة للمراجعة</span></div><div class="end"><span class="num">12</span><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li plain" data-go="checkout"><div class="ico"><svg><use href="#i-card"/></svg></div><div class="txt"><b>طريقة الدفع</b><span>فودافون كاش · فيزا</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li plain" data-go="notifications"><div class="ico"><svg><use href="#i-bell"/></svg></div><div class="txt"><b>الإشعارات</b><span>التنبيهات والمواعيد</span></div><div class="end"><span class="badge">3 جديد</span><svg><use href="#i-chev"/></svg></div></div>
+      <div class="li plain"><div class="ico"><svg><use href="#i-shield"/></svg></div><div class="txt"><b>الخصوصية والأمان</b><span>كلمة المرور والأجهزة</span></div><div class="end"><svg><use href="#i-chev"/></svg></div></div>
+    </div>
+    <div class="divider-label">المظهر</div>
+    <div class="card" style="padding:14px">
+      <div class="between"><span class="small">لون المنصة</span><span class="tiny muted-2">تركواز</span></div>
+      <div class="row" style="gap:10px;margin-top:11px">
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#7CF3E2,#1FB8B8);box-shadow:0 0 0 2px #0A0F2C,0 0 0 3.5px rgba(76,231,214,.7)"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#8FA6FF,#4B5BD6)"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#FFB59B,#D9705A)"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#D7C7FF,#8C6FE0)"></span>
+        <span style="width:24px;height:24px;border-radius:50%;background:linear-gradient(140deg,#C9D4F5,#7C88B8)"></span>
+        <span style="width:24px;height:24px;border-radius:50%;border:1px dashed rgba(255,255,255,.3);display:grid;place-items:center;color:var(--muted-2);font-size:14px">+</span>
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px;margin-top:10px">
+      <div class="between"><div class="row" style="gap:9px"><svg style="width:16px;height:16px;fill:none;stroke:var(--turq);stroke-width:1.7"><use href="#i-star8"/></svg><span class="small">الوضع الليلي</span></div><span style="width:38px;height:22px;border-radius:99px;background:linear-gradient(90deg,#1FB8B8,#4CE7D6);position:relative;display:block"><i style="position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff"></i></span></div>
+    </div>
+    <div class="card" style="padding:12px 14px;margin:10px 0 18px">
+      <div class="between"><div class="row" style="gap:10px"><div class="plate" style="padding:6px 10px;border-radius:10px"><img src="assets/logo-mark.png" alt="الخطوة أكاديمي" style="height:20px"></div><div><div class="small">الخطوة أكاديمي</div><div class="tiny muted-3">الإصدار 2.4.0</div></div></div><span class="tiny muted-3">عن المنصة</span></div>
+    </div>
+    <button class="btn btn-g" style="margin-bottom:20px;color:#FF9B9B;border-color:rgba(255,120,120,.22)"><svg><use href="#i-logout"/></svg>تسجيل الخروج</button>
+  </div>
+  <nav class="tabbar">
+    <button class="tab" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab on" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 14 · الإشعارات -->
+<div class="frame-wrap" data-frame="notifications">
+<section class="screen" data-screen="notifications" data-name="الإشعارات">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g3"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>الإشعارات</h2><button class="iconbtn" aria-label="تحديد كمقروء"><svg><use href="#i-check"/></svg></button></div>
+  <div class="body">
+    <div class="chip-row"><span class="chip on">الكل</span><span class="chip">الكورسات</span><span class="chip">المواعيد</span><span class="chip">العروض</span></div>
+    <div class="divider-label">اليوم</div>
+    <div class="stack" style="gap:9px">
+      <div class="notif unread"><span class="dot"></span><div class="ico"><svg><use href="#i-video"/></svg></div><div><b>الدرس السادس في الفيزياء متاح</b><p>أضاف أ. محمود الشريف درس «مسائل الحركة الدائرية» — 21 دقيقة.</p><time>منذ 20 دقيقة</time></div></div>
+      <div class="notif unread"><span class="dot"></span><div class="ico"><svg><use href="#i-paper"/></svg></div><div><b>كويز الكيمياء العضوية جاهز</b><p>10 أسئلة · 15 دقيقة · 60 نقطة. متاح لحد يوم الخميس.</p><time>منذ ساعتين</time></div></div>
+      <div class="notif"><div class="ico"><svg><use href="#i-chat"/></svg></div><div><b>د. منى السيد ردّت على سؤالك</b><p>«التفاعل الإنشطاري بيحتاج وسط قلوي…» في قسم النقاش.</p><time>منذ 4 ساعات</time></div></div>
+    </div>
+    <div class="divider-label">أمس</div>
+    <div class="stack" style="gap:9px">
+      <div class="notif"><div class="ico"><svg><use href="#i-trophy"/></svg></div><div><b>حصلت على وسام «مثابر»</b><p>7 أيام متواصلة على المنصة — استمر، أنت في أفضل 5% من دفعتك.</p><time>أمس · 9:12 م</time></div></div>
+      <div class="notif"><div class="ico"><svg><use href="#i-card"/></svg></div><div><b>باقتك تنتهي بعد 14 يومًا</b><p>باقة الثانوية العامة هتتجدد تلقائيًا يوم 9 يناير.</p><time>أمس · 6:40 م</time></div></div>
+    </div>
+    <div class="divider-label">هذا الأسبوع</div>
+    <div class="stack" style="gap:9px;padding-bottom:20px">
+      <div class="notif unread"><span class="dot"></span><div class="ico"><svg><use href="#i-spark"/></svg></div><div><b>خصم 15% على باقة الثانوية العامة</b><p>العرض ساري لحد يوم الجمعة 11:59 م.</p><time>قبل 3 أيام</time></div></div>
+      <div class="notif"><div class="ico"><svg><use href="#i-clock"/></svg></div><div><b>امتحان الفيزياء الشهري</b><p>يوم السبت 10 صباحًا — 20 سؤال، ساعة واحدة.</p><time>قبل 4 أيام</time></div></div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button class="tab" data-go="home"><svg><use href="#i-home"/></svg>الرئيسية</button>
+    <button class="tab" data-go="courses"><svg><use href="#i-book"/></svg>كورساتي</button>
+    <button class="tab-center" data-go="assistant" aria-label="مساعد خطوة"><img src="assets/logo-mark.png" alt=""></button>
+    <button class="tab on" data-go="notifications"><svg><use href="#i-bell"/></svg>الإشعارات</button>
+    <button class="tab" data-go="account"><svg><use href="#i-user"/></svg>حسابي</button>
+  </nav>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 15 · المحفوظات -->
+<div class="frame-wrap" data-frame="saved">
+<section class="screen" data-screen="saved" data-name="المحفوظات">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>المحفوظات</h2><button class="iconbtn" aria-label="تعديل"><svg><use href="#i-list"/></svg></button></div>
+  <div class="body">
+    <div class="chip-row"><span class="chip on">الكل</span><span class="chip">دروس</span><span class="chip">ملازم</span><span class="chip">أسئلة</span></div>
+    <div class="stack" style="gap:10px;margin-top:14px">
+      <div class="li" data-go="lesson"><div class="ico"><svg><use href="#i-play"/></svg></div><div class="txt"><b>العجلة المركزية — شرح كامل</b><span>فيزياء · الدرس 4 · 18:42</span></div><div class="end"><svg style="stroke:var(--turq);fill:var(--turq)"><use href="#i-bookmark"/></svg></div></div>
+      <div class="li"><div class="ico"><svg><use href="#i-paper"/></svg></div><div class="txt"><b>ملزمة التفاعلات العضوية</b><span>كيمياء · PDF · 3.2 ميجا</span></div><div class="end"><svg style="stroke:var(--turq);fill:var(--turq)"><use href="#i-bookmark"/></svg></div></div>
+      <div class="li"><div class="ico"><svg><use href="#i-play"/></svg></div><div class="txt"><b>الوراثة المندلية — الجزء الأول</b><span>أحياء · الدرس 2 · 22:10</span></div><div class="end"><svg style="stroke:var(--turq);fill:var(--turq)"><use href="#i-bookmark"/></svg></div></div>
+      <div class="li"><div class="ico"><svg><use href="#i-help"/></svg></div><div class="txt"><b>سؤال: عزم القصور الذاتي</b><span>فيزياء · محفوظ للمراجعة</span></div><div class="end"><svg style="stroke:var(--turq);fill:var(--turq)"><use href="#i-bookmark"/></svg></div></div>
+      <div class="li"><div class="ico"><svg><use href="#i-play"/></svg></div><div class="txt"><b>المتغيرات والأنواع في Python</b><span>برمجة · الدرس 3 · 16:05</span></div><div class="end"><svg style="stroke:var(--turq);fill:var(--turq)"><use href="#i-bookmark"/></svg></div></div>
+    </div>
+    <div class="card" style="padding:16px;margin-top:18px">
+      <div class="row" style="gap:12px"><div class="ico" style="width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(76,231,214,.1);border:1px solid rgba(76,231,214,.2);color:var(--turq)"><svg style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7"><use href="#i-spark"/></svg></div>
+        <div style="flex:1"><b class="h-sm">راجع محفوظاتك بذكاء</b><div class="tiny muted-2" style="margin-top:3px">مساعد خطوة يعمل لك مراجعة أسبوعية من المحفوظات</div></div>
+        <button class="btn btn-p btn-sm" data-go="assistant">ابدأ</button>
+      </div>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 16 · الدفع -->
+<div class="frame-wrap" data-frame="checkout">
+<section class="screen" data-screen="checkout" data-name="الدفع">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>إتمام الاشتراك</h2><span class="badge"><svg><use href="#i-shield"/></svg>آمن</span></div>
+  <div class="body">
+    <div class="card sheen" style="padding:15px">
+      <div class="between"><div class="h-sm">باقة الثانوية العامة</div><span class="badge gold">خصم 15%</span></div>
+      <div class="tiny muted-2" style="margin-top:3px">فيزياء + كيمياء + أحياء · الترم الأول</div>
+      <div class="hairline"></div>
+      <div class="sum"><span>سعر الباقة</span><b class="num">2,300 ج.م</b></div>
+      <div class="sum"><span>خصم الباقة</span><b class="num" style="color:var(--turq)">350 ج.م</b></div>
+      <div class="sum"><span>ضريبة القيمة المضافة (14%)</span><b>مشمولة</b></div>
+      <div class="sum total"><span>الإجمالي</span><b class="num">1,950 ج.م</b></div>
+    </div>
+    <div class="sect"><h3>طريقة الدفع</h3><span class="tiny muted-2">كل الخيارات</span></div>
+    <div class="stack" style="gap:8px">
+      <div class="pay on"><span class="mark" style="background:#E60000;border-color:transparent"><b style="color:#fff;font-size:9px">vodafone</b></span><span class="nm">فودافون كاش</span><span class="rd"></span></div>
+      <div class="pay"><span class="mark"><img class="brandico" src="assets/brand/visa.svg" alt="Visa" style="height:11px"></span><span class="nm">فيزا / ماستركارد</span><span class="rd"></span></div>
+      <div class="pay"><span class="mark"><img class="brandico" src="assets/brand/applepay.svg" alt="Apple Pay" style="height:11px"></span><span class="nm">آبل باي</span><span class="rd"></span></div>
+      <div class="pay"><span class="mark" style="background:#FFC20E;border-color:transparent"><b style="color:#0A0A0A;font-size:10px">فوري</b></span><span class="nm">فوري</span><span class="rd"></span></div>
+      <div class="pay"><span class="mark" style="background:#5B2A86;border-color:transparent"><b style="color:#fff;font-size:8.5px;letter-spacing:0">InstaPay</b></span><span class="nm">إنستاباي</span><span class="rd"></span></div>
+      <div class="pay"><span class="mark" style="background:#111318;border-color:rgba(255,255,255,.18)"><b style="color:#fff;font-size:9.5px">telda</b></span><span class="nm">تيلدا</span><span class="rd"></span></div>
+    </div>
+    <div class="card" style="padding:12px 13px;margin-top:14px">
+      <div class="row" style="gap:9px"><svg style="width:15px;height:15px;fill:none;stroke:var(--turq);stroke-width:1.7"><use href="#i-shield"/></svg><span class="tiny muted">بياناتك محمية بتشفير 256-bit ومفيش بنحفظ رقم الكارت.</span></div>
+    </div>
+    <p class="tiny muted-3" style="text-align:center;margin:12px 0 18px;line-height:1.7">بالضغط على تأكيد الدفع أنت توافق على شروط الاشتراك وسياسة الاسترداد (7 أيام).</p>
+  </div>
+  <div style="position:relative;z-index:2;padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(7,10,28,.7)">
+    <button class="btn btn-p" data-go="result">تأكيد الدفع · <span class="num">1,950 ج.م</span></button>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 17 · مساعد خطوة -->
+<div class="frame-wrap" data-frame="assistant">
+<section class="screen" data-screen="assistant" data-name="مساعد خطوة">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar" style="height:60px">
+    <button class="iconbtn" data-go="back" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button>
+    <div class="row" style="flex:1;gap:10px">
+      <div style="width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,rgba(76,231,214,.22),rgba(31,184,184,.1));border:1px solid rgba(76,231,214,.35);color:var(--turq)"><svg style="width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6"><use href="#i-spark"/></svg></div>
+      <div><div style="font-family:var(--font-d);font-size:14.5px;font-weight:700">مساعد خطوة</div><div class="tiny" style="color:var(--turq)">متصل · بيرد في ثواني</div></div>
+    </div>
+    <button class="iconbtn" aria-label="خيارات"><svg><use href="#i-settings"/></svg></button>
+  </div>
+  <div class="body" style="display:flex;flex-direction:column;gap:12px;padding-top:8px;justify-content:flex-end">
+    <div class="msg ai"><span class="who">مساعد خطوة</span>أهلًا يا أحمد، أنا معاك في كل خطوة. تحب نبدأ بإيه؟</div>
+    <div class="msg me">عندي امتحان فيزياء يوم السبت ومش فاهم الحركة الدائرية</div>
+    <div class="msg ai"><span class="who">مساعد خطوة</span>خطة بسيطة: الدرس 4 (18 دقيقة) + مسائل محلولة (21 دقيقة) + كويز الفصل. لو التزمت بكرة وبعد بكرة، هتكون جاهز قبل السبت بـ 3 أيام.<br><br>أول خطوة: أفتحلك الدرس؟</div>
+    <div class="row" style="gap:7px;flex-wrap:wrap;justify-content:flex-start">
+      <span class="chip on">افتح الدرس 4</span><span class="chip">اعمل لي خطة مراجعة</span><span class="chip">اشرحلي العجلة المركزية</span>
+    </div>
+    <div class="msg ai" style="max-width:86%"><span class="who">ملاحظة</span>عندك 12 درس محفوظ في الفيزياء — أقدر أجمعهم لك في مراجعة واحدة قبل الامتحان.</div>
+  </div>
+  <div style="position:relative;z-index:2;padding:10px 16px 14px;border-top:1px solid var(--line);background:rgba(7,10,28,.72)">
+    <div class="composer">
+      <button class="send" aria-label="إرسال" style="background:rgba(255,255,255,.08);color:var(--muted)"><svg><use href="#i-plus"/></svg></button>
+      <input type="text" placeholder="اسأل عن أي درس أو مسألة…" aria-label="رسالة">
+      <button class="send" aria-label="إرسال"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+<!-- 18 · إنشاء حساب -->
+<div class="frame-wrap" data-frame="signup">
+<section class="screen" data-screen="signup" data-name="إنشاء حساب">
+  <div class="bg"><span class="lattice"></span><span class="glow g1"></span><span class="glow g2"></span></div>
+  <div class="sbar"><span>9:41</span><span class="sicons"><svg viewBox="0 0 18 12"><path d="M1 8h2.4v3.4H1zM5.4 5.6h2.4v5.8H5.4zM9.8 3h2.4v8.4H9.8zM14.2 0h2.4v11.4h-2.4z" fill="currentColor"/></svg><svg viewBox="0 0 16 12"><path d="M8 11.4 6.1 9.5a2.7 2.7 0 0 1 3.8 0zM8 6.8a5.2 5.2 0 0 1 3.7 1.5l1.4-1.4A7.2 7.2 0 0 0 8 4.8a7.2 7.2 0 0 0-5.1 2.1l1.4 1.4A5.2 5.2 0 0 1 8 6.8z" fill="currentColor"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.6" y="2.6" width="14.5" height="6.8" rx="1.6" fill="currentColor"/><rect x="23" y="4" width="2.6" height="4" rx="1.2" fill="currentColor" opacity=".45"/></svg></span></div>
+  <div class="appbar"><button class="iconbtn" data-go="login" aria-label="رجوع"><svg><use href="#i-arrow"/></svg></button><h2>إنشاء حساب</h2><span class="tiny muted-2">خطوة 1 من 3</span></div>
+  <div class="body">
+    <div class="row" style="gap:6px;margin:6px 0 18px"><span style="flex:1;height:3px;border-radius:99px;background:linear-gradient(90deg,#4CE7D6,#1FB8B8)"></span><span style="flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.1)"></span><span style="flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.1)"></span></div>
+    <h3 class="h-md" style="font-size:20px">اختار نوع حسابك</h3>
+    <p class="small muted" style="margin:6px 0 16px">ده هيساعدنا نظبط المحتوى واللوحة على حسب احتياجك.</p>
+    <div class="stack" style="gap:10px">
+      <div class="li" style="padding:16px;border-color:rgba(76,231,214,.4);background:linear-gradient(160deg,rgba(76,231,214,.12),rgba(255,255,255,.015))">
+        <div class="ico" style="width:44px;height:44px;background:linear-gradient(140deg,#7CF3E2,#1FB8B8);color:#04231F;border:0"><svg style="width:20px;height:20px"><use href="#i-book"/></svg></div>
+        <div class="txt"><b style="font-size:14.5px">طالب</b><span>كورسات، امتحانات، ومتابعة تقدّمك</span></div>
+        <span class="rd" style="width:18px;height:18px;border-radius:50%;border:1.5px solid var(--turq);background:radial-gradient(circle,var(--turq) 0 45%,transparent 46%)"></span>
+      </div>
+      <div class="li" style="padding:16px">
+        <div class="ico" style="width:44px;height:44px"><svg style="width:20px;height:20px"><use href="#i-user"/></svg></div>
+        <div class="txt"><b style="font-size:14.5px">ولي أمر</b><span>متابعة تقارير الابن والحضور</span></div>
+        <span style="width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25)"></span>
+      </div>
+      <div class="li" style="padding:16px">
+        <div class="ico" style="width:44px;height:44px"><svg style="width:20px;height:20px"><use href="#i-video"/></svg></div>
+        <div class="txt"><b style="font-size:14.5px">مدرس</b><span>رفع الكورسات ومتابعة الطلبة</span></div>
+        <span style="width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25)"></span>
+      </div>
+    </div>
+    <div class="sect"><h3>الصف الدراسي</h3></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <span class="chip">أولى ثانوي</span><span class="chip">تانية ثانوي</span><span class="chip on">تالتة ثانوي</span><span class="chip">دبلومة</span>
+    </div>
+    <div class="sect"><h3>نوع التعليم</h3></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap">
+      <span class="chip">عام</span><span class="chip on">لغات</span><span class="chip">أزهري</span>
+    </div>
+    <div class="card" style="padding:13px;margin-top:16px">
+      <div class="row" style="gap:9px"><svg style="width:15px;height:15px;fill:none;stroke:var(--turq);stroke-width:1.7"><use href="#i-spark"/></svg><span class="tiny muted">هنضيف لك كورسات تالتة ثانوي (لغات) تلقائيًا بعد إنشاء الحساب.</span></div>
+    </div>
+  </div>
+  <div style="position:relative;z-index:2;padding:12px 18px 16px;border-top:1px solid var(--line);background:rgba(7,10,28,.7)">
+    <button class="btn btn-p" data-go="home">التالي <svg><use href="#i-arrow"/></svg></button>
+  </div>
+  <div class="homebar"><i></i></div>
+</section>
+</div>
+
+  </main>
+  <footer style="margin-top:44px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted-3);font-size:11.5px">
+    <span>الخطوة أكاديمي · d24 أرابيسك حديث — بناء محلي، غير منشور.</span>
+    <span>كل الملفات في مجلد واحد بمسارات نسبية · بدون أي طلبات خارجية</span>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
