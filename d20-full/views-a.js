@@ -148,12 +148,11 @@ V.home = function(){
 
   return '<div class="screen">' +
     '<div class="row">' +
-      '<span class="ava md acc">أم</span>' +
-      '<div class="grow"><b style="font-size:15px">أهلاً بيك، ' + u.short + '</b>' +
+      '<span class="ava md logo"><img src="logo-circle.png" alt="الخطوة أكاديمي"></span>' +
+      '<div class="grow"><b style="font-size:15px">أهلاً بيك يا ' + u.short + '</b>' +
         '<div class="tiny">' + u.grade + ' · علمي علوم</div></div>' +
       '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
     '</div>' +
-    '<div class="inline" style="margin-top:8px"><span class="badge ok">' + icon('fire', 12) + ' <span class="num">' + u.streak + '</span> يوم متواصل</span></div>' +
 
     '<div class="sec">' +
       '<div class="card gloss" style="padding:16px">' +

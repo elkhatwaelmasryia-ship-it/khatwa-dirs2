@@ -24,9 +24,9 @@
   --ink-2:#4e5661;
   --ink-3:#8a919c;
   --line:rgba(18,28,42,.12);
-  --accent:#0b4a94;
-  --accent-soft:#3d7fca;
-  --accent-ink:#08356e;
+  --accent:#08499a;
+  --accent-soft:#346bb0;
+  --accent-ink:#063a80;
   --good:#2f7a5a;
   --warn:#96632f;
   --sh-d:rgba(152,163,181,.55);
@@ -34,8 +34,8 @@
   --grad:linear-gradient(145deg,#f9fafc 0%,#e8ecf3 100%);
   --grad-soft:linear-gradient(145deg,#f3f5f9 0%,#e5eaf1 100%);
   --grad-press:linear-gradient(145deg,#e5eaf1 0%,#f3f5f9 100%);
-  --grad-accent:linear-gradient(158deg,#3d7fca 0%,#0b4a94 58%,#06336b 100%);
-  --grad-hero:linear-gradient(158deg,#16324e 0%,#0b1a29 58%,#070d14 100%);
+  --grad-accent:linear-gradient(160deg,#5d95d6 0%,#2a63ae 36%,#08499a 70%,#003a86 100%);
+  --grad-hero:linear-gradient(158deg,#1d4d85 0%,#0e3468 48%,#061f3f 100%);
   --out:8px 8px 18px var(--sh-d), -8px -8px 18px var(--sh-l);
   --out-sm:4px 4px 10px var(--sh-d), -4px -4px 10px var(--sh-l);
   --out-lg:14px 14px 30px rgba(152,163,181,.58), -12px -12px 26px rgba(255,255,255,.97);
@@ -55,9 +55,9 @@
   --ink-2:#a6afbc;
   --ink-3:#7c848f;
   --line:rgba(255,255,255,.07);
-  --accent:#5f9fe0;
-  --accent-soft:#8bbdf0;
-  --accent-ink:#bcd8f7;
+  --accent:#6ba6e4;
+  --accent-soft:#9cc6f2;
+  --accent-ink:#cfe2f7;
   --good:#6fb397;
   --warn:#c08f57;
   --sh-d:rgba(0,0,0,.62);
@@ -65,8 +65,8 @@
   --grad:linear-gradient(145deg,#141a22 0%,#0e131a 100%);
   --grad-soft:linear-gradient(145deg,#121820 0%,#0d1218 100%);
   --grad-press:linear-gradient(145deg,#0d1218 0%,#121820 100%);
-  --grad-accent:linear-gradient(158deg,#3f83d1 0%,#0b4a94 58%,#06336b 100%);
-  --grad-hero:linear-gradient(158deg,#0f2233 0%,#080e15 58%,#05080c 100%);
+  --grad-accent:linear-gradient(160deg,#4b88cf 0%,#1f579e 40%,#08499a 74%,#003578 100%);
+  --grad-hero:linear-gradient(158deg,#173e6e 0%,#0b2a52 50%,#05182f 100%);
   --out:8px 8px 18px rgba(0,0,0,.6), -8px -8px 18px rgba(255,255,255,.045);
   --out-sm:4px 4px 10px rgba(0,0,0,.55), -4px -4px 10px rgba(255,255,255,.04);
   --out-lg:14px 14px 30px rgba(0,0,0,.62), -12px -12px 26px rgba(255,255,255,.05);
@@ -186,7 +186,7 @@ main{flex:1;padding:0 0 118px}
 .card.press{box-shadow:var(--in);background:var(--grad-press)}
 .card.press::after{display:none}
 .card.gloss{background:var(--grad-hero);color:#f4f8fc;box-shadow:var(--out), inset 0 1px 0 rgba(255,255,255,.26)}
-.card.gloss::after{background:linear-gradient(170deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.02) 46%, rgba(0,0,0,.06) 100%)}
+.card.gloss::after{background:linear-gradient(168deg, rgba(255,255,255,.38) 0%, rgba(255,255,255,.10) 34%, rgba(255,255,255,0) 58%, rgba(0,0,0,.12) 100%)}
 .card.gloss .muted,.card.gloss .tiny{color:rgba(238,245,252,.78)}
 
 /* ---------- Buttons ---------- */
@@ -204,7 +204,8 @@ main{flex:1;padding:0 0 118px}
   opacity:.45;
 }
 .btn:active{transform:translateY(1px) scale(.995);box-shadow:var(--in-sm)}
-.btn.primary{background:var(--grad-accent);color:#f5f9fd;box-shadow:var(--out-sm), inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.primary{background:var(--grad-accent);color:#f5f9fd;box-shadow:var(--out-sm), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 6px rgba(0,20,50,.35)}
+.btn.primary::after{background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.16) 34%,rgba(255,255,255,0) 60%);opacity:1}
 .btn.primary::after{background:linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 58%)}
 .btn.block{display:flex;width:100%}
 .btn.sm{height:38px;font-size:12px;padding:0 14px;border-radius:12px}
@@ -261,7 +262,7 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 /* ---------- Course covers ---------- */
 .cover{
   position:relative;border-radius:var(--r-sm);overflow:hidden;
-  background:linear-gradient(150deg,#1b3a5c 0%,#0e1e2e 62%,#080f17 100%);
+  background:linear-gradient(150deg,#2a63a6 0%,#123f74 62%,#0a2a52 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 8px 18px -10px rgba(8,15,23,.7);
   color:#eef4fa;
 }
@@ -434,7 +435,7 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .player{
   position:relative;border-radius:var(--r);overflow:hidden;
   aspect-ratio:16/9;
-  background:linear-gradient(150deg,#16324b 0%,#0b1a28 60%,#070d13 100%);
+  background:linear-gradient(150deg,#2a63a6 0%,#0f3a6b 60%,#08284d 100%);
   box-shadow:var(--out), inset 0 1px 0 rgba(255,255,255,.26);
   color:#eaf2fa;
 }
@@ -710,8 +711,8 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   position:absolute;inset-inline-end:-34px;top:-46px;width:132px;height:132px;border-radius:50%;
   background:radial-gradient(circle, rgba(77,115,150,.16), rgba(255,255,255,0) 70%);
 }
-.promo .ava.ai{background:#fff;box-shadow:var(--out-sm);width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
-.promo .ava.ai img{height:26px;width:auto}
+.promo .ava.ai{background:#fff;box-shadow:var(--out-sm);width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.promo .ava.ai img{height:32px;width:auto}
 .promo .grow{flex:1;min-width:0;position:relative}
 .promo b{font-size:12.5px;display:block}
 .promo .tiny{display:block;margin-top:2px}
@@ -744,3 +745,8 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .topnav{display:flex;align-items:center;gap:9px;padding:12px 16px 2px}
 .topnav .icon-btn{background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-2)}
 .topnav .icon-btn:active{box-shadow:var(--in-sm);color:var(--accent)}
+
+
+/* ---------- أفاتار اللوجو ---------- */
+.ava.logo{background:#fff;overflow:hidden;padding:0;box-shadow:var(--out-sm)}
+.ava.logo img{width:100%;height:100%;object-fit:contain;transform:scale(.94)}
