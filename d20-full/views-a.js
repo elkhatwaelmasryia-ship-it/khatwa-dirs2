@@ -18,6 +18,7 @@ function resumeTick(c){
   if(!S.resumeHidden) return '';
   return '<button class="resume-tick" data-act="toggleResume" aria-label="كمّل من حيث وقفت">' + icon('chev', 12) + '</button>';
 }
+function isSaved(id){ return S.savedItems.indexOf(id) > -1; }
 function pcard(o){
   const price =
     '<div class="pcard-price">' +
@@ -34,7 +35,10 @@ function pcard(o){
       '</div>' +
       (o.tag ? '<span class="pcard-tag">' + o.tag + '</span>' : '') +
       (o.badge ? '<span class="pcard-badge">' + o.badge + '</span>' : '') +
-      (o.rate ? '<span class="pcard-rate-chip">' + solid('star', 11) + '<b class="num">' + o.rate + '</b></span>' : '') +
+      ((o.save || o.rate) ? '<div class="pcard-actions">' +
+        (o.save ? '<button class="pcard-save' + (isSaved(o.save) ? ' on' : '') + '" data-act="toggleSave" data-v="' + o.save + '" aria-label="' + (isSaved(o.save) ? 'شيل الحفظ' : 'حفظ') + '">' + (isSaved(o.save) ? solid('bookmark', 15) : icon('bookmark', 16)) + '</button>' : '') +
+        (o.rate ? '<span class="pcard-rate-chip">' + solid('star', 11) + '<b class="num">' + o.rate + '</b></span>' : '') +
+      '</div>' : '') +
     '</div>' +
     '<div class="pcard-body">' +
       '<div class="pcard-head">' +
@@ -67,7 +71,8 @@ function courseCard(c, opts){
     tick: (opts.resume && en) ? resumeTick(c) : '',
     cta: en ? 'كمّل الدرس' : 'اشترك في الكورس',
     ctaAct: en ? '' : 'pay', ctaV: c.id, ctaGo: 'lesson/' + c.id + '/' + n.n,
-    go: 'course/' + c.id
+    go: 'course/' + c.id,
+    save: 'course:' + c.id
   });
 }
 function pkgCard(p, opts){
@@ -81,7 +86,8 @@ function pkgCard(p, opts){
     price: p.price.toLocaleString('en-US'),
     cta: 'اشترك في الباقة',
     ctaAct: 'payPkg', ctaV: p.id,
-    badge: p.featured ? 'الأكثر توفيراً' : ''
+    badge: p.featured ? 'الأكثر توفيراً' : '',
+    save: 'pkg:' + p.id
   });
 }
 function liveCard(l){

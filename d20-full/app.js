@@ -14,7 +14,8 @@ const S = {
   payMethod: 0,
   rate: 0,
   lessonTab: 'files',
-  resumeHidden: false
+  resumeHidden: false,
+  savedItems: []
 };
 
 function load(){
@@ -29,6 +30,7 @@ function load(){
       if(d.notes) S.notes = d.notes;
       if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
       if(d.role) S.role = d.role;
+      if(d.savedItems) S.savedItems = d.savedItems;
     }
   }catch(e){}
 }
@@ -36,7 +38,7 @@ function save(){
   try{
     localStorage.setItem('khatwa_d20_full', JSON.stringify({
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
-      notes: S.notes, prefs: S.prefs, role: S.role
+      notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems
     }));
   }catch(e){}
 }
@@ -203,6 +205,13 @@ const ACT = {
   setTheme(v){
     S.theme = v === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', S.theme);
+    save(); render();
+  },
+  toggleSave(v){
+    if(!v) return;
+    const i = S.savedItems.indexOf(v);
+    if(i > -1){ S.savedItems.splice(i,1); toast('اتشالت'); }
+    else { S.savedItems.push(v); toast('اتحفظت'); }
     save(); render();
   },
   filter(v){ S.filter = v; render(); },
