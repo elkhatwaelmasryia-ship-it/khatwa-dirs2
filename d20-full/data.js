@@ -179,11 +179,11 @@ const DB = {
   ],
 
   packages: [
-    { id: 'sci', title: 'باقة العلوم', sub: 'فيزياء + كيمياء + أحياء', price: 2100, old: 2550, save: 450, courses: 3, hours: 37, featured: true,
+    { id: 'sci', title: 'باقة العلوم', sub: 'فيزياء + كيمياء + أحياء', price: 2100, old: 2550, save: 450, courses: 3, hours: 37, featured: true, rating: '4.8',
       items: ['الكورسات الثلاثة كاملة', 'بنك أسئلة على كل باب', 'مراجعات نهائية مباشرة', 'ملخصات PDF قابلة للتحميل'] },
-    { id: 'all', title: 'الباقة الشاملة', sub: 'كل كورسات الثانوية العامة', price: 3400, old: 4200, save: 800, courses: 7, hours: 70, featured: false,
+    { id: 'all', title: 'الباقة الشاملة', sub: 'كل كورسات الثانوية العامة', price: 3400, old: 4200, save: 800, courses: 7, hours: 70, featured: false, rating: '4.7',
       items: ['كل الكورسات على المنصة', 'متجر المذكرات بخصم 30٪', 'متابعة أسبوعية من المدرسين', 'أولوية في الدعم'] },
-    { id: 'py', title: 'باقة البرمجة', sub: 'Python من الصفر للاحتراف', price: 1200, old: 1400, save: 200, courses: 1, hours: 16, featured: false,
+    { id: 'py', title: 'باقة البرمجة', sub: 'Python من الصفر للاحتراف', price: 1200, old: 1400, save: 200, courses: 1, hours: 16, featured: false, rating: '4.9',
       items: ['الكورس كامل', 'مشروعين عمليين', 'شهادة إتمام', 'تحديثات مجانية'] }
   ],
 

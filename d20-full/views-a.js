@@ -38,8 +38,9 @@ function pcard(o){
     '<div class="pcard-body">' +
       '<div class="pcard-head">' +
         '<div class="grow"><b class="pcard-title">' + o.title + '</b>' +
-          (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') + '</div>' +
-        '<div class="pcard-side">' + price + link + '</div>' +
+          (o.sub ? '<div class="pcard-sub">' + o.sub + (o.tick || '') + '</div>' : '') +
+          (o.meta ? '<div class="pcard-meta">' + o.meta + '</div>' : '') + '</div>' +
+        '<div class="pcard-side">' + price + (o.linkInline ? '' : link) + '</div>' +
       '</div>' +
       (o.resume || '') +
     '</div>' +
@@ -69,10 +70,15 @@ function courseCard(c, opts){
 }
 function pkgCard(p, opts){
   opts = opts || {};
+  const meta =
+    '<span class="pcard-rate">' + solid('star', 13) + '<b class="num">' + (p.rating || '4.8') + '</b><span>من 5</span></span>' +
+    '<button class="pcard-link" data-act="pkgInfo" data-v="' + p.id + '">تفاصيل</button>';
   return pcard({
     art: 'hex',
     title: p.title,
-    sub: p.sub,
+    sub: '',
+    meta: meta,
+    linkInline: true,
     price: p.price.toLocaleString('en-US'),
     link: 'تفاصيل', linkAct: 'pkgInfo', linkV: p.id,
     cta: 'اشترك في الباقة',
