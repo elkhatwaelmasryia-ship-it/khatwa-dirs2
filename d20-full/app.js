@@ -272,6 +272,11 @@ const ACT = {
     document.querySelectorAll('.pay-opt').forEach(function(b){ b.classList.remove('on'); });
     if(el) el.classList.add('on');
   },
+  enrollFree(cid){
+    const c = courseById(cid);
+    S.enrolled[cid] = true; save(); render();
+    toast('تم تفعيل «' + c.subject + '» المجاني — بالتوفيق يا ' + DB.user.short);
+  },
   confirmPay(cid){
     const c = courseById(cid);
     S.enrolled[cid] = true; save(); closeSheet(); render();

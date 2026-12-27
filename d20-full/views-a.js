@@ -112,12 +112,15 @@ function pcard(o){
       '</div>' +
       (o.resume || '') +
     '</div>' +
-    '<button class="pcard-cta" ' + (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"') + '>' + o.cta + '</button>' +
+    '<button class="pcard-cta' + (o.ctaClass ? ' ' + o.ctaClass : '') + '" ' +
+      (o.ctaDisabled ? 'disabled' : (o.ctaAct ? 'data-act="' + o.ctaAct + '" data-v="' + o.ctaV + '"' : 'data-go="' + o.ctaGo + '"')) + '>' + o.cta + '</button>' +
   '</div>';
 }
+function isFreeCourse(c){ return c.free === true || Number(c.price) === 0; }
 function courseCard(c, opts){
   opts = opts || {};
   const en = isEnrolled(c);
+  const free = isFreeCourse(c);
   const prog = courseProgress(c);
   const n = nextLessonOf(c);
   return pcard({
@@ -126,13 +129,17 @@ function courseCard(c, opts){
     tag: en ? 'كورسك' : 'كورس',
     title: c.title.split('—')[0].trim(),
     sub: c.teacher + ' · ' + c.lessons + ' درس',
-    price: en ? prog + '%' : c.price.toLocaleString('en-US'),
-    unit: en ? '' : 'ج.م',
+    price: en ? prog + '%' : (free ? 'مجاني' : c.price.toLocaleString('en-US')),
+    unit: (en || free) ? '' : 'ج.م',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     resume: (opts.resume && en) ? resumeChip(c) : '',
     tick: (opts.resume && en) ? resumeTick(c) : '',
-    cta: en ? 'كمّل الدرس' : 'اشترك في الكورس',
-    ctaAct: en ? '' : 'pay', ctaV: c.id, ctaGo: 'lesson/' + c.id + '/' + n.n,
+    cta: en ? 'مشترك' : (free ? 'مجاني' : 'اشترك في الكورس'),
+    ctaClass: en ? 'is-sub' : (free ? 'is-free' : ''),
+    ctaDisabled: en,
+    ctaAct: (en || free) ? (free && !en ? 'enrollFree' : '') : 'pay',
+    ctaV: c.id,
+    ctaGo: 'lesson/' + c.id + '/' + n.n,
     go: 'course/' + c.id,
     save: 'course:' + c.id
   });
@@ -152,8 +159,10 @@ function myCard(c){
     price: c.price.toLocaleString('en-US'),
     unit: 'ج.م',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
-    cta: 'اشترك في الكورس',
-    ctaAct: 'pay', ctaV: c.id,
+    cta: isEnrolled(c) ? 'مشترك' : (isFreeCourse(c) ? 'مجاني' : 'اشترك في الكورس'),
+    ctaClass: isEnrolled(c) ? 'is-sub' : (isFreeCourse(c) ? 'is-free' : ''),
+    ctaDisabled: isEnrolled(c),
+    ctaAct: isEnrolled(c) ? '' : (isFreeCourse(c) ? 'enrollFree' : 'pay'), ctaV: c.id,
     go: 'course/' + c.id,
     save: 'course:' + c.id
   });
@@ -345,19 +354,19 @@ V.home = function(){
 
     resumeSection() +
 
-    secWrap('packages', '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات', '<button data-go="packages">كل الباقات</button>',
+    secWrap('packages', 'العروض والباقات<span class="emj-slot"></span>', '<button data-go="packages">كل الباقات</button>',
       '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
     ) +
 
-    secWrap('live', '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي', '<button data-go="courses">كل البثوث</button>',
+    secWrap('live', 'حاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
       DB.live.map(liveCard).join('')
     ) +
 
-    secWrap('mycourses', '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي', '<button data-go="mycourses">كل كورساتي</button>',
+    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
       '<div class="hscroll">' + mine.concat(locked.slice(0, 2)).map(myCard).join('') + '</div>', false
     ) +
 
-    secWrap('teachers', '<span class="emj">' + EMJ.teacher + '</span>' + ' مدرسين المنصة', '<button data-go="teachers">الكل</button>',
+    secWrap('teachers', 'مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">الكل</button>',
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
@@ -369,7 +378,7 @@ V.home = function(){
       '</div>', false
     ) +
 
-    secWrap('store', '<span class="emj">' + EMJ.bags + '</span>' + ' المتجر', '<button data-go="store">الكل</button>',
+    secWrap('store', 'المتجر<span class="emj-slot"></span>', '<button data-go="store">الكل</button>',
       '<div class="grid2">' +
         DB.store.slice(0, 2).map(s =>
           '<div class="card" style="padding:11px">' +
@@ -505,14 +514,22 @@ V.course = function(args){
             '<span class="tiny">تقدّمك <span class="num" dir="ltr">' + prog + '%</span></span></div>' +
             '<div class="bar thin" style="margin-top:9px"><i style="width:' + prog + '%"></i></div>' +
           '</div>'
-        : '<div class="card gloss" style="padding:14px">' +
-            '<div class="inline" style="justify-content:space-between;align-items:flex-end">' +
-              '<div><span class="tiny">سعر الكورس كامل</span>' +
-                '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">' + money(c.price) + '</span>' +
-                '<span class="old">' + c.old + ' ج.م</span></div></div>' +
-              '<button class="btn" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button>' +
-            '</div>' +
-          '</div>') +
+        : (isFreeCourse(c)
+          ? '<div class="card gloss" style="padding:14px">' +
+              '<div class="inline" style="justify-content:space-between;align-items:flex-end">' +
+                '<div><span class="tiny">سعر الكورس كامل</span>' +
+                  '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">مجاني</span></div></div>' +
+                '<button class="btn is-free" data-act="enrollFree" data-v="' + c.id + '">مجاني</button>' +
+              '</div>' +
+            '</div>'
+          : '<div class="card gloss" style="padding:14px">' +
+              '<div class="inline" style="justify-content:space-between;align-items:flex-end">' +
+                '<div><span class="tiny">سعر الكورس كامل</span>' +
+                  '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">' + money(c.price) + '</span>' +
+                  '<span class="old">' + c.old + ' ج.م</span></div></div>' +
+                '<button class="btn" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button>' +
+              '</div>' +
+            '</div>')) +
     '</div>' +
 
     '<div class="sec">' +

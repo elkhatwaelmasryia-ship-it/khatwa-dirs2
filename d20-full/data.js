@@ -102,7 +102,7 @@ const DB = {
       id: 'ar3', subject: 'لغة عربية', title: 'اللغة العربية — الصف الثالث الثانوي',
       teacher: 'أ. هبة كمال', tid: 'heba', stage: 'ثالثة ثانوي',
       rating: 4.6, votes: 143, lessons: 18, hours: 9, level: 'متوسط',
-      price: 600, old: 750, enrolled: false, progress: 0, art: 'lang',
+      price: 0, old: 750, free: true, enrolled: false, progress: 0, art: 'lang',
       about: 'النحو والبلاغة والأدب والنصوص على منهج الوزارة، مع تدريبات على نمط الامتحان وتصحيح تلقائي.',
       chapters: [
         { title: 'النحو', lessons: [
