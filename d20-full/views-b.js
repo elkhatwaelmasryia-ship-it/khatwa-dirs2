@@ -239,7 +239,7 @@ V.account = function(){
       { t:'الإشعارات', s:'الدروس الجديدة · المراجعات', go:'notifications', i:'bell' }
     ]],
     ['المزيد من المعلومات', [
-      { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset', icLeft:true },
+      { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset' },
       { t:'من نحن', act:'info', v:'about', i:'spark' },
       { t:'الشروط والأحكام', act:'info', v:'terms', i:'shield' },
       { t:'مشاركة التطبيق', act:'shareApp', i:'share' },

@@ -185,6 +185,29 @@ function applyLook(){
   r.style.setProperty('--logo-rot', String(h - 212));
 }
 
+function syncAppearance(){
+  if(S.route !== 'appearance') return;
+  const mark = (act, isOn) => {
+    const btns = document.querySelectorAll('[data-act="' + act + '"]');
+    for(let i = 0; i < btns.length; i++){
+      const b = btns[i], on = isOn(b.getAttribute('data-v'));
+      b.classList.toggle('on', on);
+      const has = b.querySelector('.opt-check');
+      if(on && !has){
+        const sp = document.createElement('span');
+        sp.className = 'opt-check';
+        sp.innerHTML = icon('check', 12);
+        b.appendChild(sp);
+      } else if(!on && has){ has.parentNode.removeChild(has); }
+    }
+  };
+  mark('setTheme2', v => v === S.theme);
+  mark('setFs', v => (S.fs === 1 && v === 'm') || (S.fs < 1 && v === 's') || (S.fs > 1 && v === 'l'));
+  mark('setRad', v => (S.rad === 1 && v === 'mid') || (S.rad < 1 && v === 'sharp') || (S.rad > 1 && v === 'round'));
+  const sws = document.querySelectorAll('[data-act="setHue"]');
+  for(let i = 0; i < sws.length; i++){ sws[i].classList.toggle('on', parseInt(sws[i].getAttribute('data-v'), 10) === S.hue); }
+}
+
 function paintPick(){
   const sv = document.getElementById('pick-sv'), dot = document.getElementById('pick-dot'), pv = document.getElementById('pick-prev');
   if(!sv) return;
@@ -491,12 +514,18 @@ const ACT = {
     toast(SUPPORT_WA ? 'فاتحلك واتساب الدعم' : 'الرسالة اتنسخت — رقم الدعم هيتضاف قريب');
   },
   /* ---- المظهر: حجم النص، اللون، الحواف ---- */
-  setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); render(); },
-  setRad(v){ S.rad = v === 'sharp' ? 0.18 : v === 'round' ? 1.34 : 1; save(); applyLook(); render(); },
+  setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); syncAppearance(); },
+  setRad(v){ S.rad = v === 'sharp' ? 0.18 : v === 'round' ? 1.34 : 1; save(); applyLook(); syncAppearance(); },
   setHue(v){
     S.hue = parseInt(v, 10) || 0;
-    save(); applyLook(); render();
-    if(document.getElementById('sheet') && document.getElementById('sheet').className.indexOf('open') >= 0) ACT.colorSheet();
+    save(); applyLook(); syncAppearance();
+    const sh = document.getElementById('sheet');
+    if(sh && sh.className.indexOf('open') >= 0){
+      const bs = sh.querySelectorAll('[data-act="setHue"]');
+      for(let i = 0; i < bs.length; i++){
+        bs[i].classList.toggle('on', Math.abs(S.hue - parseInt(bs[i].getAttribute('data-v'), 10)) < 6);
+      }
+    }
   },
   pickColorSheet(){
     openSheet('<h3>لون مخصص</h3><p class="tiny" style="margin:0 0 12px">اسحب جوه المربع تختار أي لون في الدنيا، والسطوع من الشريط.</p>' +
@@ -523,7 +552,7 @@ const ACT = {
       paintPick();
     }, 140);
   },
-  pickDone(){ save(); closeSheet(); render(); },
+  pickDone(){ save(); closeSheet(); syncAppearance(); },
   colorSheet(){
     const HUES = [];
     for(let i = 0; i < 360; i += 12) HUES.push(i);
@@ -546,7 +575,7 @@ const ACT = {
   setTheme2(v){
     S.theme = v === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', S.theme);
-    save(); applyLook(); render();
+    save(); applyLook(); syncAppearance();
   },
   notifSheet(){
     openSheet('<h3>الإشعارات</h3><p class="tiny" style="margin:0 0 12px">اختار اللي تحب يوصلك تنبيه بيه.</p>' +

@@ -711,8 +711,11 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .fly-ghost .art{width:70%;height:auto;display:block}
 .cart-btn{position:relative}
 .cart-badge{
-  position:absolute;top:-3px;inset-inline-start:-3px;min-width:16px;height:16px;border-radius:calc(9px * var(--rad));
-  background:#b4553f;color:#fff;font-size:calc(9.5px * var(--fs));font-weight:700;display:grid;place-items:center;padding:0 4px;
+  position:absolute;top:-4px;inset-inline-start:-4px;min-width:18px;height:18px;border-radius:999px;
+  background:#b4553f;color:#fff;
+  font-family:inherit;font-style:normal;font-weight:700;line-height:1;letter-spacing:0;
+  font-size:calc(10.6px * var(--fs));font-variant-numeric:tabular-nums;
+  display:grid;place-items:center;padding:0 4px;
   box-shadow:0 0 0 2px var(--bg);
 }
 .cart-btn.bump{animation:cartBump .5s ease}
