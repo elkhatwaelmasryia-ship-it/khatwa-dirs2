@@ -988,3 +988,47 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .hscroll .pcard.sm .pcard-actions{top:8px;right:8px;gap:4px}
 .hscroll .pcard.sm .pcard-save{width:25px;height:25px;border-radius:8px}
 .hscroll .pcard.sm .pcard-rate-chip{font-size:8.8px;padding:2px 5px}
+
+/* ---------- خانة «كمّل من حيث وقفت» ---------- */
+.resume-sec .sec-head{align-items:center;margin-bottom:10px}
+.sec-chev{
+  width:29px;height:29px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--accent);
+  transition:box-shadow .18s var(--tap), transform .18s var(--tap);
+}
+.sec-chev:active{box-shadow:var(--in-sm);transform:scale(.94)}
+.sec-chev svg{transition:transform .34s var(--tap)}
+.sec-chev[aria-expanded="true"] svg{transform:rotate(180deg)}
+.rcard-wrap{overflow:hidden;transition:max-height .38s var(--tap), opacity .26s var(--tap)}
+.resume-sec.open .rcard-wrap{max-height:330px;opacity:1}
+.resume-sec.closed .rcard-wrap{max-height:0;opacity:0}
+
+.rcard{background:var(--grad);border-radius:var(--r);box-shadow:var(--out);position:relative;overflow:hidden}
+.rcard::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 40%);opacity:.45}
+[data-theme="dark"] .rcard::after{background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 45%)}
+.rcard-cover{height:124px;border-radius:0;box-shadow:none}
+.rcard-cover .art{inset-inline-end:34%;top:-16%;width:64%;opacity:.32}
+.rcard-play{
+  position:absolute;inset-inline-end:12px;bottom:12px;z-index:3;
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(7,26,48,.42);color:#f2f8ff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 10px 18px -10px rgba(0,0,0,.8);
+  backdrop-filter:blur(7px);
+}
+.rcard-body{padding:12px 13px 13px;position:relative;z-index:2}
+.rcard-title{display:block;font-size:14.6px;font-weight:700;letter-spacing:-.3px;line-height:1.5}
+.rcard-prog{display:flex;align-items:center;gap:9px;margin-top:10px}
+.rcard-prog .bar{flex:1;height:7px}
+.rcard-pct{font-size:12px;font-weight:700;color:var(--accent);min-width:32px;text-align:end}
+.rcard-note{display:block;font-size:10.9px;color:var(--ink-3);margin-top:7px}
+.rcard-note b{color:var(--ink-2);font-weight:700}
+.rcard-cta{
+  position:relative;overflow:hidden;width:100%;height:38px;margin-top:12px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:linear-gradient(180deg,#1355a2 0%,#0b4796 58%,#08449a 100%);color:#f2f7fc;
+  font-size:13px;font-weight:700;letter-spacing:-.1px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18);
+}
+.rcard-cta::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 58%)}
+.rcard-cta:active{transform:scale(.99)}
+.resume-sec.closed .sec-head{margin-bottom:0}

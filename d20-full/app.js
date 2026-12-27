@@ -31,6 +31,7 @@ function load(){
       if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
+      if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
     }
   }catch(e){}
 }
@@ -38,7 +39,8 @@ function save(){
   try{
     localStorage.setItem('khatwa_d20_full', JSON.stringify({
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
-      notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems
+      notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
+      resumeHidden: S.resumeHidden
     }));
   }catch(e){}
 }

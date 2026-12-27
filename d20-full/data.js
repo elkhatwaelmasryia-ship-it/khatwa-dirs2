@@ -48,7 +48,7 @@ const DB = {
           { n: 1, title: 'مقدمة في الحركة الدورانية', dur: '18:40', done: true },
           { n: 2, title: 'العزم وقانون العزم', dur: '22:05', done: true },
           { n: 3, title: 'عزم القصور الذاتي', dur: '25:12', done: true },
-          { n: 4, title: 'مسائل على الحركة الدورانية', dur: '31:20', done: false }
+          { n: 4, title: 'مسائل على الحركة الدورانية', dur: '31:20', done: false, watched: 34 }
         ]},
         { title: 'الكهربية التيارية', lessons: [
           { n: 5, title: 'التيار الكهربي وقانون أوم', dur: '19:48', done: true },

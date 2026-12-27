@@ -18,6 +18,48 @@ function resumeTick(c){
   if(!S.resumeHidden) return '';
   return '<button class="resume-tick" data-act="toggleResume" aria-label="كمّل من حيث وقفت">' + icon('chev', 12) + '</button>';
 }
+/* ---------- خانة «كمّل من حيث وقفت» ---------- */
+function durLeft(dur, pct){
+  const p = String(dur || '0:00').split(':');
+  const total = (+p[0] || 0) * 60 + (+p[1] || 0);
+  const s = Math.max(0, Math.round(total * (1 - pct / 100)));
+  return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+}
+function resumeInfo(){
+  const c = DB.courses.filter(x => isEnrolled(x))[0];
+  if(!c) return null;
+  const l = nextLessonOf(c);
+  if(!l) return null;
+  const pct = Math.max(0, Math.min(97, l.watched || 0));
+  return { c: c, l: l, pct: pct, left: durLeft(l.dur, pct) };
+}
+function resumeSection(){
+  const r = resumeInfo();
+  if(!r) return '';
+  const open = !S.resumeHidden;
+  return '<div class="sec resume-sec' + (open ? ' open' : ' closed') + '">' +
+    '<div class="sec-head">' +
+      '<h2><span class="emj">' + EMJ.play + '</span>' + ' كمّل من حيث وقفت</h2>' +
+      '<button class="sec-chev" data-act="toggleResume" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'اقفل الخانة' : 'افتح الخانة') + '">' + icon('chevDown', 15) + '</button>' +
+    '</div>' +
+    '<div class="rcard-wrap">' +
+      '<div class="rcard">' +
+        '<div class="rcard-cover cover">' + art(r.c.art) +
+          '<span class="rcard-play">' + solid('play', 14) + '</span>' +
+        '</div>' +
+        '<div class="rcard-body">' +
+          '<b class="rcard-title">' + r.l.title + '</b>' +
+          '<div class="rcard-prog">' +
+            '<div class="bar thin"><i style="width:' + r.pct + '%"></i></div>' +
+            '<b class="rcard-pct num">' + r.pct + '%</b>' +
+          '</div>' +
+          '<span class="rcard-note">اتفرجت على <b class="num">' + r.pct + '%</b> · باقي <b class="num">' + r.left + '</b></span>' +
+          '<button class="rcard-cta" data-go="lesson/' + r.c.id + '/' + r.l.n + '">' + icon('play', 13) + '<span>كمّل من نفس اللحظة</span></button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
 function isSaved(id){ return S.savedItems.indexOf(id) > -1; }
 function pcard(o){
   const price =
@@ -279,6 +321,8 @@ V.home = function(){
     '</div>' +
     '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
     '<p class="pitch">كمّل خطوتك <span class="grad-word">النهاردة</span>.</p>' +
+
+    resumeSection() +
 
     '<div class="sec">' +
       '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><button data-go="packages">كل الباقات</button></div>' +
