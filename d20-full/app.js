@@ -18,8 +18,15 @@ const S = {
   lessonTab: 'files',
   resumeHidden: false,
   secClosed: {},
-  savedItems: []
+  savedItems: ['chem3','bio3','py','ar3'],
+  acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
+          email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
+          stage: 'g3', school: 'lang', track: 'sci' }
 };
+
+function acctStage(){ return (DB.signup.stages.filter(function(x){ return x.id === S.acct.stage; })[0] || DB.signup.stages[2]).t; }
+function acctSchool(){ return (DB.signup.schools.filter(function(x){ return x.id === S.acct.school; })[0] || DB.signup.schools[0]).t; }
+function acctTrack(){ return (DB.signup.tracks.filter(function(x){ return x.id === S.acct.track; })[0] || DB.signup.tracks[0]).t; }
 
 function load(){
   try{
@@ -37,6 +44,7 @@ function load(){
       if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
+      if(d.acct) S.acct = Object.assign(S.acct, d.acct);
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
     }
@@ -48,7 +56,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct
     }));
   }catch(e){}
 }
@@ -71,11 +79,13 @@ const HDR = {
   teacher:  { title: 'صفحة المدرس', back: true },
   account:  { title: 'حسابي', sub: 'بياناتك واشتراكاتك' },
   games:    { title: 'ألعاب دراسية', back: true },
+  wallet:   { title: 'المحفظة' },
+  appearance: { title: 'المظهر' },
   progress: { title: 'تقدّمي', back: true },
   notifications: { title: 'الإشعارات', back: true },
   store:    { title: 'المتجر', back: true },
-  saved:    { title: 'المحفوظات والمحفظة', back: true },
-  settings: { title: 'الإعدادات', back: true },
+  saved:    { title: 'الكورسات المحفوظة' },
+  settings: { title: 'إعدادات الحساب' },
   support:  { title: 'الدعم الفني', back: true },
   assistant:{ title: 'مساعد خطوة', ai: true, back: true }
 };
@@ -87,7 +97,7 @@ const TABS = [
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 
-const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','wallet','appearance','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
 
 function parseRoute(){
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -113,7 +123,7 @@ function courseProgress(c){
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
 /* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
-const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','cart','reserved','settings','support','assistant','games'];
+const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','cart','reserved','support','assistant','games'];
 function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
@@ -336,6 +346,61 @@ const ACT = {
     r.readAsDataURL(f);
   },
   /* ---- المظهر والإشعارات ---- */
+  /* ---- تعديل بيانات الحساب ---- */
+  acctSheet(key){
+    const F = {
+      name:  ['الاسم', 'اكتب اسمك زي ما هو في شهادة الميلاد', 'text', 'الاسم بالكامل'],
+      place: ['الدولة & المدينة', 'الدولة والمدينة اللي انت فيها', 'text', 'مثال: مصر — الجيزة'],
+      phone: ['رقم الهاتف', 'هنبعتلك كود تأكيد على الرقم الجديد', 'tel', '01X XXXX XXXX'],
+      email: ['البريد الإلكتروني', 'هنبعتلك لينك تأكيد على الإيميل', 'email', 'name@example.com'],
+      pass:  ['كلمة المرور', '٨ حروف على الأقل، ومتكونش سهلة', 'password', 'كلمة المرور الجديدة']
+    };
+    const f = F[key] || F.name;
+    const cur = (key === 'pass') ? '' : (S.acct[key] || '');
+    openSheet('<h3>' + f[0] + '</h3><p class="tiny" style="margin:0 0 12px">' + f[1] + '</p>' +
+      '<input class="input" id="acct-inp" type="' + f[2] + '" value="' + cur + '" placeholder="' + f[3] + '"' +
+        ((key === 'phone' || key === 'email') ? ' dir="ltr"' : '') + ' style="width:100%">' +
+      '<button class="btn primary block" style="margin-top:12px" data-act="saveAcct" data-v="' + key + '">حفظ التغيير</button>');
+    setTimeout(function(){ const i = document.getElementById('acct-inp'); if(i && i.focus) i.focus(); }, 150);
+  },
+  saveAcct(key){
+    const el = document.getElementById('acct-inp');
+    const v = el ? String(el.value || '').trim() : '';
+    if(!v){ toast('اكتب القيمة الأول'); return; }
+    if(key === 'pass'){
+      if(v.length < 8){ toast('كلمة المرور ٨ حروف على الأقل'); return; }
+      toast('تم تغيير كلمة المرور');
+    } else if(key === 'phone'){
+      const digits = v.replace(/[^0-9]/g, '');
+      if(digits.length < 10){ toast('رقم الهاتف ناقص'); return; }
+      S.acct.phone = v; S.acct.phoneVerified = true;
+      toast('تم تحديث رقم الهاتف');
+    } else if(key === 'email'){
+      if(v.indexOf('@') < 1 || v.indexOf('.') < 3){ toast('الإيميل مش مظبوط'); return; }
+      S.acct.email = v; S.acct.emailVerified = false;
+      toast('تم التحديث — محتاج تأكيد الإيميل');
+    } else {
+      S.acct[key] = v; toast('تم التحديث');
+    }
+    save(); closeSheet(); render();
+  },
+  pickSheet(kind){
+    const list = DB.signup[kind === 'stage' ? 'stages' : kind === 'school' ? 'schools' : 'tracks'];
+    const T = { stage: 'المرحلة الدراسية', school: 'نوع المدرسة', track: 'المسار' };
+    const cur = S.acct[kind];
+    openSheet('<h3>' + T[kind] + '</h3><p class="tiny" style="margin:0 0 12px">هنظبط الكورسات والمنهج على اختيارك.</p>' +
+      list.map(s => '<button class="pick' + (cur === s.id ? ' on' : '') + '" data-act="setAcctPick" data-v="' + kind + ':' + s.id + '">' +
+        '<span class="ico">' + icon(s.icon, 19) + '</span>' +
+        '<span class="grow"><b>' + s.t + '</b><span class="tiny">' + s.s + '</span></span>' +
+        '<span class="tick">' + icon('check', 13) + '</span>' +
+      '</button>').join(''));
+  },
+  setAcctPick(v){
+    const i = String(v).indexOf(':');
+    const kind = String(v).slice(0, i), id = String(v).slice(i + 1);
+    S.acct[kind] = id;
+    save(); closeSheet(); render(); toast('تم التحديث');
+  },
   themeSheet(){
     const cur = S.theme;
     openSheet('<h3>المظهر</h3><p class="tiny" style="margin:0 0 12px">اختار شكل المنصة اللي يريحك.</p>' +

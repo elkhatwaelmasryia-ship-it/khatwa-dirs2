@@ -1456,3 +1456,32 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .star-btn{color:var(--ink-3);opacity:.55;transition:transform .16s, color .16s, opacity .16s}
 .star-btn.on{color:#f0a63f;opacity:1;transform:scale(1.06)}
 .star-btn svg{width:30px;height:30px}
+
+/* زر إغلاق داخل الهيدر */
+.phead-x{
+  width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-2);
+}
+.phead-x:active{box-shadow:var(--in-sm)}
+.phead .phead-act .phead-x{background:var(--grad);color:var(--ink-2);padding:0;border-radius:12px}
+
+/* ---------- إعدادات الحساب ---------- */
+.set-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 20px}
+.set-ava{width:88px;height:88px;border-radius:50%;overflow:hidden;display:block;background:var(--grad);
+  box-shadow:0 14px 26px -16px rgba(10,40,80,.6), inset 0 1px 0 rgba(255,255,255,.7)}
+.set-ava svg,.set-ava img{width:88px;height:88px;border-radius:50%;display:block;object-fit:cover}
+.set-link{font-size:12.2px;font-weight:700;color:var(--accent);padding:2px 6px}
+.set-card{background:var(--grad);border-radius:20px;box-shadow:var(--out-sm);overflow:hidden;margin-bottom:14px}
+.set-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:start;color:inherit;background:transparent;transition:background .16s var(--tap)}
+.set-row + .set-row{box-shadow:inset 0 1px 0 var(--line)}
+.set-row:active{background:var(--grad-soft)}
+.set-row .grow{flex:1;min-width:0}
+.set-lbl{display:block;font-size:10.5px;color:var(--ink-3)}
+.set-val{display:block;font-size:13.2px;font-weight:700;margin-top:2px;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-dots{letter-spacing:1.6px;font-size:15px;color:var(--ink-2)}
+.set-status{font-size:10.4px;font-weight:700;flex:0 0 auto}
+.set-status.ok{color:#1c8a5a}
+.set-status.no{color:#c2703a}
+[data-theme="dark"] .set-status.ok{color:#5fd39a}
+[data-theme="dark"] .set-status.no{color:#e6a273}
+.set-row .chev{color:var(--ink-3);display:flex;flex:0 0 auto;opacity:.75}

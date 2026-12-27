@@ -229,15 +229,15 @@ V.account = function(){
   const u = DB.user;
   const GRP = [
     ['الحساب', [
-      { t:'المحفظة', s:'رصيدك ' + money(DB.wallet.balance), go:'saved/wallet', img:'ic-wallet.png' },
+      { t:'المحفظة', s:'رصيدك ' + money(DB.wallet.balance), go:'wallet', img:'ic-wallet.png' },
       { t:'ألعاب دراسية', s:'تحديات وكويزات سريعة', go:'games', img:'ic-medal.png' },
       { t:'المتجر', s:'ملخصات ومذكرات', go:'store', img:'ic-bag.png' },
-      { t:'الكورسات المحفوظة', s:DB.saved.length + ' ملفات محفوظة', go:'saved/files', img:'ic-doc.png' }
+      { t:'الكورسات المحفوظة', s:S.savedItems.length + ' كورسات محفوظة', go:'saved', img:'ic-doc.png' }
     ]],
     ['الإعدادات', [
       { t:'إعدادات الحساب', s:'الاسم · الصف · المدرسة', go:'settings', i:'user' },
-      { t:'المظهر', s:S.theme === 'dark' ? 'داكن' : 'فاتح', act:'themeSheet', i:'moon' },
-      { t:'الإشعارات', s:'الدروس الجديدة · المراجعات', act:'notifSheet', i:'bell' }
+      { t:'المظهر', s:S.theme === 'dark' ? 'داكن' : 'فاتح', go:'appearance', i:'moon' },
+      { t:'الإشعارات', s:'الدروس الجديدة · المراجعات', go:'notifications', i:'bell' }
     ]],
     ['المزيد من المعلومات', [
       { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset' },
@@ -249,8 +249,8 @@ V.account = function(){
   ];
   const row = r =>
     '<button class="acct-row" ' + (r.go ? 'data-go="' + r.go + '"' : 'data-act="' + r.act + '"' + (r.v ? ' data-v="' + r.v + '"' : '')) + '>' +
-      '<span class="grow"><b>' + r.t + '</b>' + (r.s ? '<span class="tiny">' + r.s + '</span>' : '') + '</span>' +
       (r.img ? '<img class="row3d" src="' + r.img + '" alt="">' : '<span class="row-ic">' + icon(r.i, 16) + '</span>') +
+      '<span class="grow"><b>' + r.t + '</b>' + (r.s ? '<span class="tiny">' + r.s + '</span>' : '') + '</span>' +
       '<span class="chev">' + icon('chev', 16) + '</span>' +
     '</button>';
   return '<div class="screen tight">' +
@@ -260,7 +260,7 @@ V.account = function(){
         '<span class="acct-cam">' + icon('camera', 14) + '</span>' +
       '</button>' +
       '<b class="acct-name">' + u.name + '</b>' +
-      '<div class="acct-meta">' + u.grade + ' · ' + u.school + '</div>' +
+      '<div class="acct-meta">' + acctStage() + ' · ' + u.school + '</div>' +
     '</div>' +
     GRP.map(g =>
       '<div class="grp-head">' + g[0] + '</div>' +
@@ -367,8 +367,15 @@ V.progress = function(){
 
 /* ---------- الإشعارات ---------- */
 V.notifications = function(){
+  const PREFS = [['notif', 'الدروس الجديدة', 'أول ما درس ينزل'], ['live', 'المراجعات المباشرة', 'قبل البث بنص ساعة'], ['wifi', 'التحميل على Wi-Fi فقط', 'عشان ما تستهلكش الباقة']];
   return '<div class="screen tight">' +
-    '<div class="inline" style="justify-content:space-between;margin-bottom:12px">' +
+    '<div class="grp-head">مفاتيح الإشعارات</div>' +
+    '<div class="acct-grp">' + PREFS.map(o =>
+      '<div class="acct-row"><span class="row-ic">' + icon('bell', 16) + '</span>' +
+        '<span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
+        '<button class="switch' + (S.prefs[o[0]] ? ' on' : '') + '" data-act="togglePref" data-v="' + o[0] + '"><i></i></button>' +
+      '</div>').join('') + '</div>' +
+    '<div class="inline" style="justify-content:space-between;margin:18px 4px 10px">' +
       '<span class="tiny">' + DB.notifications.filter(n => n.unread).length + ' إشعار غير مقروء</span>' +
       '<button class="btn ghost sm" data-act="readAll">تعليم الكل كمقروء</button>' +
     '</div>' +
@@ -399,31 +406,23 @@ V.store = function(){
   '</div>';
 };
 
-/* ---------- المحفوظات والمحفظة ---------- */
-V.saved = function(args){
-  if(args && args[0]) S.savedTab = args[0];
-  const tab = S.savedTab || 'files';
-  const filesBody =
-    '<div class="card gloss" style="padding:15px;margin-bottom:14px">' +
-      '<div class="inline" style="justify-content:space-between">' +
-        '<span class="badge" style="background:rgba(255,255,255,.18);box-shadow:none;color:#eef5fb">' + DB.saved.length + ' ملفات محفوظة</span>' +
-        '<span class="tiny">PDF · جاهزة للتحميل</span>' +
-      '</div>' +
-      '<div class="inline" style="justify-content:space-between;align-items:flex-end;margin-top:12px">' +
-        '<div><div class="tiny">حجم المحفوظات</div>' +
-          '<div style="font-size:22px;font-weight:700;letter-spacing:-.8px;line-height:1.2" class="num">12.4 <span style="font-size:12px;font-weight:600">ميجا</span></div></div>' +
-        '<button class="btn sm" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-go="store">زود ملفات</button>' +
-      '</div>' +
-    '</div>' +
-    DB.saved.map(f =>
-      '<div class="file-row" data-act="soon">' +
-        '<span class="ico">' + icon('doc', 18) + '</span>' +
-        '<span class="grow"><b>' + f.title + '</b><span class="tiny">' + f.meta + ' · ' + f.date + '</span></span>' +
-        '<span style="color:var(--accent)">' + icon('download', 17) + '</span>' +
-      '</div>'
-    ).join('') +
-    '<div class="soft-note">' + icon('shield', 15) + '<span>الملفات محفوظة على حسابك، وتقدر تنزّلها على أي جهاز.</span></div>';
+/* ---------- الكورسات المحفوظة ---------- */
+V.saved = function(){
+  const ids = S.savedItems || [];
+  const list = DB.courses.filter(c => ids.indexOf(c.id) > -1);
+  return '<div class="screen tight">' +
+    pageHead('ic-doc.png', 'الكورسات المحفوظة', 'الكورسات اللي حفظتها للرجوع ليها',
+      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
+    (list.length
+      ? '<div class="grid2 hub-grid">' + list.map(myCard).join('') + '</div>'
+      : '<div class="empty"><span class="empty-ic">' + icon('bookmark', 26) + '</span>' +
+        '<b>مفيش كورسات محفوظة</b><p class="small muted">دوس علامة الحفظ على أي كورس وهتلاقيه هنا.</p>' +
+        '<button class="btn primary" data-go="teachers" style="margin-top:12px">اتفرج على الكورسات</button></div>') +
+  '</div>';
+};
 
+/* ---------- المحفظة ---------- */
+V.wallet = function(){
   const walletBody =
     '<div class="card gloss" style="padding:18px">' +
       '<div class="inline" style="justify-content:space-between"><span class="badge" style="background:rgba(255,255,255,.18);box-shadow:none;color:#eef5fb">رصيد المحفظة</span>' + icon('wallet', 18) + '</div>' +
@@ -445,51 +444,72 @@ V.saved = function(args){
         '</div>'
       ).join('') +
     '</div>';
-
   return '<div class="screen tight">' +
-    '<div class="seg" style="margin-bottom:14px">' +
-      '<button class="' + (tab === 'files' ? 'on' : '') + '" data-act="savedTab" data-v="files">المحفوظات</button>' +
-      '<button class="' + (tab === 'wallet' ? 'on' : '') + '" data-act="savedTab" data-v="wallet">المحفظة</button>' +
-    '</div>' +
-    (tab === 'files' ? filesBody : walletBody) +
+    pageHead('ic-wallet.png', 'المحفظة', 'رصيدك وآخر العمليات',
+      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
+    walletBody +
   '</div>';
 };
 
-/* ---------- الإعدادات ---------- */
-V.settings = function(){
-  const dark = S.theme === 'dark';
+/* ---------- المظهر ---------- */
+V.appearance = function(){
+  const cur = S.theme;
+  const OPTS = [
+    ['light', 'فاتح', 'أسطح بيضاء ومريحة في النهار', 'sun'],
+    ['dark', 'داكن', 'أسطح غامقة مريحة للعين بالليل', 'moon']
+  ];
   return '<div class="screen tight">' +
-    '<div class="sec" style="margin-top:2px">' +
-      '<div class="sec-head"><h2>المظهر</h2></div>' +
-      '<div class="card" style="padding:14px">' +
-        '<div class="inline" style="justify-content:space-between">' +
-          '<div class="inline" style="gap:10px"><span class="menu-row" style="padding:8px;box-shadow:var(--in-sm);background:var(--grad-soft)">' + icon('moon', 16) + '</span>' +
-            '<div><b style="font-size:12.5px">الوضع الليلي</b><div class="tiny">أسطح غامقة مريحة للعين</div></div></div>' +
-          '<button class="switch' + (dark ? ' on' : '') + '" data-act="setTheme" data-v="' + (dark ? 'light' : 'dark') + '" aria-label="الوضع الليلي"><i></i></button>' +
-        '</div>' +
-      '</div>' +
-    '</div>' +
+    pageHead('ic-gear.png', 'المظهر', 'شكل المنصة اللي يريحك',
+      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
+    OPTS.map(o =>
+      '<button class="opt-row' + (cur === o[0] ? ' on' : '') + '" data-act="setTheme" data-v="' + o[0] + '">' +
+        '<span class="row-ic">' + icon(o[3], 16) + '</span>' +
+        '<span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
+        (cur === o[0] ? '<span class="opt-check">' + icon('check', 12) + '</span>' : '') +
+      '</button>').join('') +
+    '<div class="soft-note" style="margin-top:6px">' + icon('moon', 15) + '<span>الوضع الداكن بيشتغل على كل صفحات المنصة، واختيارك بيتحفظ على حسابك.</span></div>' +
+  '</div>';
+};
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>الإشعارات</h2></div>' +
-      [['notif', 'إشعارات الدروس الجديدة'], ['live', 'المراجعات المباشرة'], ['wifi', 'تحميل الفيديوهات على Wi-Fi فقط']].map(p =>
-        '<div class="card" style="padding:13px;margin-bottom:9px">' +
-          '<div class="inline" style="justify-content:space-between">' +
-            '<b style="font-size:12.5px">' + p[1] + '</b>' +
-            '<button class="switch' + (S.prefs[p[0]] ? ' on' : '') + '" data-act="togglePref" data-v="' + p[0] + '"><i></i></button>' +
-          '</div>' +
-        '</div>'
-      ).join('') +
+/* ---------- إعدادات الحساب ---------- */
+V.settings = function(){
+  const A = S.acct;
+  const row = (ic, lbl, val, st, cls, dir, act, v) =>
+    '<button class="set-row" data-act="' + act + '" data-v="' + v + '">' +
+      '<span class="row-ic">' + icon(ic, 16) + '</span>' +
+      '<span class="grow"><span class="set-lbl">' + lbl + '</span>' +
+        '<b class="set-val"' + (dir ? ' dir="ltr"' : '') + '>' + val + '</b></span>' +
+      (st ? '<span class="set-status ' + cls + '">' + st + '</span>' : '') +
+      '<span class="chev">' + icon('chev', 16) + '</span>' +
+    '</button>';
+  return '<div class="screen tight">' +
+    pageHead('ic-gear.png', 'إعدادات الحساب', 'بياناتك الأساسية',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>') +
+    '<div class="set-hero">' +
+      '<button class="set-ava" data-act="openAvatar" aria-label="صورة شخصية">' +
+        (S.avatarPhoto ? '<img src="' + S.avatarPhoto + '" alt="">' : avatarSVG(S.avatar)) +
+      '</button>' +
+      '<button class="set-link" data-act="openAvatar">إضافة صورة شخصية</button>' +
     '</div>' +
-
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>الحساب</h2></div>' +
-      '<div class="menu-row" data-act="soon"><span class="ico">' + icon('user', 16) + '</span><span class="grow"><b>بياناتي الشخصية</b></span><span class="chev">' + icon('chev', 16) + '</span></div>' +
-      '<div class="menu-row" data-act="soon"><span class="ico">' + icon('card', 16) + '</span><span class="grow"><b>طرق الدفع</b><span class="tiny">فوري · إنستاباي · فيزا · تيلدا</span></span><span class="chev">' + icon('chev', 16) + '</span></div>' +
-      '<div class="menu-row" data-act="soon"><span class="ico">' + icon('lock', 16) + '</span><span class="grow"><b>كلمة السر والأمان</b></span><span class="chev">' + icon('chev', 16) + '</span></div>' +
-      '<div class="menu-row" data-go="splash"><span class="ico">' + icon('share', 16) + '</span><span class="grow"><b>عن المنصة</b><span class="tiny">الإصدار 2.0</span></span><span class="chev">' + icon('chev', 16) + '</span></div>' +
+    '<div class="set-card">' +
+      row('user', 'الاسم', A.name, 'موثّق', 'ok', '', 'acctSheet', 'name') +
+      row('pin', 'الدولة & المدينة', A.place, '', '', '', 'acctSheet', 'place') +
+      row('phone', 'رقم الهاتف', A.phone, A.phoneVerified ? 'موثّق' : 'غير مؤكد', A.phoneVerified ? 'ok' : 'no', 'ltr', 'acctSheet', 'phone') +
+      row('mail', 'البريد الإلكتروني', A.email, A.emailVerified ? 'موثّق' : 'غير مؤكد', A.emailVerified ? 'ok' : 'no', 'ltr', 'acctSheet', 'email') +
     '</div>' +
-    '<p class="tiny center" style="margin-top:20px">الخطوة أكاديمي · منصة تعليمية معتمدة</p>' +
+    '<div class="set-card">' +
+      row('award', 'المرحلة الدراسية', acctStage(), '', '', '', 'pickSheet', 'stage') +
+      row('book', 'نوع المدرسة', acctSchool(), '', '', '', 'pickSheet', 'school') +
+      row('target', 'المسار', acctTrack(), '', '', '', 'pickSheet', 'track') +
+    '</div>' +
+    '<div class="set-card">' +
+      '<button class="set-row" data-act="acctSheet" data-v="pass">' +
+        '<span class="row-ic">' + icon('lock', 16) + '</span>' +
+        '<span class="grow"><span class="set-lbl">كلمة المرور</span><b class="set-val set-dots">••••••••••••</b></span>' +
+        '<span class="chev">' + icon('chev', 16) + '</span>' +
+      '</button>' +
+    '</div>' +
+    '<p class="tiny center" style="margin-top:4px">دوس على أي صف تغيّره. لو غيّرت المرحلة أو نوع المدرسة، الكورسات اللي بتظهرلك بتتظبط على اختيارك.</p>' +
   '</div>';
 };
 
