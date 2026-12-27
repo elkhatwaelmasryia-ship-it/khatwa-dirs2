@@ -144,6 +144,7 @@ function payMark(kind){
     vodafone:['pay-vodafone.png','pm-vf'],
     telda:   ['pay-telda.png','pm-telda']
   };
+  if(kind === 'khatwa') return '<span class="khatwa-mark">'+icon('wallet',16)+'</span>';
   if(LOGO[kind]) return '<img class="pm '+LOGO[kind][1]+'" src="'+LOGO[kind][0]+'" alt="" aria-hidden="true">';
   if(kind === 'card') return '<span class="cards">' +
       '<svg viewBox="0 0 34 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="#eb001b"/><circle cx="12" cy="6" r="5.4" fill="#f79e1b" fill-opacity=".92"/></svg>' +

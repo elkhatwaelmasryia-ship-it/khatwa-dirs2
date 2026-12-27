@@ -1377,3 +1377,11 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .grid2 .pcard.pkg .pcard-unit{font-size:9px}
 .grid2 .pcard .pcard-cta{height:38px;font-size:12.4px}
 .grid2 .pcard .pcard-head{align-items:flex-start}
+
+/* ---------- Account action row + platform wallet mark ---------- */
+.acct-acts{display:flex;gap:8px;margin-bottom:12px}
+.acct-acts .btn{flex:1 1 0;min-width:0;font-size:11.2px;padding-inline:5px;gap:5px;letter-spacing:-.2px}
+.acct-acts .btn svg{width:14px;height:14px;flex:0 0 auto}
+.khatwa-mark{display:inline-flex;align-items:center;justify-content:center;color:#0a3f7d}
+.khatwa-mark svg{width:17px;height:17px}
+[data-theme="dark"] .khatwa-mark{color:#0a3f7d}

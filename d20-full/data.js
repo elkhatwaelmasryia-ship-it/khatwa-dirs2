@@ -315,7 +315,8 @@ const DB = {
     { id: 'apple', label: 'Apple Pay', hint: 'بصمة الوش', mark: 'applepay' },
     { id: 'instapay', label: 'إنستاباي', hint: 'تحويل فوري من تطبيق بنكك', mark: 'instapay' },
     { id: 'vodafone', label: 'فودافون كاش', hint: 'محفظة الموبايل', mark: 'vodafone' },
-    { id: 'telda', label: 'تيلدا', hint: 'بطاقة تيلدا', mark: 'telda' }
+    { id: 'telda', label: 'تيلدا', hint: 'بطاقة تيلدا', mark: 'telda' },
+    { id: 'khatwa', label: 'محفظة منصة الخطوة', hint: 'رصيدك 350 ج.م · دفع فوري', mark: 'khatwa' }
   ],
 
   /* محادثة مساعد خطوة */

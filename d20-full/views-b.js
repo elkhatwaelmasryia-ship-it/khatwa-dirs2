@@ -251,9 +251,10 @@ V.account = function(){
     '</div>' +
 
     '<div class="sec">' +
-      '<div class="inline" style="gap:9px;margin-bottom:12px">' +
-        '<button class="btn sm block" data-go="progress">' + icon('chart', 15) + ' تقدّمي</button>' +
-        '<button class="btn sm block" data-act="soon">' + icon('edit', 15) + ' تعديل البيانات</button>' +
+      '<div class="acct-acts">' +
+        '<button class="btn sm" data-go="progress">' + icon('chart', 14) + ' تقدّمي</button>' +
+        '<button class="btn sm" data-go="saved/wallet">' + icon('wallet', 14) + ' المحفظة</button>' +
+        '<button class="btn sm" data-act="soon">' + icon('edit', 14) + ' تعديل البيانات</button>' +
       '</div>' +
       rows.map(r =>
         '<div class="menu-row" data-go="' + r[3] + '">' +
