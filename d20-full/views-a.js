@@ -35,11 +35,6 @@ function resumeInfo(){
   const pct = Math.max(0, Math.min(97, l.watched || 0));
   return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
-const CARDV = (function(){
-  const m = /[?&]card=([0-9]{1,2}|[aAbB])/.exec(location.search);
-  if(!m) return 1;
-  return /^[0-9]+$/.test(m[1]) ? +m[1] : m[1].toUpperCase();
-})();
 function resumeSection(){
   const r = resumeInfo();
   if(!r) return '';
@@ -47,135 +42,19 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
-  let card;
-  if(CARDV === 2){
-    card = '<button class="rc2" data-go="' + go + '">' +
-      '<span class="rc2-thumb">' + art(r.c.art) + '</span>' +
-      '<span class="rc2-txt">' +
-        '<span class="rc2-meta">' + meta + '</span>' +
-        '<b class="rc2-title">' + r.l.title + '</b>' +
-        bar('rc2-bar') +
-      '</span>' +
-    '</button>';
-  } else if(CARDV === 3){
-    card = '<button class="rc3" data-go="' + go + '">' +
-      '<span class="rc3-thumb">' + art(r.c.art) + '</span>' +
-      '<b class="rc3-title">' + r.l.title + '</b>' +
-      '<span class="rc3-pct">' + r.pct + '%</span>' +
-      bar('rc3-bar') +
-    '</button>';
-  } else if(CARDV === 4){
-    card = '<button class="rc4" data-go="' + go + '">' +
-      '<span class="rc4-cover">' + art(r.c.art) + '</span>' +
-      '<span class="rc4-row">' +
-        '<span class="rc4-txt">' +
-          '<span class="rc4-meta">' + meta + '</span>' +
-          '<b class="rc4-title">' + r.l.title + '</b>' +
+  const img = '<img src="lesson-16x9.png?v=20261227e" alt="" width="1080" height="608">';
+  const card = '<button class="rcard" data-go="' + go + '">' +
+      '<span class="rcard-frame">' + img + '</span>' +
+      '<span class="rcard-row">' +
+        '<span class="rcard-txt">' +
+          '<span class="rcard-meta">' + meta + '</span>' +
+          '<b class="rcard-title">' + r.l.title + '</b>' +
         '</span>' +
-        '<span class="rc4-play">' + solid('play', 14) + '</span>' +
+        '<span class="rcard-play">' + solid('play', 11) + '</span>' +
       '</span>' +
-      bar('rc4-bar') +
+      bar('rcard-bar') +
     '</button>';
-  } else if(CARDV === 5){
-    card = '<button class="rc5" data-go="' + go + '">' +
-      '<span class="rc5-thumb">' + art(r.c.art) + '</span>' +
-      '<span class="rc5-txt">' +
-        '<span class="rc5-meta">' + meta + '</span>' +
-        '<b class="rc5-title">' + r.l.title + '</b>' +
-      '</span>' +
-      bar('rc5-bar') +
-    '</button>';
-  } else if(CARDV === 6){
-    card = '<button class="rc6" data-go="' + go + '">' +
-      '<span class="rc6-ic">' + solid('play', 14) + '</span>' +
-      '<span class="rc6-txt">' +
-        '<b class="rc6-title">' + r.l.title + '</b>' +
-        '<span class="rc6-left">باقي ' + durLeft(r.l.dur, r.pct) + '</span>' +
-      '</span>' +
-      '<span class="rc6-chev">' + icon('chev', 13) + '</span>' +
-    '</button>';
-  } else if(CARDV === 7){
-    var RC = 2 * Math.PI * 24;
-    card = '<button class="rc7" data-go="' + go + '">' +
-      '<span class="rc7-ring">' +
-        '<span class="rc7-img">' + art(r.c.art) + '</span>' +
-        '<svg class="rc7-svg" viewBox="0 0 58 58" aria-hidden="true">' +
-          '<circle class="rc7-track" cx="29" cy="29" r="24"/>' +
-          '<circle class="rc7-fill" cx="29" cy="29" r="24" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + (RC * (1 - r.pct / 100)).toFixed(1) + '"/>' +
-        '</svg>' +
-        '<span class="rc7-pct">' + r.pct + '%</span>' +
-      '</span>' +
-      '<span class="rc7-txt">' +
-        '<b class="rc7-title">' + r.l.title + '</b>' +
-        '<span class="rc7-meta">' + meta + '</span>' +
-      '</span>' +
-    '</button>';
-  } else if(CARDV === 8){
-    card = '<button class="rc8" data-go="' + go + '">' +
-      '<span class="rc8-play">' + solid('play', 11) + '</span>' +
-      '<b class="rc8-t">كمّل الدرس</b>' +
-      '<span class="rc8-dot"></span>' +
-      '<span class="rc8-name">' + r.l.title + '</span>' +
-    '</button>';
-  } else if(CARDV === 9){
-    card = '<button class="rc9" data-go="' + go + '">' +
-      '<span class="rc9-bg">' + art(r.c.art) + '</span>' +
-      '<span class="rc9-veil"></span>' +
-      '<span class="rc9-row">' +
-        '<span class="rc9-txt">' +
-          '<b class="rc9-title">' + r.l.title + '</b>' +
-          '<span class="rc9-meta">' + meta + '</span>' +
-        '</span>' +
-        '<span class="rc9-play">' + solid('play', 12) + '</span>' +
-      '</span>' +
-      bar('rc9-bar') +
-    '</button>';
-  } else if(CARDV === 10){
-    card = '<button class="rc10" data-go="' + go + '">' +
-      '<span class="rc10-ic">' + solid('play', 10) + '</span>' +
-      '<b class="rc10-t">كمّل: ' + r.l.title + '</b>' +
-      '<span class="rc10-pct">' + r.pct + '%</span>' +
-    '</button>';
-  } else if(CARDV === 11){
-    card = '<button class="rc11" data-go="' + go + '">' +
-      '<span class="rc11-txt">' +
-        '<b class="rc11-title">' + r.l.title + '</b>' +
-        '<span class="rc11-meta">' + meta + '</span>' +
-      '</span>' +
-      '<span class="rc11-thumb">' + art(r.c.art) + '</span>' +
-      bar('rc11-bar') +
-    '</button>';
-  } else if(CARDV === 12){
-    card = '<button class="rc12" data-go="' + go + '">' +
-      '<span class="rc12-dot"></span>' +
-      '<b class="rc12-title">' + r.l.title + '</b>' +
-      '<span class="rc12-pct">' + r.pct + '%</span>' +
-    '</button>';
-  } else if(CARDV === 'A' || CARDV === 'B'){
-    const img = '<img src="lesson-16x9.png?v=20261227d" alt="" width="1080" height="608">';
-    const play = '<span class="rcx-play">' + solid('play', 11) + '</span>';
-    card = '<button class="rc' + CARDV + '" data-go="' + go + '">' +
-      '<span class="rcx-frame">' + img + '</span>' +
-      '<span class="rcx-row">' +
-        '<span class="rcx-txt">' +
-          '<span class="rcx-meta">' + meta + '</span>' +
-          '<b class="rcx-title">' + r.l.title + '</b>' +
-        '</span>' +
-        (CARDV === 'A' ? play : '') +
-      '</span>' +
-      bar('rcx-bar') +
-    '</button>';
-  } else {
-    card = '<button class="rc1" data-go="' + go + '">' +
-      '<span class="rc1-thumb">' + art(r.c.art) + '</span>' +
-      '<span class="rc1-txt">' +
-        '<span class="rc1-meta">' + meta + '</span>' +
-        '<b class="rc1-title">' + r.l.title + '</b>' +
-        bar('rc1-bar') +
-      '</span>' +
-    '</button>';
-  }
-  return '<div class="sec resume-sec v' + CARDV + (open ? ' open' : ' closed') + '">' +
+  return '<div class="sec resume-sec' + (open ? ' open' : ' closed') + '">' +
     '<div class="sec-head">' +
       '<h2><span class="emj">' + EMJ.play + '</span>' + ' كمّل من حيث وقفت</h2>' +
       '<button class="sec-chev" data-act="toggleResume" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'اقفل الخانة' : 'افتح الخانة') + '">' + icon('chevDown', 15) + '</button>' +
