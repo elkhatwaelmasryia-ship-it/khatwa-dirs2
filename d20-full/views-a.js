@@ -212,14 +212,15 @@ function liveNow(){
 }
 function liveTile(l){
   const t = (DB.teachers || []).filter(x => x.id === l.tid || x.name === l.teacher)[0] || {};
+  const c = (DB.courses || []).filter(x => x.id === l.course)[0] || {};
   const face = t.photo
     ? '<img src="' + t.photo + '" alt="' + l.teacher + '">'
     : '<span class="live-ini">' + (t.initials || '') + '</span>';
   return '<button class="live-tile" data-go="course/' + l.course + '">' +
     '<span class="live-ava">' + face + '</span>' +
     '<span class="live-badge">مباشر</span>' +
-    '<b class="live-name">' + l.teacher + '</b>' +
-    '<span class="live-sub">' + l.subject + ' · ' + arNum(l.viewers) + ' بيتفرجوا</span>' +
+    '<b class="live-name">' + l.teacher + vbadge() + '</b>' +
+    '<span class="live-sub"><b>' + l.subject + '</b>' + (c.stage ? '<span class="live-stage">(' + c.stage + ')</span>' : '') + '</span>' +
   '</button>';
 }
 function liveCard(l){
