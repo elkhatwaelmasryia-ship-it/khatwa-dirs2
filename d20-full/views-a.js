@@ -35,28 +35,62 @@ function resumeInfo(){
   const pct = Math.max(0, Math.min(97, l.watched || 0));
   return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
+const CARDV = (function(){
+  const m = /[?&]card=([1-4])/.exec(location.search);
+  return m ? +m[1] : 1;
+})();
 function resumeSection(){
   const r = resumeInfo();
   if(!r) return '';
   const open = !S.resumeHidden;
-  return '<div class="sec resume-sec' + (open ? ' open' : ' closed') + '">' +
+  const go = 'lesson/' + r.c.id + '/' + r.l.n;
+  const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
+  const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
+  let card;
+  if(CARDV === 2){
+    card = '<button class="rc2" data-go="' + go + '">' +
+      '<span class="rc2-thumb">' + art(r.c.art) + '</span>' +
+      '<span class="rc2-txt">' +
+        '<span class="rc2-meta">' + meta + '</span>' +
+        '<b class="rc2-title">' + r.l.title + '</b>' +
+        bar('rc2-bar') +
+      '</span>' +
+    '</button>';
+  } else if(CARDV === 3){
+    card = '<button class="rc3" data-go="' + go + '">' +
+      '<span class="rc3-thumb">' + art(r.c.art) + '</span>' +
+      '<b class="rc3-title">' + r.l.title + '</b>' +
+      '<span class="rc3-pct">' + r.pct + '%</span>' +
+      bar('rc3-bar') +
+    '</button>';
+  } else if(CARDV === 4){
+    card = '<button class="rc4" data-go="' + go + '">' +
+      '<span class="rc4-cover">' + art(r.c.art) + '</span>' +
+      '<span class="rc4-row">' +
+        '<span class="rc4-txt">' +
+          '<span class="rc4-meta">' + meta + '</span>' +
+          '<b class="rc4-title">' + r.l.title + '</b>' +
+        '</span>' +
+        '<span class="rc4-play">' + solid('play', 14) + '</span>' +
+      '</span>' +
+      bar('rc4-bar') +
+    '</button>';
+  } else {
+    card = '<button class="rc1" data-go="' + go + '">' +
+      '<span class="rc1-thumb">' + art(r.c.art) + '</span>' +
+      '<span class="rc1-txt">' +
+        '<span class="rc1-meta">' + meta + '</span>' +
+        '<b class="rc1-title">' + r.l.title + '</b>' +
+        bar('rc1-bar') +
+      '</span>' +
+    '</button>';
+  }
+  return '<div class="sec resume-sec v' + CARDV + (open ? ' open' : ' closed') + '">' +
     '<div class="sec-head">' +
       '<h2><span class="emj">' + EMJ.play + '</span>' + ' كمّل من حيث وقفت</h2>' +
       '<button class="sec-chev" data-act="toggleResume" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'اقفل الخانة' : 'افتح الخانة') + '">' + icon('chevDown', 15) + '</button>' +
     '</div>' +
-    '<div class="rcard-wrap">' +
-      '<button class="rcard" data-go="lesson/' + r.c.id + '/' + r.l.n + '">' +
-        '<span class="rcard-cover">' + art(r.c.art) + '</span>' +
-        '<span class="rcard-row">' +
-          '<span class="rcard-txt">' +
-            '<span class="rcard-meta">الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter + '</span>' +
-            '<b class="rcard-title">' + r.l.title + '</b>' +
-          '</span>' +
-          '<span class="rcard-play">' + solid('play', 15) + '</span>' +
-        '</span>' +
-        '<span class="rcard-bar"><i style="width:' + r.pct + '%"></i></span>' +
-      '</button>' +
-    '</div>' +
+    '<div class="rcard-wrap">' + card + '</div>' +
   '</div>';
 }
 function isSaved(id){ return S.savedItems.indexOf(id) > -1; }
