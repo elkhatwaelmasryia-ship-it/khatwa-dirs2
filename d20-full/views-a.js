@@ -28,7 +28,7 @@ function pcard(o){
   const link = o.link
     ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>'
     : '';
-  return '<div class="pcard' + (o.pkg ? ' pkg' : '') + '"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
+  return '<div class="pcard' + (o.pkg ? ' pkg' : '') + (o.sm ? ' sm' : '') + '"' + (o.go ? ' data-go="' + o.go + '"' : '') + '>' +
     '<div class="pcard-img">' +
       '<div class="cover" style="position:absolute;inset:0;border-radius:0">' + art(o.art) +
         '<div class="ct" style="padding:11px"><div class="top">' + (o.pill ? '<span class="pill">' + o.pill + '</span>' : '') + '</div><div class="btm"></div></div>' +
@@ -71,6 +71,25 @@ function courseCard(c, opts){
     tick: (opts.resume && en) ? resumeTick(c) : '',
     cta: en ? 'كمّل الدرس' : 'اشترك في الكورس',
     ctaAct: en ? '' : 'pay', ctaV: c.id, ctaGo: 'lesson/' + c.id + '/' + n.n,
+    go: 'course/' + c.id,
+    save: 'course:' + c.id
+  });
+}
+function vbadge(sz){
+  return '<span class="vbadge">' + solid('verified', sz || 11) + '</span>';
+}
+function myCard(c){
+  return pcard({
+    pkg: true, sm: true,
+    art: c.art,
+    rate: c.rating || '4.8',
+    title: c.title.split('—')[0].trim(),
+    sub: '<span class="pcard-teacher">' + c.teacher + '</span>' + vbadge(11),
+    price: c.price.toLocaleString('en-US'),
+    unit: 'ج.م',
+    link: 'تفاصيل', linkGo: 'course/' + c.id,
+    cta: 'اشترك في الكورس',
+    ctaAct: 'pay', ctaV: c.id,
     go: 'course/' + c.id,
     save: 'course:' + c.id
   });
@@ -274,7 +293,7 @@ V.home = function(){
     '<div class="sec">' +
       '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي</h2><button data-go="mycourses">كل كورساتي</button></div>' +
       '<div class="hscroll">' +
-        mine.concat(locked.slice(0, 2)).map(c => courseCard(c, { resume: c.id === cur.id })).join('') +
+        mine.concat(locked.slice(0, 2)).map(myCard).join('') +
       '</div>' +
     '</div>' +
 
@@ -283,8 +302,8 @@ V.home = function(){
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
-            '<span class="ava md" style="margin:0 auto">' + t.initials + '</span>' +
-            '<b>' + t.name.replace('د. ', '').replace('م. ', '').replace('أ. ', '') + '</b>' +
+            '<span class="ava md photo" style="margin:0 auto"><img src="' + t.photo + '" alt=""></span>' +
+            '<b class="tname">' + vbadge(11) + t.name.replace('د. ', '').replace('م. ', '').replace('أ. ', '') + '</b>' +
             '<span>' + t.subject + '</span>' +
           '</button>'
         ).join('') +
@@ -340,7 +359,7 @@ V.mycourses = function(){
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
       ).join('') +
     '</div>' +
-    (list.length ? list.map(c => courseCard(c, { resume: isEnrolled(c) })).join('')
+    (list.length ? list.map(myCard).join('')
       : '<div class="card press center" style="padding:24px"><p class="small muted" style="margin:0">مفيش كورسات في القسم ده لسه.</p></div>') +
     '<div class="soft-note">' + icon('clock', 15) +
       '<span>تقدّمك بيتحفظ تلقائي في كل درس، وتقدر تكمّل من أي جهاز بنفس الحساب.</span></div>' +

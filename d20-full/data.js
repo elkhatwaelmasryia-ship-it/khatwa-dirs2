@@ -166,11 +166,11 @@ const DB = {
   ],
 
   teachers: [
-    { id: 'ahmed', name: 'د. أحمد الشريف', subject: 'فيزياء', courses: 4, students: '12,400', rating: 4.9, bio: 'دكتور في الفيزياء، 12 سنة خبرة في تدريس الثانوية العامة، ومحاضر سابق بكلية العلوم.', initials: 'أش' },
-    { id: 'mona', name: 'د. منى السيد', subject: 'كيمياء', courses: 3, students: '9,800', rating: 4.8, bio: 'ماجستير كيمياء عضوية، متخصصة في شرح التجارب المعملية على الفيديو.', initials: 'مس' },
-    { id: 'sherif', name: 'د. شريف صبحي', subject: 'أحياء', courses: 5, students: '15,200', rating: 4.9, bio: 'دكتور أحياء ووراثة، صاحب أعلى نسبة تحسن في درجات الطلبة.', initials: 'شص' },
-    { id: 'youssef', name: 'م. يوسف عبد الرحمن', subject: 'برمجة', courses: 2, students: '4,600', rating: 4.7, bio: 'مهندس برمجيات، بيعلّم Python عملي بمشاريع حقيقية من أول درس.', initials: 'يع' },
-    { id: 'heba', name: 'أ. هبة كمال', subject: 'لغة عربية', courses: 3, students: '7,100', rating: 4.6, bio: 'معلمة لغة عربية للثانوية، متخصصة في النحو والبلاغة بأسلوب مبسط.', initials: 'هك' }
+    { id: 'ahmed', photo: 'teacher-ahmed.jpg', name: 'د. أحمد الشريف', subject: 'فيزياء', courses: 4, students: '12,400', rating: 4.9, bio: 'دكتور في الفيزياء، 12 سنة خبرة في تدريس الثانوية العامة، ومحاضر سابق بكلية العلوم.', initials: 'أش' },
+    { id: 'mona', photo: 'teacher-mona.jpg', name: 'د. منى السيد', subject: 'كيمياء', courses: 3, students: '9,800', rating: 4.8, bio: 'ماجستير كيمياء عضوية، متخصصة في شرح التجارب المعملية على الفيديو.', initials: 'مس' },
+    { id: 'sherif', photo: 'teacher-sherif.jpg', name: 'د. شريف صبحي', subject: 'أحياء', courses: 5, students: '15,200', rating: 4.9, bio: 'دكتور أحياء ووراثة، صاحب أعلى نسبة تحسن في درجات الطلبة.', initials: 'شص' },
+    { id: 'youssef', photo: 'teacher-youssef.jpg', name: 'م. يوسف عبد الرحمن', subject: 'برمجة', courses: 2, students: '4,600', rating: 4.7, bio: 'مهندس برمجيات، بيعلّم Python عملي بمشاريع حقيقية من أول درس.', initials: 'يع' },
+    { id: 'heba', photo: 'teacher-heba.jpg', name: 'أ. هبة كمال', subject: 'لغة عربية', courses: 3, students: '7,100', rating: 4.6, bio: 'معلمة لغة عربية للثانوية، متخصصة في النحو والبلاغة بأسلوب مبسط.', initials: 'هك' }
   ],
 
   live: [

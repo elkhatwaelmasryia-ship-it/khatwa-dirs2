@@ -149,8 +149,8 @@ V.teachers = function(){
     (list
       ? '<div class="grid2">' + DB.teachers.map(t =>
           '<button class="card" style="padding:14px;text-align:center" data-go="teacher/' + t.id + '">' +
-            '<span class="ava lg" style="margin:0 auto 9px">' + t.initials + '</span>' +
-            '<b style="font-size:12px;display:block">' + t.name + '</b>' +
+            '<span class="ava lg photo" style="margin:0 auto 9px"><img src="' + t.photo + '" alt=""></span>' +
+            '<b class="tname" style="font-size:12px">' + vbadge(11) + t.name + '</b>' +
             '<span class="tiny">' + t.subject + ' · ' + t.courses + ' كورس</span>' +
             '<div class="inline" style="justify-content:center;gap:3px;margin-top:6px;color:#a97f45">' + icon('star', 11) + '<span class="num tiny" style="color:inherit">' + t.rating + '</span></div>' +
           '</button>'
@@ -158,8 +158,8 @@ V.teachers = function(){
       : DB.teachers.map(t =>
           '<div class="card" style="padding:13px;margin-bottom:11px" data-go="teacher/' + t.id + '">' +
             '<div class="row">' +
-              '<span class="ava md">' + t.initials + '</span>' +
-              '<div class="grow"><b>' + t.name + '</b>' +
+              '<span class="ava md photo"><img src="' + t.photo + '" alt=""></span>' +
+              '<div class="grow"><b class="tname">' + t.name + vbadge(11) + '</b>' +
                 '<div class="meta"><span>' + t.subject + '</span><span>' + t.courses + ' كورس</span>' +
                 '<span class="inline" style="gap:3px;color:#a97f45">' + icon('star', 11) + '<span class="num">' + t.rating + '</span></span></div>' +
               '</div>' +
@@ -176,7 +176,7 @@ V.teacher = function(args){
   const courses = DB.courses.filter(c => c.tid === t.id);
   return '<div class="screen tight">' +
     '<div class="card" style="padding:18px;text-align:center">' +
-      '<span class="ava lg" style="margin:0 auto 10px;width:68px;height:68px;font-size:19px">' + t.initials + '</span>' +
+      '<span class="ava lg photo" style="margin:0 auto 10px;width:68px;height:68px"><img src="' + t.photo + '" alt=""></span>' +
       '<b style="font-size:15px;display:block">' + t.name + '</b>' +
       '<span class="tiny">' + t.subject + ' · الثانوية العامة</span>' +
       '<p class="small muted" style="margin:10px 0 0;line-height:1.8">' + t.bio + '</p>' +
