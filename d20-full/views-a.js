@@ -35,6 +35,17 @@ function resumeInfo(){
   const pct = Math.max(0, Math.min(97, l.watched || 0));
   return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
+function secWrap(key, title, action, body){
+  const closed = !!(S.secClosed && S.secClosed[key]);
+  return '<div class="sec has-chev' + (closed ? ' closed' : '') + '">' +
+    '<div class="sec-head"><h2>' + title + '</h2>' +
+      '<div class="sec-acts">' + (action || '') +
+        '<button class="sec-chev" data-act="toggleSec" data-v="' + key + '" aria-expanded="' + (closed ? 'false' : 'true') + '" aria-label="' + (closed ? 'افتح القسم' : 'اقفل القسم') + '">' + icon('chevDown', 15) + '</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sec-body"><div class="sec-in">' + body + '</div></div>' +
+  '</div>';
+}
 function resumeSection(){
   const r = resumeInfo();
   if(!r) return '';
@@ -42,7 +53,7 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
-  const img = '<img src="lesson-16x9.png?v=20261227e" alt="" width="1080" height="608">';
+  const img = '<img src="lesson-16x9.png?v=20261227f" alt="" width="1080" height="608">';
   const card = '<button class="rcard" data-go="' + go + '">' +
       '<span class="rcard-frame">' + img + '</span>' +
       '<span class="rcard-row">' +
@@ -50,7 +61,7 @@ function resumeSection(){
           '<span class="rcard-meta">' + meta + '</span>' +
           '<b class="rcard-title">' + r.l.title + '</b>' +
         '</span>' +
-        '<span class="rcard-play">' + solid('play', 11) + '</span>' +
+        '<span class="rcard-play">' + solid('play', 12) + '</span>' +
       '</span>' +
       bar('rcard-bar') +
     '</button>';
@@ -326,27 +337,19 @@ V.home = function(){
 
     resumeSection() +
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><button data-go="packages">كل الباقات</button></div>' +
-      '<div class="hscroll">' +
-        [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') +
-      '</div>' +
-    '</div>' +
+    secWrap('packages', '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات', '<button data-go="packages">كل الباقات</button>',
+      '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>'
+    ) +
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي</h2><button data-go="courses">كل البثوث</button></div>' +
-      DB.live.map(liveCard).join('') +
-    '</div>' +
+    secWrap('live', '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي', '<button data-go="courses">كل البثوث</button>',
+      DB.live.map(liveCard).join('')
+    ) +
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي</h2><button data-go="mycourses">كل كورساتي</button></div>' +
-      '<div class="hscroll">' +
-        mine.concat(locked.slice(0, 2)).map(myCard).join('') +
-      '</div>' +
-    '</div>' +
+    secWrap('mycourses', '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي', '<button data-go="mycourses">كل كورساتي</button>',
+      '<div class="hscroll">' + mine.concat(locked.slice(0, 2)).map(myCard).join('') + '</div>'
+    ) +
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.teacher + '</span>' + ' مدرسين المنصة</h2><button data-go="teachers">الكل</button></div>' +
+    secWrap('teachers', '<span class="emj">' + EMJ.teacher + '</span>' + ' مدرسين المنصة', '<button data-go="teachers">الكل</button>',
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
@@ -355,11 +358,10 @@ V.home = function(){
             '<span>' + t.subject + '</span>' +
           '</button>'
         ).join('') +
-      '</div>' +
-    '</div>' +
+      '</div>'
+    ) +
 
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.bags + '</span>' + ' المتجر</h2><button data-go="store">الكل</button></div>' +
+    secWrap('store', '<span class="emj">' + EMJ.bags + '</span>' + ' المتجر', '<button data-go="store">الكل</button>',
       '<div class="grid2">' +
         DB.store.slice(0, 2).map(s =>
           '<div class="card" style="padding:11px">' +
@@ -373,8 +375,8 @@ V.home = function(){
             '</div>' +
           '</div>'
         ).join('') +
-      '</div>' +
-    '</div>' +
+      '</div>'
+    ) +
 
     '<div class="sec">' +
       '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.chart + '</span>' + ' نشاطك الأسبوع ده</h2><span class="tiny">بالدقايق</span></div>' +

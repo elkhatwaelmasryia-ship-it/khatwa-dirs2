@@ -15,6 +15,7 @@ const S = {
   rate: 0,
   lessonTab: 'files',
   resumeHidden: false,
+  secClosed: {},
   savedItems: []
 };
 
@@ -32,6 +33,7 @@ function load(){
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
+      if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
     }
   }catch(e){}
 }
@@ -40,7 +42,7 @@ function save(){
     localStorage.setItem('khatwa_d20_full', JSON.stringify({
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed
     }));
   }catch(e){}
 }
@@ -192,6 +194,21 @@ const ACT = {
     S.resumeHidden = !S.resumeHidden;
     save();
     render();
+  },
+  toggleSec(v, el){
+    if(!v) return;
+    const sec = el && el.closest ? el.closest('.sec') : null;
+    S.secClosed = S.secClosed || {};
+    const closed = !S.secClosed[v];
+    S.secClosed[v] = closed;
+    save();
+    if(sec){
+      sec.classList.toggle('closed', closed);
+      if(el) el.setAttribute('aria-expanded', closed ? 'false' : 'true');
+      if(el) el.setAttribute('aria-label', closed ? 'افتح القسم' : 'اقفل القسم');
+    } else {
+      render();
+    }
   },
   pkgInfo(id){
     const p = DB.packages.filter(x => x.id === id)[0];
