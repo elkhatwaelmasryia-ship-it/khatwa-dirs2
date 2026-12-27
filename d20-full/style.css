@@ -1087,4 +1087,87 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .rc4-bar{display:block;height:4px;margin:10px 5px 0;border-radius:3px;background:var(--grad-soft);box-shadow:var(--in-sm);overflow:hidden;position:relative;z-index:2}
 .rc4-bar>i{display:block;height:100%;border-radius:3px;background:var(--grad-accent);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 
+/* ---------- نسخ 5–12 ---------- */
+.rc5,.rc6,.rc7,.rc11{background:var(--grad);box-shadow:0 1px 2px rgba(16,32,58,.05),0 6px 16px rgba(16,32,58,.09),inset 0 0 0 1px rgba(18,28,42,.055),inset 0 1px 0 rgba(255,255,255,.85);position:relative;overflow:hidden}
+[data-theme="dark"] .rc5,[data-theme="dark"] .rc6,[data-theme="dark"] .rc7,[data-theme="dark"] .rc11{box-shadow:0 1px 2px rgba(0,0,0,.5),0 6px 16px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.05)}
+
+/* 5 — بانر نتفليكس */
+.rc5{display:flex;align-items:center;gap:11px;width:100%;height:80px;padding:9px 12px 9px 12px;text-align:start;border-radius:16px}
+.rc5-thumb{flex:0 0 auto;width:110px;height:62px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(150deg,#2a63a6 0%,#123f74 62%,#0a2a52 100%)}
+.rc5-thumb .art{position:absolute;inset:0;margin:auto;width:44%;height:auto;opacity:.85;color:#dbe8f6}
+.rc5-txt{flex:1;min-width:0}
+.rc5-meta{display:block;font-size:9.4px;font-weight:600;color:var(--ink-3);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc5-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;line-height:1.35;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc5-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(18,28,42,.09)}
+[data-theme="dark"] .rc5-bar{background:rgba(255,255,255,.09)}
+.rc5-bar>i{display:block;height:100%;background:var(--grad-accent)}
+
+/* 6 — صف الملفات */
+.rc6{display:flex;align-items:center;gap:11px;width:100%;height:68px;padding:0 12px;text-align:start;border-radius:16px}
+.rc6-ic{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--grad-accent);color:#f2f8ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.rc6-txt{flex:1;min-width:0}
+.rc6-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc6-left{display:block;font-size:9.6px;font-weight:600;color:var(--ink-3);margin-top:2px;letter-spacing:-.1px}
+.rc6-chev{flex:0 0 auto;color:var(--ink-3);display:grid;place-items:center}
+
+/* 7 — حلقة تقدم */
+.rc7{display:flex;align-items:center;gap:12px;width:100%;height:76px;padding:0 12px;text-align:start;border-radius:16px}
+.rc7-ring{flex:0 0 auto;width:58px;height:58px;position:relative;display:grid;place-items:center}
+.rc7-img{width:44px;height:44px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(150deg,#2a63a6 0%,#123f74 62%,#0a2a52 100%)}
+.rc7-img .art{position:absolute;inset:0;margin:auto;width:66%;height:auto;opacity:.85;color:#dbe8f6}
+.rc7-svg{position:absolute;inset:0;width:58px;height:58px;transform:rotate(-90deg)}
+.rc7-track{fill:none;stroke:rgba(18,28,42,.10);stroke-width:3}
+[data-theme="dark"] .rc7-track{stroke:rgba(255,255,255,.12)}
+.rc7-fill{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round}
+.rc7-pct{position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);background:var(--accent);color:#f4f9ff;font-size:7.6px;font-weight:700;line-height:1;padding:2px 4px;border-radius:5px;letter-spacing:.1px}
+.rc7-txt{flex:1;min-width:0}
+.rc7-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc7-meta{display:block;font-size:9.4px;font-weight:600;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 8 — بيل */
+.rc8{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;height:40px;margin:0 auto;padding:0 14px 0 10px;border-radius:999px;background:var(--grad-accent);color:#f2f8ff;box-shadow:0 2px 6px rgba(8,45,100,.18),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .16s var(--tap)}
+.rc8:active{transform:scale(.985)}
+.rc8-play{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.18);flex:0 0 auto}
+.rc8-t{font-size:11.6px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+.rc8-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.55);flex:0 0 auto}
+.rc8-name{font-size:11px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+
+/* 9 — صورة خلفية */
+.rc9{display:block;width:100%;height:76px;text-align:start;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(150deg,#1d4d85 0%,#0e3468 58%,#061f3f 100%);box-shadow:0 2px 6px rgba(6,28,60,.18),0 8px 18px rgba(6,28,60,.16)}
+.rc9-bg{position:absolute;inset:0;display:grid;place-items:center}
+.rc9-bg .art{width:46%;height:auto;opacity:.5;color:#cfe2f7}
+.rc9-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,25,50,.5) 0%,rgba(6,25,50,.78) 100%)}
+.rc9-row{position:relative;z-index:2;display:flex;align-items:center;gap:10px;height:100%;padding:0 14px 4px}
+.rc9-txt{flex:1;min-width:0}
+.rc9-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc9-meta{display:block;font-size:9.3px;font-weight:600;color:rgba(233,242,252,.72);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc9-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.rc9-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:2}
+.rc9-bar>i{display:block;height:100%;background:rgba(255,255,255,.92)}
+
+/* 10 — شريط علوي رفيع */
+.rc10{display:flex;align-items:center;gap:9px;width:100%;height:48px;padding:0 12px;text-align:start;border-radius:14px;background:var(--grad-hero);color:#eaf2fc;box-shadow:0 2px 6px rgba(6,28,60,.18),0 6px 14px rgba(6,28,60,.14)}
+.rc10-ic{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.rc10-t{flex:1;min-width:0;font-size:11.8px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc10-pct{flex:0 0 auto;font-size:10px;font-weight:700;color:rgba(234,242,252,.82);font-variant-numeric:tabular-nums}
+
+/* 11 — آبل تي في */
+.rc11{display:flex;align-items:center;gap:12px;width:100%;height:88px;padding:0 12px;text-align:start;border-radius:16px}
+.rc11-txt{flex:1;min-width:0}
+.rc11-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc11-meta{display:block;font-size:9.4px;font-weight:600;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc11-thumb{flex:0 0 auto;width:64px;height:64px;border-radius:50%;overflow:hidden;position:relative;background:linear-gradient(150deg,#2a63a6 0%,#123f74 62%,#0a2a52 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+.rc11-thumb .art{position:absolute;inset:0;margin:auto;width:62%;height:auto;opacity:.85;color:#dbe8f6}
+.rc11-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(18,28,42,.08)}
+[data-theme="dark"] .rc11-bar{background:rgba(255,255,255,.09)}
+.rc11-bar>i{display:block;height:100%;background:var(--grad-accent)}
+
+/* 12 — صف قائمة */
+.rc12{display:flex;align-items:center;gap:9px;width:100%;height:56px;padding:0 2px;text-align:start;border-bottom:1px solid var(--line);background:transparent}
+.rc12-dot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(8,73,154,.10)}
+[data-theme="dark"] .rc12-dot{box-shadow:0 0 0 3px rgba(107,166,228,.14)}
+.rc12-title{flex:1;min-width:0;font-size:12.8px;font-weight:700;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc12-pct{flex:0 0 auto;font-size:10.4px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+
 
