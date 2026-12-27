@@ -36,8 +36,9 @@ function resumeInfo(){
   return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
 const CARDV = (function(){
-  const m = /[?&]card=([0-9]{1,2})/.exec(location.search);
-  return m ? +m[1] : 1;
+  const m = /[?&]card=([0-9]{1,2}|[aAbB])/.exec(location.search);
+  if(!m) return 1;
+  return /^[0-9]+$/.test(m[1]) ? +m[1] : m[1].toUpperCase();
 })();
 function resumeSection(){
   const r = resumeInfo();
@@ -149,6 +150,20 @@ function resumeSection(){
       '<span class="rc12-dot"></span>' +
       '<b class="rc12-title">' + r.l.title + '</b>' +
       '<span class="rc12-pct">' + r.pct + '%</span>' +
+    '</button>';
+  } else if(CARDV === 'A' || CARDV === 'B'){
+    const img = '<img src="lesson-16x9.png?v=20261227d" alt="" width="1080" height="608">';
+    const play = '<span class="rcx-play">' + solid('play', 11) + '</span>';
+    card = '<button class="rc' + CARDV + '" data-go="' + go + '">' +
+      '<span class="rcx-frame">' + img + '</span>' +
+      '<span class="rcx-row">' +
+        '<span class="rcx-txt">' +
+          '<span class="rcx-meta">' + meta + '</span>' +
+          '<b class="rcx-title">' + r.l.title + '</b>' +
+        '</span>' +
+        (CARDV === 'A' ? play : '') +
+      '</span>' +
+      bar('rcx-bar') +
     '</button>';
   } else {
     card = '<button class="rc1" data-go="' + go + '">' +
