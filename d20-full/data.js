@@ -174,8 +174,8 @@ const DB = {
   ],
 
   live: [
-    { id: 'lv1', title: 'مراجعة لايف — الحركة الدورانية', teacher: 'د. أحمد الشريف', subject: 'فيزياء', viewers: 240, at: 'بدأ من ١٢ دقيقة', course: 'phys3', art: 'orbit' },
-    { id: 'lv2', title: 'حل امتحان شامل — الكيمياء العضوية', teacher: 'د. منى السيد', subject: 'كيمياء', viewers: 168, at: 'بدأ من ٤٠ دقيقة', course: 'chem3', art: 'hex' }
+    { id: 'lv1', tid: 'ahmed', live: true, title: 'مراجعة لايف — الحركة الدورانية', teacher: 'د. أحمد الشريف', subject: 'فيزياء', viewers: 240, at: 'بدأ من ١٢ دقيقة', course: 'phys3', art: 'orbit' },
+    { id: 'lv2', tid: 'mona', live: true, title: 'حل امتحان شامل — الكيمياء العضوية', teacher: 'د. منى السيد', subject: 'كيمياء', viewers: 168, at: 'بدأ من ٤٠ دقيقة', course: 'chem3', art: 'hex' }
   ],
 
   packages: [

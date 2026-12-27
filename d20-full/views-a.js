@@ -59,7 +59,6 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
-  const arNum = function(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); };
   const img = '<img src="lesson-16x9.png?v=20261227j" alt="" width="1080" height="608">';
   const card = '<button class="rcard" data-go="' + go + '">' +
       '<span class="rcard-frame">' + img + '</span>' +
@@ -181,6 +180,30 @@ function pkgCard(p, opts){
     badge: p.featured ? 'الأكثر توفيراً' : '',
     save: 'pkg:' + p.id
   });
+}
+function arNum(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
+
+/* قسم «حاضرين لايف دلوقتي»
+   منطق الظهور: القسم كله ما يظهرش غير لما يكون فيه لايف شغال دلوقتي.
+   LIVE_DEMO = true → بيانات الديمو في DB.live بتتحسب كأنها لايف شغال (عرض لزياد).
+   لما يبقى false: بيظهر بس العناصر اللي عليها live: true من مصدر حقيقي، ولو مفيش → القسم يختفي. */
+const LIVE_DEMO = true;
+function liveNow(){
+  const items = DB.live || [];
+  if(LIVE_DEMO) return items;
+  return items.filter(l => l.live === true);
+}
+function liveTile(l){
+  const t = (DB.teachers || []).filter(x => x.id === l.tid || x.name === l.teacher)[0] || {};
+  const face = t.photo
+    ? '<img src="' + t.photo + '" alt="' + l.teacher + '">'
+    : '<span class="live-ini">' + (t.initials || '') + '</span>';
+  return '<button class="live-tile" data-go="course/' + l.course + '">' +
+    '<span class="live-ava">' + face + '</span>' +
+    '<span class="live-badge">مباشر</span>' +
+    '<b class="live-name">' + l.teacher + '</b>' +
+    '<span class="live-sub">' + l.subject + ' · ' + arNum(l.viewers) + ' بيتفرجوا</span>' +
+  '</button>';
 }
 function liveCard(l){
   return '<div class="livecard" data-go="course/' + l.course + '">' +
@@ -358,9 +381,10 @@ V.home = function(){
       '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
     ) +
 
-    secWrap('live', 'حاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
-      DB.live.map(liveCard).join('')
-    ) +
+    (liveNow().length
+      ? secWrap('live', 'حاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
+          '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
+      : '') +
 
     secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
       '<div class="hscroll">' + mine.concat(locked.slice(0, 2)).map(myCard).join('') + '</div>', false
