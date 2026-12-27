@@ -1537,7 +1537,7 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 .set-val[dir="ltr"], .set-lbl[dir="ltr"], .row-val[dir="ltr"], .ltr-val{text-align:right;direction:ltr;unicode-bidi:plaintext}
 
 /* ---------- زرار الدعم العائم ---------- */
-#fab{position:fixed;inset-inline-start:14px;bottom:92px;z-index:56;pointer-events:none}
+#fab{position:fixed;left:14px;bottom:92px;z-index:56;pointer-events:none}
 .fab{
   pointer-events:auto;width:52px;height:52px;border-radius:50%;
   display:grid;place-items:center;color:#f4f9ff;
@@ -1562,3 +1562,31 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 }
 .acct-pill:active{box-shadow:var(--in-sm)}
 .acct-pill span{color:var(--ink-2)}
+
+/* ---------- بانر حسابي (خلفية ناعمة بلون المنصة) ---------- */
+.acct-banner{
+  position:relative;overflow:hidden;
+  margin:2px 0 16px;padding:18px 12px 14px;
+  border-radius:calc(26px * var(--rad));
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(var(--accent-rgb),.13) 0%, rgba(var(--accent-rgb),.04) 46%, rgba(var(--accent-rgb),0) 78%),
+    var(--grad);
+  box-shadow:var(--out-sm), inset 0 1px 0 rgba(255,255,255,.75);
+  border:1px solid rgba(var(--accent-rgb),.10);
+}
+.acct-banner::after{
+  content:'';position:absolute;inset-inline:18%;top:-38%;height:70%;
+  background:radial-gradient(closest-side, rgba(var(--accent-rgb),.16), rgba(var(--accent-rgb),0));
+  pointer-events:none;
+}
+[data-theme="dark"] .acct-banner{
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(var(--accent-rgb),.18) 0%, rgba(var(--accent-rgb),.05) 48%, rgba(var(--accent-rgb),0) 80%),
+    var(--grad);
+  border-color:rgba(var(--accent-rgb),.16);
+  box-shadow:0 16px 30px -22px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
+}
+.acct-banner .acct-hero{padding-top:2px}
+.acct-banner .acct-pills{margin-bottom:0}
+
+[data-theme="dark"] .acct-banner::after{opacity:.55}

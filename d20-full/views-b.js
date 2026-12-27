@@ -239,20 +239,23 @@ V.account = function(){
       { t:'الإشعارات', s:'الدروس الجديدة · المراجعات', go:'notifications', i:'bell' }
     ]],
     ['المزيد من المعلومات', [
-      { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset' },
+      { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset', icLeft:true },
       { t:'من نحن', act:'info', v:'about', i:'spark' },
       { t:'الشروط والأحكام', act:'info', v:'terms', i:'shield' },
       { t:'مشاركة التطبيق', act:'shareApp', i:'share' },
       { t:'تقييم التطبيق', act:'rateSheet', i:'star' }
     ]]
   ];
-  const row = r =>
-    '<button class="acct-row" ' + (r.go ? 'data-go="' + r.go + '"' : 'data-act="' + r.act + '"' + (r.v ? ' data-v="' + r.v + '"' : '')) + '>' +
-      (r.img ? '<img class="row3d" src="' + r.img + '" alt="">' : '<span class="row-ic">' + icon(r.i, 16) + '</span>') +
-      '<span class="grow"><b>' + r.t + '</b>' + (r.s ? '<span class="tiny">' + r.s + '</span>' : '') + '</span>' +
-      '<span class="chev">' + icon('chev', 16) + '</span>' +
+  const row = r => {
+    const ic = r.img ? '<img class="row3d" src="' + r.img + '" alt="">' : '<span class="row-ic">' + icon(r.i, 16) + '</span>';
+    const txt = '<span class="grow"><b>' + r.t + '</b>' + (r.s ? '<span class="tiny">' + r.s + '</span>' : '') + '</span>';
+    const chev = '<span class="chev">' + icon('chev', 16) + '</span>';
+    return '<button class="acct-row" ' + (r.go ? 'data-go="' + r.go + '"' : 'data-act="' + r.act + '"' + (r.v ? ' data-v="' + r.v + '"' : '')) + '>' +
+      (r.icLeft ? txt + ic + chev : ic + txt + chev) +
     '</button>';
+  };
   return '<div class="screen tight">' +
+    '<div class="acct-banner">' +
     '<div class="acct-hero">' +
       '<button class="acct-ava" data-act="openAvatar" aria-label="تغيير صورة البروفايل">' +
         (S.avatarPhoto ? '<img src="' + S.avatarPhoto + '" alt="">' : avatarSVG(S.avatar)) +
@@ -265,6 +268,7 @@ V.account = function(){
       '<button class="acct-pill" data-go="progress">' + icon('chart', 16) + '<span>تقدّمي</span></button>' +
       '<button class="acct-pill" data-go="wallet">' + icon('wallet', 16) + '<span>المحفظة</span></button>' +
       '<button class="acct-pill" data-go="settings">' + icon('user', 16) + '<span>تعديل البيانات</span></button>' +
+    '</div>' +
     '</div>' +
     GRP.map(g =>
       '<div class="grp-head">' + g[0] + '</div>' +
