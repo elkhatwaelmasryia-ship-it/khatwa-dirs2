@@ -21,7 +21,7 @@ const S = {
   resumeHidden: false,
   secClosed: {},
   savedItems: ['chem3','bio3','py','ar3'],
-  fs: 1, rad: 1, hue: 212, supType: 0, supMsg: '', fabHide: false,
+  fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
           stage: 'g3', school: 'lang', track: 'sci' }
@@ -51,6 +51,8 @@ function load(){
       if(d.fs) S.fs = d.fs;
       if(d.rad) S.rad = d.rad;
       if(typeof d.hue === 'number') S.hue = d.hue;
+      if(typeof d.sat === 'number') S.sat = d.sat;
+      if(typeof d.lvl === 'number') S.lvl = d.lvl;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
     }
@@ -62,7 +64,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl
     }));
   }catch(e){}
 }
@@ -163,18 +165,31 @@ function applyLook(){
   const r = document.documentElement;
   const dark = S.theme === 'dark';
   const h = S.hue;
+  const sa = Math.max(16, Math.min(100, S.sat));
+  const lv = Math.max(0, Math.min(100, S.lvl)) / 100;
+  const aL = dark ? (56 + lv * 26) : (25 + lv * 17);
   r.style.setProperty('--fs', String(S.fs));
   r.style.setProperty('--rad', String(S.rad));
-  r.style.setProperty('--accent', dark ? hx(h, 74, 70) : hx(h, 82, 33));
-  r.style.setProperty('--accent-soft', dark ? hx(h, 80, 82) : hx(h, 60, 46));
-  r.style.setProperty('--accent-ink', dark ? hx(h, 86, 82) : hx(h, 88, 25));
+  r.style.setProperty('--accent', hx(h, sa, aL));
+  r.style.setProperty('--accent-soft', hx(h, Math.min(100, sa * 0.92), dark ? Math.min(92, aL + 12) : Math.min(72, aL + 13)));
+  r.style.setProperty('--accent-ink', hx(h, Math.min(100, sa + 6), dark ? Math.min(94, aL + 12) : Math.max(12, aL - 8)));
   r.style.setProperty('--grad-accent',
-    'linear-gradient(160deg,' + hx(h, 64, 62) + ' 0%,' + hx(h, 70, 44) + ' 36%,' + hx(h, 82, 33) + ' 70%,' + hx(h, 86, 23) + ' 100%)');
+    'linear-gradient(160deg,' + hx(h, Math.min(100, sa * 0.78), Math.min(76, aL + 29)) + ' 0%,' +
+    hx(h, Math.min(100, sa * 0.86), aL + 11) + ' 36%,' + hx(h, sa, aL) + ' 70%,' + hx(h, Math.min(100, sa + 4), Math.max(10, aL - 10)) + ' 100%)');
   r.style.setProperty('--grad-hero',
-    'linear-gradient(158deg,' + hx(h, 56, 26) + ' 0%,' + hx(h, 62, 18) + ' 48%,' + hx(h, 70, 11) + ' 100%)');
-  const rgb = hslToRgb(h, dark ? 74 : 82, dark ? 70 : 33);
+    'linear-gradient(158deg,' + hx(h, Math.min(100, sa * 0.66), Math.max(14, aL - 7)) + ' 0%,' +
+    hx(h, Math.min(100, sa * 0.72), Math.max(10, aL - 15)) + ' 48%,' + hx(h, Math.min(100, sa * 0.8), Math.max(6, aL - 22)) + ' 100%)');
+  const rgb = hslToRgb(h, sa, aL);
   r.style.setProperty('--accent-rgb', rgb.join(','));
   r.style.setProperty('--logo-rot', String(h - 212));
+}
+
+function paintPick(){
+  const sv = document.getElementById('pick-sv'), dot = document.getElementById('pick-dot'), pv = document.getElementById('pick-prev');
+  if(!sv) return;
+  sv.style.background = 'linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,hsl(' + S.hue + ' 100% 50%))';
+  if(dot){ dot.style.left = (S.hue / 360 * 100) + '%'; dot.style.top = ((100 - S.sat) / 100 * 100) + '%'; }
+  if(pv) pv.style.background = 'linear-gradient(135deg,' + hx(S.hue, S.sat, 62) + ',' + hx(S.hue, S.sat, S.theme === 'dark' ? 70 : 33) + ')';
 }
 
 function renderFab(name){
@@ -476,12 +491,38 @@ const ACT = {
   },
   /* ---- المظهر: حجم النص، اللون، الحواف ---- */
   setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); render(); },
-  setRad(v){ S.rad = v === 'sharp' ? 0.18 : v === 'round' ? 1.55 : 1; save(); applyLook(); render(); },
+  setRad(v){ S.rad = v === 'sharp' ? 0.18 : v === 'round' ? 1.34 : 1; save(); applyLook(); render(); },
   setHue(v){
     S.hue = parseInt(v, 10) || 0;
     save(); applyLook(); render();
     if(document.getElementById('sheet') && document.getElementById('sheet').className.indexOf('open') >= 0) ACT.colorSheet();
   },
+  pickColorSheet(){
+    openSheet('<h3>لون مخصص</h3><p class="tiny" style="margin:0 0 12px">اسحب جوه المربع تختار أي لون في الدنيا، والسطوع من الشريط.</p>' +
+      '<div class="pick-sv" id="pick-sv"><span class="pick-dot" id="pick-dot"></span></div>' +
+      '<div class="pick-lvl"><span class="tiny">السطوع</span><input id="pick-lvl" type="range" min="0" max="100" value="' + S.lvl + '"></div>' +
+      '<div class="pick-prev" id="pick-prev"></div>' +
+      '<button class="btn primary block" style="margin-top:12px" data-act="pickDone">تم</button>');
+    setTimeout(function(){
+      const sv = document.getElementById('pick-sv');
+      if(!sv) return;
+      const set = e => {
+        const r = sv.getBoundingClientRect();
+        const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+        S.hue = Math.round(x * 359); S.sat = Math.round((1 - y) * 100);
+        applyLook(); paintPick();
+      };
+      const mv = e => set(e);
+      sv.addEventListener('pointerdown', function(e){ sv.setPointerCapture(e.pointerId); set(e); sv.addEventListener('pointermove', mv); });
+      sv.addEventListener('pointerup', function(){ sv.removeEventListener('pointermove', mv); });
+      sv.addEventListener('pointercancel', function(){ sv.removeEventListener('pointermove', mv); });
+      const lv = document.getElementById('pick-lvl');
+      if(lv) lv.addEventListener('input', function(){ S.lvl = parseInt(lv.value, 10) || 0; applyLook(); paintPick(); });
+      paintPick();
+    }, 140);
+  },
+  pickDone(){ save(); closeSheet(); render(); },
   colorSheet(){
     const HUES = [];
     for(let i = 0; i < 360; i += 12) HUES.push(i);
@@ -504,7 +545,7 @@ const ACT = {
   setTheme2(v){
     S.theme = v === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', S.theme);
-    save(); render(); ACT.themeSheet();
+    save(); applyLook(); render();
   },
   notifSheet(){
     openSheet('<h3>الإشعارات</h3><p class="tiny" style="margin:0 0 12px">اختار اللي تحب يوصلك تنبيه بيه.</p>' +

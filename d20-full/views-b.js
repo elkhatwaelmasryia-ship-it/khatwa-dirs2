@@ -420,7 +420,7 @@ V.saved = function(){
   const list = DB.courses.filter(c => ids.indexOf(c.id) > -1);
   return '<div class="screen tight">' +
     pageHead('ic-doc.png', 'الكورسات المحفوظة', 'الكورسات اللي حفظتها للرجوع ليها',
-      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
+      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>', true) +
     (list.length
       ? '<div class="grid2 hub-grid">' + list.map(myCard).join('') + '</div>'
       : '<div class="empty"><span class="empty-ic">' + icon('bookmark', 26) + '</span>' +
@@ -454,7 +454,7 @@ V.wallet = function(){
     '</div>';
   return '<div class="screen tight">' +
     pageHead('ic-wallet.png', 'المحفظة', 'رصيدك وآخر العمليات',
-      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
+      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>', true) +
     walletBody +
   '</div>';
 };
@@ -471,18 +471,18 @@ V.appearance = function(){
   const RAD = [['sharp', 'حادة', 'زوايا مربعة وحديثة'], ['mid', 'متوسطة', 'الشكل الحالي'], ['round', 'مدورة جدًا', 'كروت ناعمة زي iOS']];
   const HUES = [[212, 'أزرق الخطوة'], [190, 'سماوي'], [160, 'أخضر'], [120, 'زيتي'], [75, 'ليموني'], [45, 'ذهبي'], [25, 'برتقالي'], [5, 'أحمر'], [335, 'وردي'], [275, 'بنفسجي']];
   return '<div class="screen tight">' +
-    '<div class="phead">' +
+    '<div class="phead ic-first">' +
       '<span class="phead-txt"><b>المظهر</b><span>شكل المنصة اللي يريحك</span></span>' +
-      '<span class="phead-ic">' + icon('moon', 20) + '</span>' +
+      '<span class="phead-ic solid-ic">' + icon('moon', 20) + '</span>' +
       '<span class="phead-act"><button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button></span>' +
     '</div>' +
     '<div class="app-sec-t">الوضع</div>' +
-    '<div class="set-card">' +
+    '<div class="opt-list">' +
       opt('setTheme2', 'light', 'فاتح', 'أسطح بيضاء ومريحة في النهار', S.theme === 'light', 'sun') +
       opt('setTheme2', 'dark', 'داكن', 'أسطح غامقة مريحة للعين بالليل', S.theme === 'dark', 'moon') +
     '</div>' +
     '<div class="app-sec-t">حجم النص</div>' +
-    '<div class="set-card">' + FSS.map(f => opt('setFs', f[0], f[1], f[2], (S.fs === 1 && f[0] === 'm') || (S.fs < 1 && f[0] === 's') || (S.fs > 1 && f[0] === 'l'))).join('') + '</div>' +
+    '<div class="opt-list">' + FSS.map(f => opt('setFs', f[0], f[1], f[2], (S.fs === 1 && f[0] === 'm') || (S.fs < 1 && f[0] === 's') || (S.fs > 1 && f[0] === 'l'))).join('') + '</div>' +
     '<div class="app-sec-t">لون المنصة</div>' +
     '<div class="set-card" style="padding:14px">' +
       '<div class="sw-row">' +
@@ -492,7 +492,7 @@ V.appearance = function(){
       '<p class="tiny" style="margin:10px 0 0">اللون بيتغيّر في كل حاجة: الأزرار، اللينكات، الأيقونات، التوهجات، واللوجو.</p>' +
     '</div>' +
     '<div class="app-sec-t">الحواف</div>' +
-    '<div class="set-card">' + RAD.map(r => opt('setRad', r[0], r[1], r[2], (S.rad === 1 && r[0] === 'mid') || (S.rad < 1 && r[0] === 'sharp') || (S.rad > 1 && r[0] === 'round'))).join('') + '</div>' +
+    '<div class="opt-list">' + RAD.map(r => opt('setRad', r[0], r[1], r[2], (S.rad === 1 && r[0] === 'mid') || (S.rad < 1 && r[0] === 'sharp') || (S.rad > 1 && r[0] === 'round'))).join('') + '</div>' +
   '</div>';
 };
 

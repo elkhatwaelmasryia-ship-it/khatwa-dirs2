@@ -1475,8 +1475,9 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .opt-row{
   display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;margin-bottom:9px;text-align:start;
   border-radius:calc(14px * var(--rad));background:var(--grad);box-shadow:var(--out-sm);color:inherit;
+  border:1.5px solid transparent;
 }
-.opt-row.on{box-shadow:inset 0 0 0 1.5px var(--accent), var(--out-sm)}
+.opt-row.on{border:1.5px solid var(--accent);padding:9.5px 10.5px;box-shadow:var(--out-sm);overflow:hidden}
 .opt-row .grow{flex:1;min-width:0}
 .opt-row b{font-size:calc(12.8px * var(--fs));font-weight:700;display:block}
 .opt-row .tiny{display:block;margin-top:1px}
@@ -1590,3 +1591,25 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 .acct-banner .acct-pills{margin-bottom:0}
 
 [data-theme="dark"] .acct-banner::after{opacity:.55}
+.phead-ic.solid-ic{background:var(--grad-accent);border:0;color:#f5faff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px -9px rgba(var(--accent-rgb),.7)}
+[data-theme="dark"] .phead-ic.solid-ic{background:var(--grad-accent);color:#0b1622}
+
+/* ---------- منتقي اللون الكامل ---------- */
+.pick-sv{position:relative;width:100%;height:210px;border-radius:calc(16px * var(--rad));margin-bottom:12px;
+  background:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,hsl(212 100% 50%));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 8px 18px -12px rgba(10,25,50,.5);touch-action:none}
+.pick-dot{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+.pick-lvl{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.pick-lvl .tiny{flex:0 0 auto}
+.pick-lvl input[type=range]{flex:1;height:26px;-webkit-appearance:none;appearance:none;background:transparent}
+.pick-lvl input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:6px;
+  background:linear-gradient(90deg,#000,hsl(0 0% 60%),#fff);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+.pick-lvl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-6px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.pick-prev{height:52px;border-radius:calc(14px * var(--rad));background:var(--grad-accent);box-shadow:var(--out-sm)}
+
+/* كوفر الدرس يتبع لون المنصة */
+img[src*="lesson-16x9"]{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
+.opt-list{margin-bottom:4px}
+.opt-list .opt-row:last-child{margin-bottom:12px}
