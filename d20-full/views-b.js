@@ -147,7 +147,7 @@ V.exList = function(){
   const rest = pool.filter(c => !isEnrolled(c));
   const none = '<div class="card press center" style="padding:22px"><p class="small muted" style="margin:0">مفيش نتايج مطابقة. جرّب كلمة تانية أو شيل الفلتر.</p></div>';
   return '<div class="hub-sec">' +
-      '<div class="sec-head"><h2><img class="sic" src="ic-gift.png" alt="">العروض والباقات</h2></div>' +
+      '<div class="sec-head"><h2>العروض والباقات<img class="sic" src="ic-gift.png" alt=""></h2></div>' +
       '<div class="grid2 hub-grid">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
     '</div>' +
     '<div class="hub-sec">' +

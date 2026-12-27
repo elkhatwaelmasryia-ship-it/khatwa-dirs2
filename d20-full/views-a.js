@@ -151,8 +151,8 @@ function vbadge(){
 }
 function pageHead(ic, title, sub, action){
   return '<div class="phead">' +
-    '<span class="phead-ic"><img src="' + ic + '" alt=""></span>' +
     '<span class="phead-txt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' +
+    '<span class="phead-ic"><img src="' + ic + '" alt=""></span>' +
     (action ? '<span class="phead-act">' + action + '</span>' : '') +
     '<i class="phead-rule"></i>' +
   '</div>';
@@ -501,7 +501,7 @@ V.home = function(){
     ) +
 
     (liveNow().length
-      ? secWrap('live', '<img class="sic" src="ic-live.png" alt="">محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
+      ? secWrap('live', 'محاضرين لايف دلوقتي<img class="sic" src="ic-live.png" alt=""><span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
 
@@ -509,7 +509,7 @@ V.home = function(){
       '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
     ) +
 
-    secWrap('teachers', '<img class="sic" src="ic-medal.png" alt="">مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">كل المدرسين</button>',
+    secWrap('teachers', 'مدرسين المنصة<img class="sic" src="ic-medal.png" alt=""><span class="emj-slot"></span>', '<button data-go="teachers">كل المدرسين</button>',
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +

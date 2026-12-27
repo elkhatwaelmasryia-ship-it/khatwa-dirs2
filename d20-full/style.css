@@ -1365,3 +1365,15 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .exbar .search{min-width:0;overflow:hidden}
 .exbar .search input{min-width:0;width:100%}
 .exf-chips .chip{max-width:100%}
+
+/* أيقونة العنوان بعد الكلمة (شمال النص في RTL) */
+.sec-head h2 .sic{margin-inline-start:6px;margin-inline-end:0;vertical-align:-3px}
+/* تنفّس جوه كروت الشبكة */
+.grid2 .pcard .pcard-body{padding-bottom:17px}
+.grid2 .pcard .pcard-sub{margin-top:5px;line-height:1.55}
+.grid2 .pcard .pcard-title{line-height:1.42}
+.grid2 .pcard .pcard-link{margin-top:6px;font-size:10.6px}
+.grid2 .pcard.pkg .pcard-price b{font-size:18.6px}
+.grid2 .pcard.pkg .pcard-unit{font-size:9px}
+.grid2 .pcard .pcard-cta{height:38px;font-size:12.4px}
+.grid2 .pcard .pcard-head{align-items:flex-start}
