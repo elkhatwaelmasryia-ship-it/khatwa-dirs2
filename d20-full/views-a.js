@@ -155,8 +155,8 @@ function myCard(c){
     rate: c.rating || '4.8',
     title: c.title.split('—')[0].trim(),
     sub: '<span class="pcard-teacher">' + c.teacher + '</span>' + vbadge(9),
-    price: c.price.toLocaleString('en-US'),
-    unit: 'ج.م',
+    price: isFreeCourse(c) ? 'مجاني' : c.price.toLocaleString('en-US'),
+    unit: isFreeCourse(c) ? '' : 'ج.م',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     cta: isEnrolled(c) ? 'مشترك' : (isFreeCourse(c) ? 'مجاني' : 'اشترك في الكورس'),
     ctaClass: isEnrolled(c) ? 'is-sub' : (isFreeCourse(c) ? 'is-free' : ''),
@@ -180,6 +180,23 @@ function pkgCard(p, opts){
     badge: p.featured ? 'الأكثر توفيراً' : '',
     save: 'pkg:' + p.id
   });
+}
+function storeCard(s){
+  const key = 'item:' + s.id;
+  return '<div class="scard">' +
+    '<div class="scard-img">' +
+      '<button class="scard-save' + (isSaved(key) ? ' on' : '') + '" data-act="toggleSave" data-v="' + key + '" aria-label="' + (isSaved(key) ? 'شيل الحفظ' : 'حفظ') + '">' +
+        (isSaved(key) ? solid('bookmark', 12) : icon('bookmark', 13)) +
+      '</button>' +
+      '<span class="scard-art">' + art('book') + '</span>' +
+    '</div>' +
+    '<b class="scard-title">' + s.title + '</b>' +
+    '<div class="scard-price"><b class="num">' + s.price + '</b><span>ج.م</span></div>' +
+    '<div class="scard-btns">' +
+      '<button class="btn buy" data-act="addCart" data-v="' + s.id + '">اشتري</button>' +
+      '<button class="btn reserve" data-act="reserveItem" data-v="' + s.id + '">احجز</button>' +
+    '</div>' +
+  '</div>';
 }
 function arNum(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
 
@@ -387,7 +404,7 @@ V.home = function(){
       : '') +
 
     secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
-      '<div class="hscroll">' + mine.concat(locked.slice(0, 2)).map(myCard).join('') + '</div>', false
+      '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
     ) +
 
     secWrap('teachers', 'مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">الكل</button>',
@@ -403,20 +420,7 @@ V.home = function(){
     ) +
 
     secWrap('store', 'المتجر<span class="emj-slot"></span>', '<button data-go="store">الكل</button>',
-      '<div class="grid2">' +
-        DB.store.slice(0, 2).map(s =>
-          '<div class="card" style="padding:11px">' +
-            '<div class="cover" style="height:86px;border-radius:12px">' + art('book') +
-              '<div class="ct" style="padding:8px"><div class="top"><span class="pill" style="font-size:9px;padding:2px 6px">' + s.kind + '</span></div><div class="btm"></div></div>' +
-            '</div>' +
-            '<b style="font-size:11px;display:block;margin-top:8px;line-height:1.5">' + s.title + '</b>' +
-            '<div class="inline" style="justify-content:space-between;margin-top:8px">' +
-              '<b style="font-size:11.5px">' + money(s.price) + '</b>' +
-              '<button class="btn sm" style="height:30px;font-size:11px;padding:0 11px;color:var(--ink-2)" data-go="store">اشتري</button>' +
-            '</div>' +
-          '</div>'
-        ).join('') +
-      '</div>', false
+      '<div class="grid2">' + DB.store.slice(0, 2).map(storeCard).join('') + '</div>', false
     ) +
 
     /* --- قسم «نشاطك الأسبوع ده» متشال من الرئيسية مؤقتًا (الكود محفوظ للرجوع له) ---

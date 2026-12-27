@@ -316,7 +316,15 @@ const ACT = {
   },
 
   /* المتجر والحساب */
-  addCart(){ S.cart += 1; save(); render(); toast('تمت الإضافة للسلة'); },
+  addCart(id){
+    const s = (DB.store || []).filter(x => x.id === id)[0];
+    S.cart += 1; save(); render();
+    toast(s ? 'تمت إضافة «' + s.title + '» للسلة' : 'تمت الإضافة للسلة');
+  },
+  reserveItem(id){
+    const s = (DB.store || []).filter(x => x.id === id)[0];
+    toast(s ? 'تم حجز «' + s.title + '» — هنبلغك أول ما يجهز' : 'تم الحجز');
+  },
   readAll(){ DB.notifications.forEach(n => n.unread = false); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
   supportSend(){
     const el = document.querySelector('[data-support-input]');
