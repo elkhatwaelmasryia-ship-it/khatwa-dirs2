@@ -36,8 +36,8 @@ function pcard(o){
       (o.tag ? '<span class="pcard-tag">' + o.tag + '</span>' : '') +
       (o.badge ? '<span class="pcard-badge">' + o.badge + '</span>' : '') +
       ((o.save || o.rate) ? '<div class="pcard-actions">' +
-        (o.save ? '<button class="pcard-save' + (isSaved(o.save) ? ' on' : '') + '" data-act="toggleSave" data-v="' + o.save + '" aria-label="' + (isSaved(o.save) ? 'شيل الحفظ' : 'حفظ') + '">' + (isSaved(o.save) ? solid('bookmark', 15) : icon('bookmark', 16)) + '</button>' : '') +
-        (o.rate ? '<span class="pcard-rate-chip">' + solid('star', 11) + '<b class="num">' + o.rate + '</b></span>' : '') +
+        (o.save ? '<button class="pcard-save' + (isSaved(o.save) ? ' on' : '') + '" data-act="toggleSave" data-v="' + o.save + '" aria-label="' + (isSaved(o.save) ? 'شيل الحفظ' : 'حفظ') + '">' + (isSaved(o.save) ? solid('bookmark', 12) : icon('bookmark', 13)) + '</button>' : '') +
+        (o.rate ? '<span class="pcard-rate-chip">' + solid('star', 9) + '<b class="num">' + o.rate + '</b></span>' : '') +
       '</div>' : '') +
     '</div>' +
     '<div class="pcard-body">' +
