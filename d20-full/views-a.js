@@ -35,10 +35,10 @@ function resumeInfo(){
   const pct = Math.max(0, Math.min(97, l.watched || 0));
   return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
-function secWrap(key, title, action, body, chev){
+function secWrap(key, title, action, body, chev, pre){
   if(chev === false){
     return '<div class="sec">' +
-      '<div class="sec-head"><h2>' + title + '</h2>' + (action || '') + '</div>' +
+      '<div class="sec-head"><div class="sec-lead">' + (pre || '') + '<h2>' + title + '</h2></div>' + (action || '') + '</div>' +
       body +
     '</div>';
   }
@@ -59,7 +59,7 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
-  const img = '<img src="lesson-16x9.png?v=20261227i" alt="" width="1080" height="608">';
+  const img = '<img src="lesson-16x9.png?v=20261227j" alt="" width="1080" height="608">';
   const card = '<button class="rcard" data-go="' + go + '">' +
       '<span class="rcard-frame">' + img + '</span>' +
       '<span class="rcard-row">' +
@@ -344,7 +344,8 @@ V.home = function(){
     resumeSection() +
 
     secWrap('packages', '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات', '<button data-go="packages">كل الباقات</button>',
-      '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
+      '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false,
+      '<button class="sec-store" data-go="store" aria-label="المتجر">' + icon('cart', 15) + '</button>'
     ) +
 
     secWrap('live', '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي', '<button data-go="courses">كل البثوث</button>',
