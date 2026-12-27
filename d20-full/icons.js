@@ -21,6 +21,10 @@ const ICONS = {
   fire:'<path d="M12 3s5 4 5 8a5 5 0 0 1-10 0c0-1.5.6-2.6 1.4-3.6.4 1.6 1.3 2.4 2.1 2.4 1 0 1.6-.9 1.6-2 0-1.6-.6-3-1.1-4.8z"/>',
   award:'<circle cx="12" cy="9" r="5.2"/><path d="m8.5 13.5-1 7 4.5-2.4 4.5 2.4-1-7"/>',
   wallet:'<rect x="3.5" y="6" width="17" height="13" rx="3"/><path d="M3.5 10h17"/><circle cx="16.5" cy="14.5" r="1.2"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M5.2 18.8l1.6-1.6M17.2 6.8l1.6-1.6"/>',
+  game:'<rect x="2.5" y="7" width="19" height="10" rx="4.5"/><path d="M7 10v4M5 12h4"/><circle cx="16.5" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="18.6" cy="13.6" r="1.1" fill="currentColor" stroke="none"/>',
+  camera:'<path d="M3.5 8.5h3l1.6-2.4h7.8L17.5 8.5h3v10h-17z"/><circle cx="12" cy="13" r="3.4"/>',
+  upload:'<path d="M12 16.5V5"/><path d="M7.5 9.5 12 5l4.5 4.5"/><path d="M4.5 15.5v3.5h15v-3.5"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2M12 18.5v2M4.9 7.8l1.7 1M17.4 15.2l1.7 1M4.9 16.2l1.7-1M17.4 8.8l1.7-1"/>',
   headset:'<path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2"/><rect x="3" y="13.5" width="3.5" height="6" rx="1.6"/><rect x="17.5" y="13.5" width="3.5" height="6" rx="1.6"/><path d="M19 19.5v.5a2.5 2.5 0 0 1-2.5 2.5H13"/>',
   cart:'<path d="M3.5 5h2.2l2 9.5h9.6l2-6.5H7"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>',
@@ -132,6 +136,135 @@ function art(kind){
   if(kind === 'notes') return '<svg '+common+'><path d="M52 34h72l24 24v108H52z"/><path d="M124 34v24h24"/><path d="M70 82h60M70 104h60M70 126h38"/></svg>';
   if(kind === 'pens') return '<svg '+common+'><path d="M56 150 138 58l14 12-82 92z"/><path d="M56 150l-4 18 18-4"/><path d="M138 58l10-10 14 12-10 10"/><path d="M84 44h72v10H84z"/><path d="M120 44v-8h24v8"/></svg>';
   return '<svg '+common+'><path d="M52 40h56a16 16 0 0 1 16 16v108H68a16 16 0 0 1-16-16z"/><path d="M124 56h24v108H68"/><path d="M70 74h36M70 94h36M70 114h24"/></svg>';
+}
+
+
+/* ---------- أفاتارات المهن ---------- */
+const AVA = [
+  { id:'doctor',    t:'طبيب',         bg:['#e6f2fd','#a9cdea'], coat:'#f7fbff', hair:'#2b303c', skin:'#f0d2b2' },
+  { id:'engineer',  t:'مهندس',        bg:['#e9effb','#b0c6e6'], coat:'#2f5d8c', hair:'#232834', skin:'#eccbaa' },
+  { id:'prof',      t:'دكتور جامعي',  bg:['#eaeff9','#b7c7e0'], coat:'#22405f', hair:'#2b303c', skin:'#eecfad' },
+  { id:'pilot',     t:'طيار',         bg:['#e7f0fb','#a5c3e4'], coat:'#1e3554', hair:'#20242e', skin:'#f1d3b3' },
+  { id:'officer',   t:'ضابط',         bg:['#e8f0f7','#adc8dd'], coat:'#1f3a5c', hair:'#22262f', skin:'#eccaa8' },
+  { id:'pharma',    t:'صيدلي',        bg:['#e7f4f8','#a6cdda'], coat:'#f7fbff', hair:'#2b303c', skin:'#eecfad' },
+  { id:'scientist', t:'عالم',         bg:['#e9f1fc','#acc5e4'], coat:'#f8fbff', hair:'#33384a', skin:'#efd0af' },
+  { id:'coder',     t:'مبرمج',        bg:['#e8edfa','#abbde2'], coat:'#2f5d8c', hair:'#242935', skin:'#eccaa8' },
+  { id:'business',  t:'رجل أعمال',    bg:['#eef0f6','#c1cbdb'], coat:'#22374f', hair:'#2a2e38', skin:'#efd1b0' },
+  { id:'astro',     t:'رائد فضاء',    bg:['#ebf1fb','#a7bfe2'], coat:'#eef4fa', hair:'#2b303c', skin:'#efd0af' }
+];
+function avatarSVG(kind){
+  const a = AVA.filter(x => x.id === kind)[0] || AVA[0];
+  const b = a.id, skin = a.skin;
+  const g = 'av' + b;
+  let s = '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+  s += '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1">' +
+       '<stop offset="0" stop-color="' + a.bg[0] + '"/><stop offset="1" stop-color="' + a.bg[1] + '"/></linearGradient>' +
+       '<clipPath id="c' + b + '"><circle cx="60" cy="60" r="60"/></clipPath></defs>';
+  s += '<g clip-path="url(#c' + b + ')">';
+  s += '<rect width="120" height="120" fill="url(#' + g + ')"/>';
+  s += '<circle cx="60" cy="28" r="38" fill="#ffffff" opacity=".18"/>';
+  if(b === 'astro'){
+    s += '<circle cx="22" cy="26" r="1.7" fill="#fff" opacity=".85"/><circle cx="99" cy="20" r="1.3" fill="#fff" opacity=".8"/>' +
+         '<circle cx="104" cy="42" r="1.1" fill="#fff" opacity=".7"/><circle cx="16" cy="48" r="1.2" fill="#fff" opacity=".7"/>';
+  }
+  if(b === 'coder'){
+    s += '<path d="M36 74c0-16 10-28 24-28s24 12 24 28c0 11-9 17-24 17s-24-6-24-17z" fill="' + a.coat + '"/>' +
+         '<path d="M42 74c0-12 8-21 18-21s18 9 18 21" fill="#000" opacity=".12"/>';
+  }
+  /* الرقبة */
+  s += '<path d="M52 63h16v15a8 8 0 0 1-16 0z" fill="' + skin + '"/>';
+  s += '<path d="M52 63h16v6H52z" fill="#000" opacity=".10"/>';
+  /* الكتفين */
+  s += '<path d="M12 120c0-25 21-41 48-41s48 16 48 41z" fill="' + a.coat + '"/>';
+  s += '<path d="M12 120c0-14 7-25 18-32 3 14 6 24 8 32z" fill="#000" opacity=".06"/>';
+  s += '<path d="M108 120c0-14-7-25-18-32-3 14-6 24-8 32z" fill="#fff" opacity=".07"/>';
+  /* قميص */
+  s += '<path d="M49 82l11 17 11-17-11-4z" fill="#f1f6fc"/>';
+  /* الوش */
+  s += '<circle cx="40.6" cy="54" r="3.4" fill="' + skin + '"/><circle cx="79.4" cy="54" r="3.4" fill="' + skin + '"/>';
+  s += '<ellipse cx="60" cy="52" rx="19.4" ry="21.4" fill="' + skin + '"/>';
+  s += '<ellipse cx="60" cy="60" rx="13" ry="10" fill="#fff" opacity=".07"/>';
+  /* الشعر */
+  if(b !== 'astro' && b !== 'officer' && b !== 'pilot' && b !== 'engineer'){
+    s += '<path d="M40.6 50c0-12.6 8-20.6 19.4-20.6S79.4 37.4 79.4 50c-1-6.2-4.6-8.8-9.2-9.8-4.6-1-7.6 1.6-10.2 1.6s-5.6-2.6-10.2-1.6c-4.6 1-8.2 3.6-9.2 9.8z" fill="' + a.hair + '"/>';
+  } else {
+    s += '<path d="M40.6 50c0-12.6 8-20.6 19.4-20.6S79.4 37.4 79.4 50c-1-6.2-4.6-8.8-9.2-9.8-4.6-1-7.6 1.6-10.2 1.6s-5.6-2.6-10.2-1.6c-4.6 1-8.2 3.6-9.2 9.8z" fill="' + a.hair + '"/>';
+  }
+  /* العينين والحواجب */
+  s += '<ellipse cx="53.2" cy="52.4" rx="1.75" ry="2.05" fill="#2b303c"/><ellipse cx="66.8" cy="52.4" rx="1.75" ry="2.05" fill="#2b303c"/>';
+  s += '<path d="M49.6 47.2q3.6-1.7 7.2-.2M63.2 47q3.6-1.5 7.2.2" stroke="#2b303c" stroke-width="1.25" fill="none" stroke-linecap="round" opacity=".85"/>';
+  s += '<path d="M55.4 61.6q4.6 3.4 9.2 0" stroke="#c08a63" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+  /* ---- أدوات المهنة ---- */
+  if(b === 'doctor'){
+    s += '<path d="M47 79c-1.2 12.5 4 20.5 13 20.5s14.2-8 13-20.5" stroke="#33506f" stroke-width="3.1" fill="none" stroke-linecap="round"/>' +
+         '<circle cx="60" cy="101" r="4.8" fill="#33506f"/><circle cx="60" cy="101" r="2.1" fill="#cfe2f4"/>' +
+         '<rect x="70" y="92" width="10" height="10" rx="2.4" fill="#e6f0fa"/>' +
+         '<path d="M75 94.5v5M72.5 97h5" stroke="#0a3f7d" stroke-width="1.5" stroke-linecap="round"/>';
+  }
+  if(b === 'engineer'){
+    s += '<path d="M39.5 46.5c0-12.5 9-19 20.5-19s20.5 6.5 20.5 19z" fill="#f0a63f"/>' +
+         '<path d="M56 29h8v17h-8z" fill="#f8cd86" opacity=".85"/>' +
+         '<rect x="34" y="44.5" width="52" height="6.6" rx="3.3" fill="#df8d27"/>' +
+         '<path d="M24 108l10-14M96 108l-10-14" stroke="#f4c56a" stroke-width="4.2" stroke-linecap="round"/>';
+  }
+  if(b === 'prof'){
+    s += '<rect x="45" y="48.6" width="12.6" height="9.6" rx="3.6" fill="none" stroke="#2b303c" stroke-width="1.7"/>' +
+         '<rect x="62.4" y="48.6" width="12.6" height="9.6" rx="3.6" fill="none" stroke="#2b303c" stroke-width="1.7"/>' +
+         '<path d="M57.6 52.6h4.8" stroke="#2b303c" stroke-width="1.7"/>' +
+         '<path d="M46 79l14 16 14-16-14-5z" fill="#f4f8fd"/>' +
+         '<path d="M60 90l4.2 5.4L60 110l-4.2-14.6z" fill="#8a3b46"/>';
+  }
+  if(b === 'pilot'){
+    s += '<path d="M40 44.5c0-11.5 9-18 20-18s20 6.5 20 18z" fill="#1c3350"/>' +
+         '<rect x="35.5" y="42.5" width="49" height="6.2" rx="3.1" fill="#132640"/>' +
+         '<path d="M56 31h8l-4 8.5z" fill="#dfe9f4"/>' +
+         '<path d="M46 79l14 16 14-16-14-5z" fill="#f1f6fc"/>' +
+         '<path d="M60 90l4 5.2L60 108l-4-13.8z" fill="#1b2f4a"/>' +
+         '<rect x="27" y="88" width="13" height="5" rx="2.2" fill="#dfe9f4" transform="rotate(-16 27 88)"/>' +
+         '<rect x="80" y="88" width="13" height="5" rx="2.2" fill="#dfe9f4" transform="rotate(16 93 88)"/>';
+  }
+  if(b === 'officer'){
+    s += '<path d="M41 42.5c0-10.5 8.5-16.5 19-16.5s19 6 19 16.5z" fill="#20364f"/>' +
+         '<rect x="33.5" y="41" width="53" height="7" rx="3.4" fill="#16283c"/>' +
+         '<path d="M60 32l1.9 3.7 4.1.6-3 2.9.7 4.1-3.7-2-3.7 2 .7-4.1-3-2.9 4.1-.6z" fill="#dfe9f4"/>' +
+         '<path d="M46 79l14 16 14-16-14-5z" fill="#e9eff7"/>' +
+         '<path d="M60 90l3.6 4.8L60 108l-3.6-13.2z" fill="#0f2338"/>';
+  }
+  if(b === 'pharma'){
+    s += '<rect x="46" y="86" width="19" height="23" rx="5" fill="#bfe6d5" stroke="#4f9d7c" stroke-width="1.5"/>' +
+         '<rect x="50" y="80" width="11" height="7" rx="2.4" fill="#d8efe5" stroke="#4f9d7c" stroke-width="1.4"/>' +
+         '<path d="M55.5 93v9M51 97.5h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+         '<rect x="70" y="90" width="12" height="12" rx="3" fill="#e6f0fa"/>' +
+         '<path d="M76 93v6M73 96h6" stroke="#1c8a5a" stroke-width="1.7" stroke-linecap="round"/>';
+  }
+  if(b === 'scientist'){
+    s += '<rect x="44" y="35.5" width="32" height="8.8" rx="4.4" fill="#9dc8e8" stroke="#4b7ea8" stroke-width="1.3"/>' +
+         '<path d="M54 84v9l-6 10a3.2 3.2 0 0 0 2.7 4.8h10.6A3.2 3.2 0 0 0 64 103l-6-10v-9z" fill="#cfe6f7" stroke="#4b7ea8" stroke-width="1.4"/>' +
+         '<path d="M51 99h10" stroke="#3f9bd8" stroke-width="3"/>';
+  }
+  if(b === 'coder'){
+    s += '<rect x="37" y="95" width="46" height="4.4" rx="2.2" fill="#dbe7f4"/>' +
+         '<rect x="44" y="84" width="32" height="11" rx="2.4" fill="#b9d2ea"/>' +
+         '<path d="M50 89.5l-3 2.6 3 2.6M70 89.5l3 2.6-3 2.6" stroke="#2f5d8c" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+         '<rect x="45" y="48.6" width="12.6" height="9.6" rx="3.6" fill="none" stroke="#2b303c" stroke-width="1.6"/>' +
+         '<rect x="62.4" y="48.6" width="12.6" height="9.6" rx="3.6" fill="none" stroke="#2b303c" stroke-width="1.6"/>' +
+         '<path d="M57.6 52.6h4.8" stroke="#2b303c" stroke-width="1.6"/>';
+  }
+  if(b === 'business'){
+    s += '<path d="M46 79l14 16 14-16-14-5z" fill="#2c4460"/>' +
+         '<path d="M60 90l3.6 4.8L60 108l-3.6-13.2z" fill="#7a3b46"/>' +
+         '<rect x="70" y="92" width="8" height="8" rx="1.6" fill="#dfe9f4"/>' +
+         '<path d="M22 96h14v10H22z" fill="#000" opacity=".10"/>';
+  }
+  if(b === 'astro'){
+    s += '<circle cx="60" cy="54" r="29" fill="none" stroke="#f2f7fc" stroke-width="7"/>' +
+         '<circle cx="60" cy="54" r="29" fill="none" stroke="#c8d9ea" stroke-width="1.4"/>' +
+         '<circle cx="60" cy="54" r="25.5" fill="none" stroke="#dbe8f4" stroke-width="1.2"/>' +
+         '<path d="M41 45a25 25 0 0 1 38-4" stroke="#8fb8e0" stroke-width="4.4" opacity=".5" fill="none" stroke-linecap="round"/>' +
+         '<circle cx="60" cy="102" r="4.2" fill="#dfe9f4"/>';
+  }
+  s += '</g></svg>';
+  return s;
 }
 
 /* ---------- علامات طرق الدفع ---------- */

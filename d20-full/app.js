@@ -7,6 +7,7 @@ const S = {
   role: 'student',
   signup: { step: 1, stage: null, school: null, track: null },
   savedTab: 'files',
+  avatar: 'doctor', avaPending: null, avatarPhoto: '',
   myTab: 'all',
   exSearch: '', exSort: '', exTeacher: '', exYear: '', exOpen: false,
   prefs: { notif: true, wifi: false, live: true },
@@ -26,6 +27,7 @@ function load(){
     if(raw){
       const d = JSON.parse(raw);
       if(d.theme) S.theme = d.theme;
+      if(d.avatar) S.avatar = d.avatar;
       if(d.enrolled) S.enrolled = d.enrolled;
       if(d.done) S.done = d.done;
       if(d.cart) S.cart = d.cart;
@@ -46,7 +48,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden, secClosed: S.secClosed
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar
     }));
   }catch(e){}
 }
@@ -68,6 +70,7 @@ const HDR = {
   teachers: { title: 'استكشف', sub: 'نخبة الثانوية العامة' },
   teacher:  { title: 'صفحة المدرس', back: true },
   account:  { title: 'حسابي', sub: 'بياناتك واشتراكاتك' },
+  games:    { title: 'ألعاب دراسية', back: true },
   progress: { title: 'تقدّمي', back: true },
   notifications: { title: 'الإشعارات', back: true },
   store:    { title: 'المتجر', back: true },
@@ -84,7 +87,7 @@ const TABS = [
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 
-const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
 
 function parseRoute(){
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -110,7 +113,7 @@ function courseProgress(c){
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
 /* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
-const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
+const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','cart','reserved','settings','support','assistant','games'];
 function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
@@ -163,6 +166,29 @@ function closeSheet(){
   const w = document.getElementById('sheet');
   w.className = 'sheet-wrap';
   w.innerHTML = '';
+}
+
+/* ---------- شيت صورة البروفايل ---------- */
+function avaSheet(){
+  const cur = S.avaPending || S.avatar;
+  openSheet(
+    '<h3>صورة البروفايل</h3>' +
+    '<p class="tiny" style="margin:0 0 4px">اختار أفاتار من المهن، أو ارفع صورة من تليفونك.</p>' +
+    '<div class="ava-carousel">' +
+      AVA.map(a =>
+        '<button class="ava-card' + (cur === a.id ? ' on' : '') + '" data-act="pickAva" data-v="' + a.id + '">' +
+          avatarSVG(a.id) + '<span>' + a.t + '</span>' +
+        '</button>').join('') +
+    '</div>' +
+    '<button class="btn block" style="margin-top:6px" onclick="document.getElementById(\'ava-file\').click()">' + icon('upload', 16) + ' ارفع صورة من تليفونك</button>' +
+    '<input id="ava-file" type="file" accept="image/*" style="display:none" onchange="ACT.avaFile(this)">' +
+    '<button class="btn primary block" style="margin-top:10px" data-act="applyAva">استخدم الصورة</button>'
+  );
+  setTimeout(function(){
+    const box = document.querySelector('.ava-carousel');
+    const el = box && box.querySelector('.ava-card.on');
+    if(box && el) box.scrollLeft = el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2;
+  }, 40);
 }
 
 /* ---------- Toast ---------- */
@@ -282,6 +308,97 @@ const ACT = {
     S.theme = v === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', S.theme);
     save(); render();
+  },
+  /* ---- صورة البروفايل ---- */
+  openAvatar(){
+    S.avaPending = S.avatar;
+    avaSheet();
+  },
+  pickAva(v){
+    S.avaPending = v;
+    avaSheet();
+  },
+  applyAva(){
+    if(S.avaPending) S.avatar = S.avaPending;
+    S.avatarPhoto = '';
+    save(); closeSheet(); render();
+    toast('تم تحديث صورة البروفايل');
+  },
+  avaFile(el){
+    const f = el && el.files && el.files[0];
+    if(!f) return;
+    const r = new FileReader();
+    r.onload = function(){
+      S.avatarPhoto = r.result;
+      closeSheet(); render();
+      toast('تم تحديث صورة البروفايل');
+    };
+    r.readAsDataURL(f);
+  },
+  /* ---- المظهر والإشعارات ---- */
+  themeSheet(){
+    const cur = S.theme;
+    openSheet('<h3>المظهر</h3><p class="tiny" style="margin:0 0 12px">اختار شكل المنصة اللي يريحك.</p>' +
+      [['light', 'فاتح', 'أسطح بيضاء ومريحة في النهار', 'sun'],
+       ['dark', 'داكن', 'أسطح غامقة مريحة للعين بالليل', 'moon']].map(o =>
+        '<button class="opt-row' + (cur === o[0] ? ' on' : '') + '" data-act="setTheme2" data-v="' + o[0] + '">' +
+          '<span class="row-ic">' + icon(o[3], 16) + '</span>' +
+          '<span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
+          (cur === o[0] ? '<span class="opt-check">' + icon('check', 12) + '</span>' : '') +
+        '</button>').join(''));
+  },
+  setTheme2(v){
+    S.theme = v === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', S.theme);
+    save(); render(); ACT.themeSheet();
+  },
+  notifSheet(){
+    openSheet('<h3>الإشعارات</h3><p class="tiny" style="margin:0 0 12px">اختار اللي تحب يوصلك تنبيه بيه.</p>' +
+      [['notif', 'الدروس الجديدة', 'أول ما درس ينزل'],
+       ['live', 'المراجعات المباشرة', 'قبل البث بنص ساعة'],
+       ['wifi', 'التحميل على Wi-Fi فقط', 'عشان ما تستهلكش الباقة']].map(o =>
+        '<div class="opt-row"><span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
+          '<button class="switch' + (S.prefs[o[0]] ? ' on' : '') + '" data-act="notifToggle" data-v="' + o[0] + '"><i></i></button>' +
+        '</div>').join(''));
+  },
+  notifToggle(v){
+    S.prefs[v] = !S.prefs[v];
+    save(); render(); ACT.notifSheet();
+  },
+  /* ---- معلومات ---- */
+  info(v){
+    const P = {
+      about: ['من نحن', 'الخطوة أكاديمي منصة تعليمية مصرية بتشرح مناهج الثانوية على شكل كورسات مرتبة، درس ورا درس، مع كويز بعد كل جزء وملخصات جاهزة للتحميل.\n\nفريقنا من مدرسين الثانوية العامة، وكل شرح مبني على مواصفات الورقة الامتحانية.'],
+      terms: ['الشروط والأحكام', 'باستخدامك المنصة انت بتوافق على إن المحتوى للاستخدام الشخصي بس، وممنوع إعادة نشره أو بيعه.\n\nالاشتراك بيبقى على الحساب الشخصي، ومدة الكورس سنة من تاريخ الشراء، والاسترجاع متاح في أول ٧ أيام لو ما اتفرجتش على أكتر من درس.\n\nبنحتفظ بحق تعديل الأسعار، وأي تغيير بيظهر قبل تطبيقه.']
+    };
+    const d = P[v] || P.about;
+    openSheet('<h3>' + d[0] + '</h3><p class="small muted" style="margin:0;line-height:1.85">' + d[1].replace(/\n\n/g, '</p><p class="small muted" style="margin:10px 0 0;line-height:1.85">') + '</p>');
+  },
+  shareApp(){
+    const link = 'https://elkhatwaelmasryia-ship-it.github.io/khatwa-dirs2/d20-full/';
+    openSheet('<h3>مشاركة التطبيق</h3><p class="small muted" style="margin:0 0 12px">ابعت رابط المنصة لأصحابك، وكل واحد يشترك بيك تاخد خطوات على حسابك.</p>' +
+      '<div class="share-box">' + link + '</div>' +
+      '<button class="btn primary block" style="margin-top:12px" data-act="copyLink">نسخ الرابط</button>');
+  },
+  copyLink(){
+    const link = 'https://elkhatwaelmasryia-ship-it.github.io/khatwa-dirs2/d20-full/';
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(function(){});
+    toast('تم نسخ رابط التطبيق');
+  },
+  rateSheet(){
+    const cur = S.rate || 0;
+    openSheet('<h3>تقييم التطبيق</h3><p class="small muted" style="margin:0 0 6px">رأيك بيفرق معانا في تحسين المنصة.</p>' +
+      '<div class="stars-row">' + [1,2,3,4,5].map(i =>
+        '<button class="star-btn' + (i <= cur ? ' on' : '') + '" data-act="rateStar" data-v="' + i + '" aria-label="' + i + ' من 5">' + icon('star', 24) + '</button>').join('') + '</div>' +
+      '<button class="btn primary block" style="margin-top:14px" data-act="rateSend">ابعت التقييم</button>');
+  },
+  rateStar(v){
+    S.rate = Number(v);
+    render(); ACT.rateSheet();
+  },
+  rateSend(){
+    closeSheet();
+    toast(S.rate ? 'شكرًا! سجّلنا تقييمك ' + S.rate + ' من 5' : 'اختار عدد النجوم الأول');
   },
   toggleSave(v){
     if(!v) return;

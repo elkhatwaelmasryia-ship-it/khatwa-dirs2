@@ -227,45 +227,71 @@ V.teacher = function(args){
 /* ---------- الحساب ---------- */
 V.account = function(){
   const u = DB.user;
-  const rows = [
-    ['spark', 'مساعد خطوة', 'اسأل في أي درس', 'assistant'],
-    ['doc', 'المحفوظات والمحفظة', '4 ملفات · 350 ج.م رصيد', 'saved'],
-    ['cart', 'المتجر', 'ملخصات ومذكرات', 'store'],
-    ['settings', 'الإعدادات', 'المظهر والإشعارات', 'settings'],
-    ['headset', 'الدعم الفني', 'من 9ص لـ 11م', 'support']
+  const GRP = [
+    ['الحساب', [
+      { t:'المحفظة', s:'رصيدك ' + money(DB.wallet.balance), go:'saved/wallet', img:'ic-wallet.png' },
+      { t:'ألعاب دراسية', s:'تحديات وكويزات سريعة', go:'games', img:'ic-medal.png' },
+      { t:'المتجر', s:'ملخصات ومذكرات', go:'store', img:'ic-bag.png' },
+      { t:'الكورسات المحفوظة', s:DB.saved.length + ' ملفات محفوظة', go:'saved/files', img:'ic-doc.png' }
+    ]],
+    ['الإعدادات', [
+      { t:'إعدادات الحساب', s:'الاسم · الصف · المدرسة', go:'settings', i:'user' },
+      { t:'المظهر', s:S.theme === 'dark' ? 'داكن' : 'فاتح', act:'themeSheet', i:'moon' },
+      { t:'الإشعارات', s:'الدروس الجديدة · المراجعات', act:'notifSheet', i:'bell' }
+    ]],
+    ['المزيد من المعلومات', [
+      { t:'هل تحتاج إلى المساعدة؟', go:'support', i:'headset' },
+      { t:'من نحن', act:'info', v:'about', i:'spark' },
+      { t:'الشروط والأحكام', act:'info', v:'terms', i:'shield' },
+      { t:'مشاركة التطبيق', act:'shareApp', i:'share' },
+      { t:'تقييم التطبيق', act:'rateSheet', i:'star' }
+    ]]
+  ];
+  const row = r =>
+    '<button class="acct-row" ' + (r.go ? 'data-go="' + r.go + '"' : 'data-act="' + r.act + '"' + (r.v ? ' data-v="' + r.v + '"' : '')) + '>' +
+      '<span class="grow"><b>' + r.t + '</b>' + (r.s ? '<span class="tiny">' + r.s + '</span>' : '') + '</span>' +
+      (r.img ? '<img class="row3d" src="' + r.img + '" alt="">' : '<span class="row-ic">' + icon(r.i, 16) + '</span>') +
+      '<span class="chev">' + icon('chev', 16) + '</span>' +
+    '</button>';
+  return '<div class="screen tight">' +
+    '<div class="acct-hero">' +
+      '<button class="acct-ava" data-act="openAvatar" aria-label="تغيير صورة البروفايل">' +
+        (S.avatarPhoto ? '<img src="' + S.avatarPhoto + '" alt="">' : avatarSVG(S.avatar)) +
+        '<span class="acct-cam">' + icon('camera', 14) + '</span>' +
+      '</button>' +
+      '<b class="acct-name">' + u.name + '</b>' +
+      '<div class="acct-meta">' + u.grade + ' · ' + u.school + '</div>' +
+    '</div>' +
+    GRP.map(g =>
+      '<div class="grp-head">' + g[0] + '</div>' +
+      '<div class="acct-grp">' + g[1].map(row).join('') + '</div>'
+    ).join('') +
+    '<div class="acct-grp logout-grp"><button class="acct-row logout" data-go="login">' +
+      icon('logout', 16) + '<b>تسجيل الخروج</b></button></div>' +
+    '<p class="tiny center" style="margin:18px 0 6px">الخطوة أكاديمي · الإصدار 2.0</p>' +
+  '</div>';
+};
+
+/* ---------- ألعاب دراسية ---------- */
+V.games = function(){
+  const G = [
+    ['تحدي سريع', '١٠ أسئلة · ٣ دقايق', 'clock'],
+    ['بطاقات المراجعة', 'راجع قبل الامتحان', 'layers'],
+    ['ترتيب الخطوات', 'رتّب حل المسألة', 'list'],
+    ['تحدي الأصدقاء', 'العب مع زمايلك', 'users']
   ];
   return '<div class="screen tight">' +
-    '<div class="card gloss" style="padding:18px 18px 20px;overflow:hidden">' +
-      '<div style="position:absolute;inset-inline-end:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%)"></div>' +
-      '<div style="position:absolute;inset-inline-start:-40px;bottom:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.12),rgba(255,255,255,0) 70%)"></div>' +
-      '<div class="row" style="position:relative">' +
-        '<div class="grow"><b style="font-size:16px">' + u.name + '</b>' +
-          '<div class="tiny" style="margin-top:2px">' + u.grade + '</div>' +
-          '<div class="tiny">' + u.track + '</div></div>' +
-      '</div>' +
-      '<div class="inline" style="justify-content:space-between;margin-top:16px;position:relative">' +
-        '<div><div class="tiny">كود الطالب</div><b class="num" style="font-size:12.5px">' + u.code + '</b></div>' +
-        '<div class="center"><div class="tiny">الخطوات</div><b class="num" style="font-size:12.5px">' + u.steps.toLocaleString('en-US') + '</b></div>' +
-        '<div style="text-align:end"><div class="tiny">الإنجاز</div><b class="num" style="font-size:12.5px">' + u.percent + '%</b></div>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<div class="acct-acts">' +
-        '<button class="btn sm" data-go="progress">' + icon('chart', 14) + ' تقدّمي</button>' +
-        '<button class="btn sm" data-go="saved/wallet">' + icon('wallet', 14) + ' المحفظة</button>' +
-        '<button class="btn sm" data-act="soon">' + icon('edit', 14) + ' تعديل البيانات</button>' +
-      '</div>' +
-      rows.map(r =>
-        '<div class="menu-row" data-go="' + r[3] + '">' +
-          '<span class="ico">' + icon(r[0], 17) + '</span>' +
-          '<span class="grow"><b>' + r[1] + '</b><span class="tiny">' + r[2] + '</span></span>' +
-          '<span class="chev">' + icon('chev', 16) + '</span>' +
-        '</div>'
-      ).join('') +
-      '<div class="menu-row" data-go="login"><span class="ico">' + icon('logout', 17) + '</span>' +
-        '<span class="grow"><b>تسجيل الخروج</b></span><span class="chev">' + icon('chev', 16) + '</span></div>' +
-    '</div>' +
+    pageHead('ic-medal.png', 'ألعاب دراسية', 'تعلّم وانت بتلعب') +
+    G.map(g =>
+      '<div class="card" style="padding:13px;margin-bottom:10px">' +
+        '<div class="inline" style="justify-content:space-between">' +
+          '<span class="inline" style="gap:11px"><span class="row-ic">' + icon(g[2], 17) + '</span>' +
+            '<span><b style="font-size:12.8px;display:block">' + g[0] + '</b><span class="tiny">' + g[1] + '</span></span></span>' +
+          '<button class="btn sm" data-act="soon">ابدأ</button>' +
+        '</div>' +
+      '</div>'
+    ).join('') +
+    '<div class="soft-note">' + icon('spark', 15) + '<span>كل لعبة بتديك خطوات على حسابك، وتظهر في ترتيب زمايلك.</span></div>' +
   '</div>';
 };
 
