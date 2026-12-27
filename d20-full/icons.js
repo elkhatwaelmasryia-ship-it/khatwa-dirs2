@@ -83,7 +83,7 @@ function art(kind){
 /* ---------- علامات طرق الدفع ---------- */
 function payMark(kind){
   const LOGO = {
-    fawry:   ['pay-fawry.svg','pm-fawry'],
+    fawry:   ['pay-fawry.png','pm-fawry'],
     visa:    ['pay-visa.svg','pm-visa'],
     applepay:['pay-applepay.svg','pm-apay'],
     instapay:['pay-instapay.png','pm-ipay'],

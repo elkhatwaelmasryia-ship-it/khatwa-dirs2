@@ -897,7 +897,7 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .mark .wallets i{width:9px;height:14px;border-radius:3px;display:block;opacity:.92}
 .pay-opt .mark svg{width:26px;height:16px;display:block}
 .mark img.pm{display:block;object-fit:contain;flex:0 0 auto}
-.mark .pm-fawry{height:19px;width:19px}
+.mark .pm-fawry{height:23px;width:23px;border-radius:6px}
 .mark .pm-visa{width:32px;height:auto}
 .mark .pm-apay{width:31px;height:auto}
 .mark .pm-ipay{height:19px;width:auto}
