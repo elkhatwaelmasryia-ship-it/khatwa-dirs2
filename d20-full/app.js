@@ -1,4 +1,6 @@
 /* المحرّك — التوجيه، الهيدر، البار السفلي، الشيتات، الأحداث */
+/* رقم واتساب الدعم (خطوة سبورت) — بيتبدل من السطر ده بس */
+const SUPPORT_WA = '';
 const S = {
   route: 'home', args: [], theme: 'light',
   enrolled: { phys3: true }, done: {}, cart: 0, cartItems: [], reserved: [], notes: {}, promo: 0, promoCode: '',
@@ -19,7 +21,7 @@ const S = {
   resumeHidden: false,
   secClosed: {},
   savedItems: ['chem3','bio3','py','ar3'],
-  fs: 1, rad: 1, hue: 212,
+  fs: 1, rad: 1, hue: 212, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
           stage: 'g3', school: 'lang', track: 'sci' }
@@ -175,6 +177,13 @@ function applyLook(){
   r.style.setProperty('--logo-rot', String(h - 212));
 }
 
+function renderFab(name){
+  const el = document.getElementById('fab');
+  if(!el) return;
+  if(name !== 'home'){ el.innerHTML = ''; return; }
+  el.innerHTML = '<button class="fab' + (S.fabHide ? ' hide' : '') + '" data-act="supportSheet" aria-label="الدعم الفني">' + icon('headset', 22) + '</button>';
+}
+
 function render(){
   const { name, args } = parseRoute();
   const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
@@ -183,6 +192,7 @@ function render(){
   let view = (typeof V !== 'undefined' && V[route]) ? V[route](args) : '<div class="screen"><p>الصفحة غير موجودة</p></div>';
   renderHeader(route);
   renderTabbar(route);
+  renderFab(route);
   if(NEED_BACK.indexOf(route) >= 0){
     view = '<div class="topnav"><button class="icon-btn" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button></div>' + view;
   }
@@ -192,6 +202,7 @@ function render(){
   lastScroll = 0;
   const tb = document.getElementById('tabbar');
   if(tb) tb.classList.remove('hide');
+  S.fabHide = false;
   if(route === 'assistant') scrollChat();
 }
 function scrollChat(){
@@ -435,6 +446,33 @@ const ACT = {
     const kind = String(v).slice(0, i), id = String(v).slice(i + 1);
     S.acct[kind] = id;
     save(); closeSheet(); render(); toast('تم التحديث');
+  },
+  /* ---- الدعم الفني العائم ---- */
+  supportSheet(){
+    const T = ['مشكلة في الدفع', 'مشكلة في الكورس', 'مشكلة في الحساب', 'اقتراح', 'أخرى'];
+    openSheet('<h3>الدعم الفني</h3><p class="tiny" style="margin:0 0 12px">ابعتلنا مشكلتك وهنرد عليك على واتساب خطوة سبورت.</p>' +
+      '<div class="sup-chips">' + T.map((t, i) =>
+        '<button class="chip' + (S.supType === i ? ' on' : '') + '" data-act="supType" data-v="' + i + '">' + t + '</button>').join('') + '</div>' +
+      '<textarea class="input sup-ta" id="sup-msg" placeholder="اكتب مشكلتك بالتفصيل...">' + (S.supMsg || '') + '</textarea>' +
+      '<button class="btn primary block" style="margin-top:12px" data-act="supSend">إرسال الرسالة</button>');
+  },
+  supType(v){
+    const el = document.getElementById('sup-msg');
+    S.supMsg = el ? el.value : '';
+    S.supType = parseInt(v, 10) || 0;
+    save(); ACT.supportSheet();
+  },
+  supSend(){
+    const el = document.getElementById('sup-msg');
+    const msg = el ? String(el.value || '').trim() : '';
+    if(!msg){ toast('اكتب مشكلتك الأول'); return; }
+    const T = ['مشكلة في الدفع', 'مشكلة في الكورس', 'مشكلة في الحساب', 'اقتراح', 'أخرى'];
+    const text = 'الخطوة أكاديمي — ' + T[S.supType] + '\n' + msg;
+    const link = 'https://wa.me/' + SUPPORT_WA + '?text=' + encodeURIComponent(text);
+    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(function(){});
+    window.open(link, '_blank');
+    S.supMsg = ''; save(); closeSheet();
+    toast(SUPPORT_WA ? 'فاتحلك واتساب الدعم' : 'الرسالة اتنسخت — رقم الدعم هيتضاف قريب');
   },
   /* ---- المظهر: حجم النص، اللون، الحواف ---- */
   setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); render(); },
@@ -800,6 +838,11 @@ window.addEventListener('scroll', function(){
     if(tb && tb.style.display !== 'none'){
       if(y > lastScroll + 14 && y > 70) tb.classList.add('hide');
       else if(y < lastScroll - 8) tb.classList.remove('hide');
+    }
+    const fb = document.getElementById('fab');
+    if(fb && fb.firstChild){
+      if(y > lastScroll + 14 && y > 70) fb.firstChild.classList.add('hide');
+      else if(y < lastScroll - 8) fb.firstChild.classList.remove('hide');
     }
     lastScroll = y;
     ticking = false;

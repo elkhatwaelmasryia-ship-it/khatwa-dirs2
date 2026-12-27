@@ -229,7 +229,6 @@ V.account = function(){
   const u = DB.user;
   const GRP = [
     ['الحساب', [
-      { t:'المحفظة', s:'رصيدك ' + money(DB.wallet.balance), go:'wallet', img:'ic-wallet.png' },
       { t:'ألعاب دراسية', s:'تحديات وكويزات سريعة', go:'games', img:'ic-medal.png' },
       { t:'المتجر', s:'ملخصات ومذكرات', go:'store', img:'ic-bag.png' },
       { t:'الكورسات المحفوظة', s:S.savedItems.length + ' كورسات محفوظة', go:'saved', img:'ic-doc.png' }
@@ -261,6 +260,11 @@ V.account = function(){
       '</button>' +
       '<b class="acct-name">' + u.name + '</b>' +
       '<div class="acct-meta">' + acctStage() + ' · ' + u.school + '</div>' +
+    '</div>' +
+    '<div class="acct-pills">' +
+      '<button class="acct-pill" data-go="progress">' + icon('chart', 16) + '<span>تقدّمي</span></button>' +
+      '<button class="acct-pill" data-go="wallet">' + icon('wallet', 16) + '<span>المحفظة</span></button>' +
+      '<button class="acct-pill" data-go="settings">' + icon('user', 16) + '<span>تعديل البيانات</span></button>' +
     '</div>' +
     GRP.map(g =>
       '<div class="grp-head">' + g[0] + '</div>' +

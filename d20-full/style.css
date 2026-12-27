@@ -1535,3 +1535,30 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 .phead:has(.phead-x).ic-first .phead-act{order:-2}
 /* القيم اللاتينية (أرقام/إيميلات) تتزق على اليمين زي باقي الصفوف */
 .set-val[dir="ltr"], .set-lbl[dir="ltr"], .row-val[dir="ltr"], .ltr-val{text-align:right;direction:ltr;unicode-bidi:plaintext}
+
+/* ---------- زرار الدعم العائم ---------- */
+#fab{position:fixed;inset-inline-start:14px;bottom:92px;z-index:56;pointer-events:none}
+.fab{
+  pointer-events:auto;width:52px;height:52px;border-radius:50%;
+  display:grid;place-items:center;color:#f4f9ff;
+  background:var(--grad-accent);
+  box-shadow:0 14px 26px -12px rgba(var(--accent-rgb),.75), inset 0 1px 0 rgba(255,255,255,.45), 0 2px 6px -2px rgba(10,25,50,.35);
+  transition:transform .3s var(--tap), opacity .3s, box-shadow .2s;
+}
+.fab:active{transform:scale(.94)}
+.fab.hide{transform:translateY(140%) scale(.9);opacity:0;pointer-events:none}
+.sup-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sup-chips .chip{font-size:calc(11.6px * var(--fs));padding:8px 12px;border-radius:calc(999px);background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--ink-2);font-weight:700}
+.sup-chips .chip.on{background:var(--grad-accent);color:#f4f9ff;box-shadow:0 8px 16px -10px rgba(var(--accent-rgb),.8), inset 0 1px 0 rgba(255,255,255,.35)}
+.sup-ta{width:100%;height:110px;padding:13px 14px;line-height:1.6;font-size:calc(13px * var(--fs));border:0;outline:none;resize:none;background:var(--grad-soft);box-shadow:var(--in);border-radius:calc(14px * var(--rad));color:var(--ink)}
+
+/* ---------- صف أزرار حسابي ---------- */
+.acct-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0 4px}
+.acct-pill{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:12px 4px;border-radius:calc(16px * var(--rad));
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--accent);
+  font-size:calc(10.8px * var(--fs));font-weight:700;
+}
+.acct-pill:active{box-shadow:var(--in-sm)}
+.acct-pill span{color:var(--ink-2)}
