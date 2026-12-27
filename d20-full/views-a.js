@@ -336,6 +336,7 @@ V.home = function(){
         '<div class="brand-name">الخطوة أكاديمي<span class="brand-vf">' + solid('verified', 15) + '</span></div>' +
         '<div class="brand-sub">منصة تعليمية معتمدة</div>' +
       '</div>' +
+      '<button class="icon-btn" data-go="store" aria-label="المتجر">' + icon('cart', 18) + '</button>' +
       '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
     '</div>' +
     '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
@@ -344,8 +345,7 @@ V.home = function(){
     resumeSection() +
 
     secWrap('packages', '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات', '<button data-go="packages">كل الباقات</button>',
-      '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false,
-      '<button class="sec-store" data-go="store" aria-label="المتجر">' + icon('cart', 15) + '</button>'
+      '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
     ) +
 
     secWrap('live', '<span class="emj">' + EMJ.clap + '</span>' + ' حاضرين لايف دلوقتي', '<button data-go="courses">كل البثوث</button>',

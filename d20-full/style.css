@@ -1043,13 +1043,6 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 /* ---------- أقسام بتقفل وتفتح (سهم على الشمال في كل قسم) ---------- */
 .sec.has-chev .sec-head{align-items:center;margin-bottom:0}
 .sec-lead{display:flex;align-items:center;gap:10px;min-width:0}
-.sec-store{
-  width:29px;height:29px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
-  background:var(--grad);box-shadow:var(--out-sm);color:var(--accent);
-  transition:transform .18s var(--tap), box-shadow .18s var(--tap);
-}
-.sec-store:active{transform:scale(.94);box-shadow:var(--in-sm)}
-[data-theme="dark"] .sec-store{color:#8fbdf0}
 .sec-acts{display:flex;align-items:center;gap:22px;flex:0 0 auto}
 .sec-body{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .34s var(--tap),opacity .24s var(--tap)}
 .sec-in{min-height:0;overflow:hidden;padding:14px 16px 18px;margin:0 -16px}
