@@ -390,6 +390,8 @@ V.notifications = function(){
         '<span class="tiny">لما ينزل درس جديد أو مراجعة مباشرة، هتلاقيها هنا.</span>' +
       '</div>';
   return '<div class="screen tight">' +
+    pageHead('ic-live.png', 'الإشعارات', 'الجديد اللي محتاج انتباهك',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     '<div class="grp-head">مفاتيح الإشعارات</div>' +
     '<div class="acct-grp">' + PREFS.map(o =>
       '<div class="acct-row"><span class="row-ic">' + icon('bell', 16) + '</span>' +

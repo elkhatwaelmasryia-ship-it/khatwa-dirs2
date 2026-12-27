@@ -132,7 +132,7 @@ function courseProgress(c){
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
 /* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
-const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','cart','reserved','support','assistant','games'];
+const NEED_BACK = ['course','lesson','quiz','teacher','progress','store','cart','reserved','support','assistant','games'];
 function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
