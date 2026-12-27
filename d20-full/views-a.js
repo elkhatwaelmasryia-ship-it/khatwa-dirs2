@@ -53,7 +53,7 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
-  const img = '<img src="lesson-16x9.png?v=20261227g" alt="" width="1080" height="608">';
+  const img = '<img src="lesson-16x9.png?v=20261227h" alt="" width="1080" height="608">';
   const card = '<button class="rcard" data-go="' + go + '">' +
       '<span class="rcard-frame">' + img + '</span>' +
       '<span class="rcard-row">' +
