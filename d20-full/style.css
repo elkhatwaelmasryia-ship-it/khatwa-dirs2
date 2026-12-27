@@ -1000,13 +1000,13 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .sec-chev svg{transition:transform .34s var(--tap)}
 .sec-chev[aria-expanded="true"] svg{transform:rotate(180deg)}
 .resume-sec.closed .sec-head{margin-bottom:0}
-.rcard-wrap{overflow:hidden;transition:max-height .38s var(--tap), opacity .26s var(--tap)}
-.resume-sec.open .rcard-wrap{max-height:520px;opacity:1}
+.rcard-wrap{overflow:hidden;padding:16px 0 20px;margin:0 -16px;transition:max-height .38s var(--tap), opacity .26s var(--tap)}
+.resume-sec.open .rcard-wrap{max-height:560px;opacity:1}
 .resume-sec.closed .rcard-wrap{max-height:0;opacity:0}
 
 .rcard{
-  display:block;width:100%;text-align:start;padding:12px 12px 11px;
-  border-radius:16px;position:relative;overflow:hidden;background-clip:padding-box;
+  display:block;width:calc(100% - 32px);margin:0 16px;text-align:start;padding:12px 12px 11px;
+  border-radius:16px;position:relative;
   background:linear-gradient(160deg,#ffffff 0%,#edf1f8 100%);
   border:1px solid rgba(16,32,58,.10);
   box-shadow:0 1px 2px rgba(16,32,58,.07),0 8px 22px rgba(16,32,58,.11);
@@ -1041,9 +1041,10 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .rcard-bar > i{display:block;height:100%;border-radius:2px;background:var(--grad-accent)}
 
 /* ---------- أقسام بتقفل وتفتح (سهم على الشمال في كل قسم) ---------- */
-.sec.has-chev .sec-head{align-items:center}
+.sec.has-chev .sec-head{align-items:center;margin-bottom:0}
 .sec-acts{display:flex;align-items:center;gap:9px;flex:0 0 auto}
 .sec-body{display:grid;grid-template-rows:1fr;opacity:1;transition:grid-template-rows .34s var(--tap),opacity .24s var(--tap)}
-.sec-in{min-height:0;overflow:hidden}
+.sec-in{min-height:0;overflow:hidden;padding:14px 16px 18px;margin:0 -16px}
+.sec.closed .sec-in{padding:0}
 .sec.closed .sec-body{grid-template-rows:0fr;opacity:0}
 .sec.closed .sec-head{margin-bottom:0}
