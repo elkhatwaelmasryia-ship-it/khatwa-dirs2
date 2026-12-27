@@ -151,7 +151,7 @@ function vbadge(){
 }
 function pageHead(ic, title, sub, action){
   return '<div class="phead">' +
-    '<span class="phead-ic">' + icon(ic, 20) + '</span>' +
+    '<span class="phead-ic"><img src="' + ic + '" alt=""></span>' +
     '<span class="phead-txt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' +
     (action ? '<span class="phead-act">' + action + '</span>' : '') +
     '<i class="phead-rule"></i>' +
@@ -507,11 +507,11 @@ V.home = function(){
     ) +
 
     (liveNow().length
-      ? secWrap('live', 'محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
+      ? secWrap('live', '<img class="sic" src="ic-live.png" alt="">محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
 
-    secWrap('teachers', 'مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">الكل</button>',
+    secWrap('teachers', '<img class="sic" src="ic-medal.png" alt="">مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">كل المدرسين</button>',
       '<div class="grid4">' +
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
@@ -558,7 +558,7 @@ V.mycourses = function(){
   const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
-    pageHead('bookline', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>') +
+    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>') +
     '<div class="seg" style="margin-bottom:14px">' +
       [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
@@ -590,7 +590,7 @@ V.courseList = function(){
 
 V.courses = function(){
   return '<div class="screen tight">' +
-    pageHead('search', 'الكورسات', DB.courses.length + ' كورس متاح دلوقتي') +
+    pageHead('ic-doc.png', 'الكورسات', DB.courses.length + ' كورس متاح دلوقتي') +
     '<div class="search">' + icon('search', 18) +
       '<input type="search" placeholder="ابحث عن كورس أو مدرس" data-search value="' + (S.search || '') + '" aria-label="بحث">' +
     '</div>' +

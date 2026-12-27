@@ -64,7 +64,7 @@ const HDR = {
   lesson:   { title: 'الدرس', back: true },
   quiz:     { title: 'كويز الدرس', back: true },
   packages: { title: 'الباقات والعروض', sub: 'وفّر أكتر' },
-  teachers: { title: 'المدرسين', sub: 'نخبة الثانوية العامة' },
+  teachers: { title: 'استكشف', sub: 'نخبة الثانوية العامة' },
   teacher:  { title: 'صفحة المدرس', back: true },
   account:  { title: 'حسابي', sub: 'بياناتك واشتراكاتك' },
   progress: { title: 'تقدّمي', back: true },
@@ -80,7 +80,6 @@ const TABS = [
   { r: 'home', label: 'الرئيسية', i: 'home' },
   { r: 'mycourses', label: 'كورساتي', i: 'bookline' },
   { r: 'packages', label: 'الباقات', i: 'layers', placeholder: true },
-  { r: 'teachers', label: 'المدرسين', i: 'users' },
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 

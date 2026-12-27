@@ -68,6 +68,42 @@ function book3dIcon(s){
     '<path d="M12.2 4.3h3.4v5.2l-1.7-1.5-1.7 1.5z" fill="#FFFFFF" fill-opacity=".92"/>'+
   '</svg>';
 }
+function hd3d(name, size){
+  const s = size || 22;
+  const G = (id, a, b, c) => '<linearGradient id="'+id+'" x1="3" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">' +
+    '<stop offset="0" stop-color="'+a+'"/><stop offset=".55" stop-color="'+b+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient>';
+  const shapes = {
+    folder: {defs: G('f3','#7DB8FF','#2A74E8','#0D4499'),
+      body:'<path d="M3.2 7.6c0-1.15.94-2.08 2.08-2.08h3.3c.55 0 1.08.22 1.47.6l1.06 1.06h6.7c1.15 0 2.08.94 2.08 2.08v8.2c0 1.15-.94 2.08-2.08 2.08H5.28A2.08 2.08 0 0 1 3.2 17.46z" fill="url(#f3)"/>' +
+            '<path d="M5.6 10.3h12.8v7.1c0 .6-.5 1.1-1.1 1.1H6.7c-.6 0-1.1-.5-1.1-1.1z" fill="#FFFFFF" fill-opacity=".16"/>' +
+            '<path d="M3.2 8.9h17.6" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/>'},
+    trophy: {defs: G('t3','#8CC0FF','#2C77EA','#0C4197'),
+      body:'<path d="M8.1 3.4h7.8v4.5a3.9 3.9 0 0 1-7.8 0z" fill="url(#t3)"/>' +
+            '<path d="M8.1 4.6H5.2a2.9 2.9 0 0 0 2.9 4.8M15.9 4.6h2.9a2.9 2.9 0 0 1-2.9 4.8" stroke="#2C77EA" stroke-width="1.6" fill="none" stroke-linecap="round"/>' +
+            '<path d="M10.7 11.4h2.6v3.1h-2.6z" fill="#0C4197"/>' +
+            '<path d="M8 18.6h8v1.7H8z" rx=".6" fill="url(#t3)"/>' +
+            '<circle cx="12" cy="7" r="1.5" fill="#FFFFFF" fill-opacity=".55"/>'},
+    bag: {defs: G('b3','#7FB9FF','#2A74E8','#0C4197'),
+      body:'<path d="M4.7 8.3h14.6l-1.05 10.9c-.09.9-.84 1.6-1.75 1.6H7.5c-.9 0-1.66-.7-1.75-1.6z" fill="url(#b3)"/>' +
+            '<path d="M8.7 8.3V6.7a3.3 3.3 0 0 1 6.6 0v1.6" stroke="#0C4197" stroke-width="1.7" fill="none" stroke-linecap="round"/>' +
+            '<path d="M4.7 10.4h14.6" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="1.1"/>'},
+    compass: {defs: G('c3','#8CC0FF','#2C77EA','#0C4197'),
+      body:'<circle cx="12" cy="12" r="8.7" fill="url(#c3)"/>' +
+            '<circle cx="12" cy="12" r="6.1" fill="#FFFFFF" fill-opacity=".93"/>' +
+            '<path d="M15.2 8.8l-1.75 4.65L8.8 15.2l1.75-4.65z" fill="#1257B4"/>' +
+            '<circle cx="12" cy="12" r="1.1" fill="#FFFFFF"/>'},
+    users: {defs: G('u3','#7FB9FF','#2A74E8','#0C4197'),
+      body:'<circle cx="9.3" cy="8.7" r="3.5" fill="url(#u3)"/>' +
+            '<path d="M3.3 19.9c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4z" fill="url(#u3)"/>' +
+            '<circle cx="17.4" cy="9.6" r="2.6" fill="#63A9F4"/>' +
+            '<path d="M15.1 19.9c0-2.3 1.2-3.9 3.1-4.3 2 .4 3.1 2 3.1 4.3z" fill="#63A9F4"/>'},
+    bookmark: {defs: G('m3','#7FB9FF','#2A74E8','#0C4197'),
+      body:'<path d="M6.4 4.6c0-.9.7-1.6 1.6-1.6h8c.9 0 1.6.7 1.6 1.6v16l-5.6-3.6L6.4 20.6z" fill="url(#m3)"/>' +
+            '<path d="M6.4 5.6h11.2" stroke="#FFFFFF" stroke-opacity=".4" stroke-width="1.1"/>'}
+  };
+  const it = shapes[name] || shapes.folder;
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs>'+it.defs+'</defs>'+it.body+'</svg>';
+}
 function icon(name, size){
   const s = size || 20;
   if(name === 'book3d') return book3dIcon(s);

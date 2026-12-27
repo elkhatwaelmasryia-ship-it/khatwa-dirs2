@@ -125,7 +125,7 @@ V.quiz = function(args){
 V.packages = function(){
   return '<div class="screen tight">' +
     '<div class="sheet-top"><button class="icon-btn" data-go="home" aria-label="إغلاق">' + icon('close', 18) + '</button></div>' +
-    pageHead('layers', 'قائمة الباقات', 'كل باقات السنة الدراسية في مكان واحد') +
+    pageHead('ic-gift.png', 'قائمة الباقات', 'كل باقات السنة الدراسية في مكان واحد') +
     '<div class="pkg-stack">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
     '<div class="card press" style="padding:14px;margin-top:6px">' +
       '<div class="inline" style="gap:10px">' + icon('question', 18) + '<span class="small muted">الباقة بتفتح الكورسات كلها مرة واحدة، وبتفضل معاك لحد نهاية العام الدراسي.</span></div>' +
@@ -135,33 +135,21 @@ V.packages = function(){
 
 /* ---------- المدرسين ---------- */
 V.teachers = function(){
-  const list = S.view === 'grid';
   return '<div class="screen tight">' +
-    '<div class="seg" style="margin-bottom:14px">' +
-      '<button class="' + (list ? '' : 'on') + '" data-act="view" data-v="list">قائمة</button>' +
-      '<button class="' + (list ? 'on' : '') + '" data-act="view" data-v="grid">شبكة</button>' +
+    '<div class="sheet-top"><button class="icon-btn" data-go="home" aria-label="إغلاق">' + icon('close', 18) + '</button></div>' +
+    pageHead('ic-medal.png', 'استكشف', 'كل حاجة على المنصة في مكان واحد') +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2>الكورسات</h2><button data-go="courses">الكل</button></div>' +
+      '<div class="grid2 hub-grid">' + DB.courses.slice(0, 6).map(myCard).join('') + '</div>' +
     '</div>' +
-    (list
-      ? '<div class="grid2">' + DB.teachers.map(t =>
-          '<button class="card" style="padding:14px;text-align:center" data-go="teacher/' + t.id + '">' +
-            '<span class="ava lg photo" style="margin:0 auto 9px"><img src="' + t.photo + '" alt=""></span>' +
-            '<b class="tname" style="font-size:12px">' + vbadge(11) + t.name + '</b>' +
-            '<span class="tiny">' + t.subject + ' · ' + t.courses + ' كورس</span>' +
-            '<div class="inline" style="justify-content:center;gap:3px;margin-top:6px;color:#a97f45">' + icon('star', 11) + '<span class="num tiny" style="color:inherit">' + t.rating + '</span></div>' +
-          '</button>'
-        ).join('') + '</div>'
-      : DB.teachers.map(t =>
-          '<div class="card" style="padding:13px;margin-bottom:11px" data-go="teacher/' + t.id + '">' +
-            '<div class="row">' +
-              '<span class="ava md photo"><img src="' + t.photo + '" alt=""></span>' +
-              '<div class="grow"><b class="tname">' + t.name + vbadge(11) + '</b>' +
-                '<div class="meta"><span>' + t.subject + '</span><span>' + t.courses + ' كورس</span>' +
-                '<span class="inline" style="gap:3px;color:#a97f45">' + icon('star', 11) + '<span class="num">' + t.rating + '</span></span></div>' +
-              '</div>' +
-              '<span class="chev" style="color:var(--ink-3)">' + icon('chev', 16) + '</span>' +
-            '</div>' +
-          '</div>'
-        ).join('')) +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2>العروض والباقات</h2></div>' +
+      '<div class="grid2 hub-grid">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
+    '</div>' +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2>المتجر</h2></div>' +
+      '<div class="grid2 hub-grid">' + DB.store.map(storeCard).join('') + '</div>' +
+    '</div>' +
   '</div>';
 };
 
@@ -338,7 +326,7 @@ V.notifications = function(){
 V.store = function(){
   const cartN = (S.cartItems || []).length, resN = (S.reserved || []).length;
   return '<div class="screen tight">' +
-    pageHead('cart', 'المتجر', 'لبس · كتب · أدوات') +
+    pageHead('ic-bag.png', 'المتجر', 'لبس · كتب · أدوات') +
     '<div class="store-bar">' +
       '<button class="store-chip" data-go="cart">' + icon('cart', 15) + '<span>السلة</span>' + (cartN ? '<i class="chip-n">' + cartN + '</i>' : '') + '</button>' +
       '<button class="store-chip" data-go="reserved">' + icon('bookmark', 15) + '<span>المحجوزات</span>' + (resN ? '<i class="chip-n">' + resN + '</i>' : '') + '</button>' +
