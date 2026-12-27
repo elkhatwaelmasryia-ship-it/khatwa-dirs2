@@ -94,6 +94,8 @@ function payMark(kind){
     '</span>';
   if(kind === 'applepay') return '<span class="wm apay"><svg viewBox="0 0 24 24" fill="currentColor" style="width:11px;height:11px" aria-hidden="true">'+ICONS.apple+'</svg><b>Pay</b></span>';
   if(kind === 'visa') return '<b class="wm visa">VISA</b>';
+  if(kind === 'vodafone') return '<span class="wm vf"><i></i>Vodafone</span>';
+  if(kind === 'telda') return '<span class="wm telda">telda</span>';
   if(kind === 'mc') return '<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="8" r="5.4"/><circle cx="16" cy="8" r="5.4"/></svg>';
   return '<span class="wm">'+kind+'</span>';
 }

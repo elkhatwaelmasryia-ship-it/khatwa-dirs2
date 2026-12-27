@@ -318,7 +318,6 @@ const ACT = {
     paySheet({
       title: 'إتمام الاشتراك', sub: c.title, id: cid, amount: c.price, confirmAct: 'confirmPay', detailKind: 'course',
       rows: '<div class="kv"><span>سعر الكورس</span><b>' + money(c.price) + '</b></div>' +
-            '<div class="kv"><span>رسوم المنصة</span><b>0 ج.م</b></div>' +
             '<div class="kv"><span>الإجمالي</span><b>' + money(c.price) + '</b></div>'
     });
   },

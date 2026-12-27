@@ -246,11 +246,11 @@ const DB = {
   /* طرق الدفع المصرية */
   pays: [
     { id: 'fawry', label: 'فوري', hint: 'كود دفع من أقرب منفذ', mark: 'fawry' },
+    { id: 'card', label: 'فيزا', hint: 'بطاقة تنتهي بـ 4821', mark: 'visa' },
+    { id: 'apple', label: 'Apple Pay', hint: 'بصمة الوش', mark: 'applepay' },
     { id: 'instapay', label: 'إنستاباي', hint: 'تحويل فوري من تطبيق بنكك', mark: 'instapay' },
-    { id: 'valu', label: 'فاليو', hint: 'قسّمها على ٦ أو ١٢ شهر', mark: 'valu' },
-    { id: 'wallet', label: 'محفظة الموبايل', hint: 'فودافون كاش · أورنج كاش · اتصالات كاش', mark: 'wallet' },
-    { id: 'card', label: 'فيزا / ماستركارد', hint: 'بطاقة تنتهي بـ 4821', mark: 'card' },
-    { id: 'apple', label: 'Apple Pay', hint: 'بصمة الوش', mark: 'applepay' }
+    { id: 'vodafone', label: 'فودافون كاش', hint: 'محفظة الموبايل', mark: 'vodafone' },
+    { id: 'telda', label: 'تيلدا', hint: 'بطاقة تيلدا', mark: 'telda' }
   ],
 
   /* محادثة مساعد خطوة */
