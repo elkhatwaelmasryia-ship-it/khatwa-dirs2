@@ -75,8 +75,10 @@ function courseCard(c, opts){
     save: 'course:' + c.id
   });
 }
-function vbadge(sz){
-  return '<span class="vbadge">' + solid('verified', sz || 11) + '</span>';
+function vbadge(){
+  return '<span class="vbadge"><svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="11"/>' +
+    '<path d="m7.1 12.3 3.3 3.3 6.5-6.9" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 }
 function myCard(c){
   return pcard({
@@ -84,7 +86,7 @@ function myCard(c){
     art: c.art,
     rate: c.rating || '4.8',
     title: c.title.split('—')[0].trim(),
-    sub: '<span class="pcard-teacher">' + c.teacher + '</span>' + vbadge(11),
+    sub: '<span class="pcard-teacher">' + c.teacher + '</span>' + vbadge(9),
     price: c.price.toLocaleString('en-US'),
     unit: 'ج.م',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
@@ -303,7 +305,7 @@ V.home = function(){
         DB.teachers.slice(0, 4).map(t =>
           '<button class="tcard" data-go="teacher/' + t.id + '">' +
             '<span class="ava md photo" style="margin:0 auto"><img src="' + t.photo + '" alt=""></span>' +
-            '<b class="tname">' + vbadge(11) + t.name.replace('د. ', '').replace('م. ', '').replace('أ. ', '') + '</b>' +
+            '<b class="tname">' + t.name.replace('د. ', '').replace('م. ', '').replace('أ. ', '') + vbadge(9) + '</b>' +
             '<span>' + t.subject + '</span>' +
           '</button>'
         ).join('') +

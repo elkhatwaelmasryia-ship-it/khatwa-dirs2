@@ -959,9 +959,10 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 [data-theme="dark"] .grad-word{--gw1:#5aa2ef;--gw2:#8ec8ff}
 
 /* ---------- كورساتي: كارت بشكل الباقات بمقاس أصغر + توثيق + صور المدرسين ---------- */
-.vbadge{display:inline-flex;align-items:center;color:#1a7fe3;margin-inline-start:3px;flex:0 0 auto;vertical-align:-2px}
-.vbadge svg{display:block}
+.vbadge{display:inline-flex;align-items:center;color:#0b57ad;margin-inline-start:2px;flex:0 0 auto;vertical-align:-1px}
+.vbadge svg{display:block;fill:#0b57ad}
 [data-theme="dark"] .vbadge{color:#6fb2f5}
+[data-theme="dark"] .vbadge svg{fill:#6fb2f5}
 .tname{display:inline}
 .ava.photo{padding:0;overflow:hidden;background:var(--grad)}
 .ava.photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
