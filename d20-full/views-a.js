@@ -83,8 +83,8 @@ function isSaved(id){ return S.savedItems.indexOf(id) > -1; }
 function pcard(o){
   const price =
     '<div class="pcard-price">' +
-      '<b class="num">' + o.price + '</b>' +
-      (o.unit === '' ? '' : '<span class="pcard-unit">' + (o.unit || 'ج.م') + '</span>') +
+      (o.priceHtml || ('<b class="num">' + o.price + '</b>' +
+        (o.unit === '' ? '' : '<span class="pcard-unit">' + (o.unit || 'ج.م') + '</span>'))) +
     '</div>';
   const link = o.link
     ? '<button class="pcard-link" data-' + (o.linkAct ? 'act' : 'go') + '="' + (o.linkAct || o.linkGo) + '"' + (o.linkAct ? ' data-v="' + o.linkV + '"' : '') + '>' + o.link + '</button>'
@@ -128,8 +128,9 @@ function courseCard(c, opts){
     tag: en ? 'كورسك' : 'كورس',
     title: c.title.split('—')[0].trim(),
     sub: c.teacher + ' · ' + c.lessons + ' درس',
-    price: en ? prog + '%' : (free ? 'مجاني' : c.price.toLocaleString('en-US')),
-    unit: (en || free) ? '' : 'ج.م',
+    priceHtml: free
+      ? '<b class="num is-free' + (en ? ' is-strike' : '') + '">مجاني</b>'
+      : '<b class="num' + (en ? ' is-strike' : '') + '">' + c.price.toLocaleString('en-US') + '</b><span class="pcard-unit">ج.م</span>',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     resume: (opts.resume && en) ? resumeChip(c) : '',
     tick: (opts.resume && en) ? resumeTick(c) : '',
@@ -155,8 +156,9 @@ function myCard(c){
     rate: c.rating || '4.8',
     title: c.title.split('—')[0].trim(),
     sub: '<span class="pcard-teacher">' + c.teacher + '</span>' + vbadge(9),
-    price: isFreeCourse(c) ? 'مجاني' : c.price.toLocaleString('en-US'),
-    unit: isFreeCourse(c) ? '' : 'ج.م',
+    priceHtml: isFreeCourse(c)
+      ? '<b class="num is-free' + (isEnrolled(c) ? ' is-strike' : '') + '">مجاني</b>'
+      : '<b class="num' + (isEnrolled(c) ? ' is-strike' : '') + '">' + c.price.toLocaleString('en-US') + '</b><span class="pcard-unit">ج.م</span>',
     link: 'تفاصيل', linkGo: 'course/' + c.id,
     cta: isEnrolled(c) ? 'مشترك' : (isFreeCourse(c) ? 'مجاني' : 'اشترك في الكورس'),
     ctaClass: isEnrolled(c) ? 'is-sub' : (isFreeCourse(c) ? 'is-free' : ''),
@@ -200,7 +202,7 @@ function storeCard(s){
 }
 function arNum(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
 
-/* قسم «حاضرين لايف دلوقتي»
+/* قسم «محاضرين لايف دلوقتي»
    منطق الظهور: القسم كله ما يظهرش غير لما يكون فيه لايف شغال دلوقتي.
    LIVE_DEMO = true → بيانات الديمو في DB.live بتتحسب كأنها لايف شغال (عرض لزياد).
    لما يبقى false: بيظهر بس العناصر اللي عليها live: true من مصدر حقيقي، ولو مفيش → القسم يختفي. */
@@ -400,7 +402,7 @@ V.home = function(){
     ) +
 
     (liveNow().length
-      ? secWrap('live', 'حاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
+      ? secWrap('live', 'محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
 
@@ -539,7 +541,11 @@ V.course = function(args){
     '<div class="sec">' +
       (en
         ? '<div class="card press" style="padding:13px">' +
-            '<div class="inline" style="justify-content:space-between"><span class="badge ok">' + icon('check', 12) + ' أنت مشترك</span>' +
+            '<div class="inline" style="justify-content:space-between"><span class="inline" style="gap:7px"><span class="badge ok">' + icon('check', 12) + ' أنت مشترك</span>' +
+            (isFreeCourse(c)
+              ? '<span class="tiny is-free"><s>مجاني</s></span>'
+              : '<span class="tiny muted"><s>' + c.price.toLocaleString('en-US') + ' ج.م</s></span>') +
+            '</span>' +
             '<span class="tiny">تقدّمك <span class="num" dir="ltr">' + prog + '%</span></span></div>' +
             '<div class="bar thin" style="margin-top:9px"><i style="width:' + prog + '%"></i></div>' +
           '</div>'

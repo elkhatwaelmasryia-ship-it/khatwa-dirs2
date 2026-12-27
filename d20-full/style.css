@@ -920,6 +920,13 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,0) 58%);
 }
 .pcard-cta:active{transform:scale(.99)}
+.pcard-price .is-strike{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(16,32,58,.45);color:var(--ink-2)}
+[data-theme="dark"] .pcard-price .is-strike{text-decoration-color:rgba(255,255,255,.45);color:#cfdbe9}
+.pcard-price .is-free{color:#1c7a4f}
+[data-theme="dark"] .pcard-price .is-free{color:#84e3b4}
+.pcard-price .is-free.is-strike{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+.tiny.is-free{color:#1c7a4f}
+[data-theme="dark"] .tiny.is-free{color:#84e3b4}
 .pcard-cta.is-sub{background:rgba(31,138,88,.17);color:#16704a;box-shadow:none;border:0;cursor:default}
 [data-theme="dark"] .pcard-cta.is-sub{background:rgba(70,196,136,.16);color:#84e3b4;box-shadow:none;border:0}
 .pcard-cta.is-sub:active{transform:none}
