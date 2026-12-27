@@ -179,7 +179,7 @@ V.teachers = function(){
       '</div>'
     : '';
   return '<div class="screen tight">' +
-    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة', null, true) +
+    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة', '<button class="phead-x" data-go="mycourses" aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     '<div class="exbar">' +
       '<div class="search">' + icon('search', 17) +
         '<input type="search" placeholder="ابحث باسم مدرس أو كورس" data-exsearch value="' + (S.exSearch || '') + '" aria-label="بحث">' +

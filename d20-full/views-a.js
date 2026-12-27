@@ -556,7 +556,7 @@ V.mycourses = function(){
   const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
-    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>', true) +
+    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="teachers">اكتشف كورسات</button>', true) +
     '<div class="seg" style="margin-bottom:14px">' +
       [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
