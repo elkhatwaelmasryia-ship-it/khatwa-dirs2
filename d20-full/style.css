@@ -633,6 +633,10 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .hscroll::-webkit-scrollbar{display:none}
 .hscroll > *{scroll-snap-align:start;flex:0 0 76%}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hscroll.duo > *{flex:0 0 calc((100% - 11px) / 2)}
+.sdots{display:flex;justify-content:center;gap:6px;margin-top:2px}
+.sdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:width .2s var(--tap),background .2s var(--tap);cursor:pointer}
+.sdots i.on{width:17px;border-radius:4px;background:var(--accent)}
 
 /* ---------- كارت المنتج في المتجر ---------- */
 .scard{

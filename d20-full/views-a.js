@@ -423,6 +423,17 @@ V.signup = function(args){
 };
 
 /* ---------- الرئيسية ---------- */
+/* سلايدر أفقي للمنتجات: منتجين ظاهرين + سوايب + نقط تحت */
+function storeSlider(list){
+  const pages = Math.ceil(list.length / 2);
+  let dots = '';
+  for(let k = 0; k < pages; k++){
+    dots += '<i class="' + (k === 0 ? 'on' : '') + '" data-sdot="' + k + '"></i>';
+  }
+  return '<div class="hscroll duo srow">' + list.map(storeCard).join('') + '</div>' +
+         '<div class="sdots">' + dots + '</div>';
+}
+
 /* أيقونات السوشيال في الفوتر — بتتفعّل أول ما اللينكات تتحط في SOCIAL */
 function socRow(){
   const items = [['fb','facebook','فيسبوك'],['ig','instagram','إنستجرام'],['tt','tiktok','تيك توك'],['wa','whatsapp','واتساب']];
@@ -488,7 +499,7 @@ V.home = function(){
     ) +
 
     secWrap('store', 'المتجر<span class="emj-slot"></span>', '<button data-go="store">الكل</button>',
-      '<div class="grid2">' + DB.store.slice(0, 4).map(storeCard).join('') + '</div>', false
+      storeSlider(DB.store.slice(0, 4)), false
     ) +
 
     /* --- قسم «نشاطك الأسبوع ده» متشال من الرئيسية مؤقتًا (الكود محفوظ للرجوع له) ---

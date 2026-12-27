@@ -571,3 +571,32 @@ function boot(){
   if(!location.hash) location.hash = '#/home';
   render();
 }
+
+/* ---------- سلايدر المنتجات: تحديث النقط + التنقل ---------- */
+function storeStep(el){
+  const card = el.children[0];
+  if(!card) return 0;
+  return card.getBoundingClientRect().width + 11;
+}
+function storeDots(el){
+  const box = el.parentNode && el.parentNode.querySelector('.sdots');
+  if(!box) return;
+  const step = storeStep(el) * 2;
+  if(!step) return;
+  const page = Math.min(box.children.length - 1, Math.round(Math.abs(el.scrollLeft) / step));
+  for(let i = 0; i < box.children.length; i++) box.children[i].classList.toggle('on', i === page);
+}
+document.addEventListener('scroll', function(e){
+  const el = e.target;
+  if(el && el.classList && el.classList.contains('srow')) storeDots(el);
+}, true);
+document.addEventListener('click', function(e){
+  const d = e.target.closest && e.target.closest('[data-sdot]');
+  if(!d) return;
+  const box = d.parentNode;
+  const wrap = box && box.parentNode ? box.parentNode.querySelector('.srow') : null;
+  if(!wrap) return;
+  const step = storeStep(wrap) * 2;
+  const k = +d.getAttribute('data-sdot');
+  wrap.scrollTo({ left: -(k * step), behavior: 'smooth' });
+}, true);

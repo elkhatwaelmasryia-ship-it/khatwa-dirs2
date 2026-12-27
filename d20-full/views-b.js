@@ -349,7 +349,7 @@ V.store = function(){
     '</div>' +
     '<div class="sec">' +
       '<div class="sec-head"><h2>كل المنتجات</h2><span class="tiny">لبس · كتب · أدوات</span></div>' +
-      '<div class="grid2">' + DB.store.map(storeCard).join('') + '</div>' +
+      storeSlider(DB.store) +
     '</div>' +
   '</div>';
 };
