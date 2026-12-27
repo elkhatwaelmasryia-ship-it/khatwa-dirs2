@@ -54,10 +54,7 @@ function resumeSection(){
           '</span>' +
           '<span class="rcard-play">' + solid('play', 15) + '</span>' +
         '</span>' +
-        '<span class="rcard-foot">' +
-          '<span class="rcard-bar"><i style="width:' + r.pct + '%"></i></span>' +
-          '<b class="rcard-pct num">' + r.pct + '%</b>' +
-        '</span>' +
+        '<span class="rcard-bar"><i style="width:' + r.pct + '%"></i></span>' +
       '</button>' +
     '</div>' +
   '</div>';
