@@ -126,7 +126,7 @@ V.packages = function(){
   const feat = DB.packages.filter(p => p.featured)[0];
   const rest = DB.packages.filter(p => !p.featured);
   return '<div class="screen tight">' +
-    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><span class="tiny">اختار اللي يناسبك</span></div>' +
+    pageHead('layers', 'العروض والباقات', 'اختار اللي يناسبك') +
     pkgCard(feat) +
     '<div class="sec" style="margin-top:16px">' +
       '<div class="sec-head"><h2>باقات تانية</h2><span class="tiny">تقدر ترقّي في أي وقت</span></div>' +
@@ -343,12 +343,12 @@ V.notifications = function(){
 V.store = function(){
   const cartN = (S.cartItems || []).length, resN = (S.reserved || []).length;
   return '<div class="screen tight">' +
+    pageHead('cart', 'المتجر', 'لبس · كتب · أدوات') +
     '<div class="store-bar">' +
       '<button class="store-chip" data-go="cart">' + icon('cart', 15) + '<span>السلة</span>' + (cartN ? '<i class="chip-n">' + cartN + '</i>' : '') + '</button>' +
       '<button class="store-chip" data-go="reserved">' + icon('bookmark', 15) + '<span>المحجوزات</span>' + (resN ? '<i class="chip-n">' + resN + '</i>' : '') + '</button>' +
     '</div>' +
     '<div class="sec">' +
-      '<div class="sec-head"><h2>كل المنتجات</h2><span class="tiny">لبس · كتب · أدوات</span></div>' +
       storeSlider(DB.store) +
     '</div>' +
   '</div>';

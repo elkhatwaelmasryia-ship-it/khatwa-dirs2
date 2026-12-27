@@ -78,8 +78,8 @@ const HDR = {
 
 const TABS = [
   { r: 'home', label: 'الرئيسية', i: 'home' },
-  { r: 'mycourses', label: 'كورساتي', i: 'book' },
-  { r: 'packages', label: 'الباقات', i: 'layers' },
+  { r: 'mycourses', label: 'كورساتي', i: 'bookline' },
+  { r: 'packages', label: 'الباقات', i: 'layers', placeholder: true },
   { r: 'teachers', label: 'المدرسين', i: 'users' },
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
@@ -120,7 +120,9 @@ function renderTabbar(name){
   if(hide){ el.style.display = 'none'; el.innerHTML = ''; return; }
   el.style.display = '';
   el.innerHTML = TABS.map(t =>
-    '<button class="tab' + (t.r === name ? ' on' : '') + '" data-go="' + t.r + '">' + icon(t.i, 19) + '<span>' + t.label + '</span></button>'
+    t.placeholder
+      ? '<span class="tab tab-empty" aria-hidden="true"></span>'
+      : '<button class="tab' + (t.r === name ? ' on' : '') + '" data-go="' + t.r + '">' + icon(t.i, 19) + '<span>' + t.label + '</span></button>'
   ).join('');
 }
 

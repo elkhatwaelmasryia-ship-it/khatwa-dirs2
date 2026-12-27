@@ -149,13 +149,21 @@ function vbadge(){
     '<circle cx="12" cy="12" r="11"/>' +
     '<path d="m7.1 12.3 3.3 3.3 6.5-6.9" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 }
+function pageHead(ic, title, sub, action){
+  return '<div class="phead">' +
+    '<span class="phead-ic">' + icon(ic, 20) + '</span>' +
+    '<span class="phead-txt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' +
+    (action ? '<span class="phead-act">' + action + '</span>' : '') +
+    '<i class="phead-rule"></i>' +
+  '</div>';
+}
 function mineCard(c){
   return pcard({
     art: c.art,
     pill: c.subject,
     tag: 'كورسك',
     title: c.title.split('—')[0].trim(),
-    sub: c.teacher + '<br>' + c.lessons + ' درس',
+    sub: c.teacher + ' · ' + c.lessons + ' درس',
     priceHtml: '<button class="pcard-link" data-go="course/' + c.id + '">تفاصيل</button>',
     cta: 'مشترك',
     ctaClass: 'is-sub',
@@ -550,8 +558,7 @@ V.mycourses = function(){
   const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
-    '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="myic">' + icon('book3d', 21) + '</span>' + 'كورساتي</h2>' +
-      '<button data-go="courses">اكتشف كورسات</button></div>' +
+    pageHead('bookline', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>') +
     '<div class="seg" style="margin-bottom:14px">' +
       [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
@@ -583,6 +590,7 @@ V.courseList = function(){
 
 V.courses = function(){
   return '<div class="screen tight">' +
+    pageHead('search', 'الكورسات', DB.courses.length + ' كورس متاح دلوقتي') +
     '<div class="search">' + icon('search', 18) +
       '<input type="search" placeholder="ابحث عن كورس أو مدرس" data-search value="' + (S.search || '') + '" aria-label="بحث">' +
     '</div>' +
