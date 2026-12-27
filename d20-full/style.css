@@ -1034,6 +1034,10 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   background:var(--grad-accent);color:#fff;
   box-shadow:0 2px 8px rgba(8,73,154,.34),inset 0 1px 0 rgba(255,255,255,.32),inset 0 -2px 4px rgba(0,20,50,.22);
 }
+.rcard-prog{display:flex;align-items:center;gap:9px;margin-top:10px}
+.rcard-prog .rcard-bar{flex:1;margin-top:0}
+.rcard-pct{flex:0 0 auto;font-size:9.6px;font-weight:700;line-height:1;letter-spacing:-.2px;color:var(--accent)}
+[data-theme="dark"] .rcard-pct{color:#8fbdf0}
 .rcard-bar{
   display:block;height:3px;margin-top:10px;border-radius:2px;background:var(--grad-soft);
   overflow:hidden;box-shadow:inset 0 0 0 1px rgba(18,28,42,.04);

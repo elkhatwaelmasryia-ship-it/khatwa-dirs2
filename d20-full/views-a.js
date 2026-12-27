@@ -59,6 +59,7 @@ function resumeSection(){
   const go = 'lesson/' + r.c.id + '/' + r.l.n;
   const meta = 'الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter;
   const bar = function(cls){ return '<span class="' + cls + '"><i style="width:' + r.pct + '%"></i></span>'; };
+  const arNum = function(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); };
   const img = '<img src="lesson-16x9.png?v=20261227j" alt="" width="1080" height="608">';
   const card = '<button class="rcard" data-go="' + go + '">' +
       '<span class="rcard-frame">' + img + '</span>' +
@@ -69,7 +70,7 @@ function resumeSection(){
         '</span>' +
         '<span class="rcard-play">' + solid('play', 12) + '</span>' +
       '</span>' +
-      bar('rcard-bar') +
+      '<span class="rcard-prog">' + bar('rcard-bar') + '<span class="rcard-pct">' + arNum(r.pct) + '٪</span></span>' +
     '</button>';
   return '<div class="sec resume-sec' + (open ? ' open' : ' closed') + '">' +
     '<div class="sec-head">' +
@@ -385,6 +386,7 @@ V.home = function(){
       '</div>', false
     ) +
 
+    /* --- قسم «نشاطك الأسبوع ده» متشال من الرئيسية مؤقتًا (الكود محفوظ للرجوع له) ---
     '<div class="sec">' +
       '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.chart + '</span>' + ' نشاطك الأسبوع ده</h2><span class="tiny">بالدقايق</span></div>' +
       '<div class="card" style="padding:14px">' +
@@ -393,6 +395,7 @@ V.home = function(){
         '</div>' +
       '</div>' +
     '</div>' +
+    --- نهاية القسم المتشال --- */
 
     '<div class="foot">' +
       '<img class="logo-foot" src="logo.png" alt="الخطوة أكاديمي">' +
