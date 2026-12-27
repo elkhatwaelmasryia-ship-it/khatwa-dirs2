@@ -423,6 +423,19 @@ V.signup = function(args){
 };
 
 /* ---------- الرئيسية ---------- */
+/* أيقونات السوشيال في الفوتر — بتتفعّل أول ما اللينكات تتحط في SOCIAL */
+function socRow(){
+  const items = [['fb','facebook','فيسبوك'],['ig','instagram','إنستجرام'],['tt','tiktok','تيك توك'],['wa','whatsapp','واتساب']];
+  return items.map(([k,ic,label]) => {
+    const url = (typeof SOCIAL !== 'undefined' && SOCIAL[k]) ? SOCIAL[k] : '';
+    const inner = socIcon(ic, 17);
+    return url
+      ? '<a href="' + url + '" target="_blank" rel="noopener" aria-label="' + label + '">' + inner + '</a>'
+      : '<span class="off" role="img" aria-label="' + label + '">' + inner + '</span>';
+  }).join('');
+}
+
+
 V.home = function(){
   const u = DB.user;
   const mine = DB.courses.filter(c => isEnrolled(c));
@@ -490,8 +503,12 @@ V.home = function(){
     --- نهاية القسم المتشال --- */
 
     '<div class="foot">' +
-      '<img class="logo-foot" src="logo.png" alt="الخطوة أكاديمي">' +
-      '<div class="grow"><b>الخطوة أكاديمي</b><div class="tiny">منصة تعليمية · جميع الحقوق محفوظة 2026</div></div>' +
+      '<a class="foot-brand" href="' + ACADEMY_URL + '" target="_blank" rel="noopener">' +
+        '<img class="logo-foot" src="logo.png" alt="أكاديمية الخطوة المصرية">' +
+        '<span>المنصة تابعة لأكاديمية الخطوة المصرية للتدريب</span>' +
+      '</a>' +
+      '<div class="foot-soc">' + socRow() + '</div>' +
+      '<div class="foot-legal">© 2026 الخطوة أكاديمي · جميع الحقوق محفوظة</div>' +
     '</div>' +
   '</div>';
 };

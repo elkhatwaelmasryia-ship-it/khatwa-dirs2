@@ -1,3 +1,7 @@
+/* روابط خارجية — تتغير من هنا بس */
+const ACADEMY_URL = 'https://elkhatwaelmasryia-ship-it.github.io/Khatwaa/';
+const SOCIAL = { fb: '', ig: '', tt: '', wa: '' };
+
 /* بيانات المحتوى — الخطوة أكاديمي (البناء الكامل على d20) */
 const DB = {
   user: {
