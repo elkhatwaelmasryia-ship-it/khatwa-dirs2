@@ -123,16 +123,11 @@ V.quiz = function(args){
 
 /* ---------- الباقات ---------- */
 V.packages = function(){
-  const feat = DB.packages.filter(p => p.featured)[0];
-  const rest = DB.packages.filter(p => !p.featured);
   return '<div class="screen tight">' +
-    pageHead('layers', 'العروض والباقات', 'اختار اللي يناسبك') +
-    pkgCard(feat) +
-    '<div class="sec" style="margin-top:16px">' +
-      '<div class="sec-head"><h2>باقات تانية</h2><span class="tiny">تقدر ترقّي في أي وقت</span></div>' +
-      rest.map(p => pkgCard(p)).join('') +
-    '</div>' +
-    '<div class="card press" style="padding:14px;margin-top:2px">' +
+    '<div class="sheet-top"><button class="icon-btn" data-go="home" aria-label="إغلاق">' + icon('close', 18) + '</button></div>' +
+    pageHead('layers', 'قائمة الباقات', 'كل باقات السنة الدراسية في مكان واحد') +
+    '<div class="pkg-stack">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
+    '<div class="card press" style="padding:14px;margin-top:6px">' +
       '<div class="inline" style="gap:10px">' + icon('question', 18) + '<span class="small muted">الباقة بتفتح الكورسات كلها مرة واحدة، وبتفضل معاك لحد نهاية العام الدراسي.</span></div>' +
     '</div>' +
   '</div>';

@@ -1323,3 +1323,9 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 
 /* خانة التاب بار الفاضية (مستنية عنصر جديد) */
 .tab-empty{visibility:hidden;pointer-events:none}
+
+/* شيت قائمة الباقات */
+.sheet-top{display:flex;justify-content:flex-start;margin:2px 0 10px}
+.sheet-top .icon-btn{width:38px;height:38px;border-radius:13px;background:var(--grad);box-shadow:var(--out-sm);color:var(--ink)}
+.pkg-stack{display:flex;flex-direction:column;gap:12px;margin-bottom:14px}
+.pkg-stack .pcard{margin-bottom:0}
