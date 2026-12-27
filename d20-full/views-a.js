@@ -504,7 +504,8 @@ V.home = function(){
 
     '<div class="foot">' +
       '<a class="foot-brand" href="' + ACADEMY_URL + '" target="_blank" rel="noopener">' +
-        '<img class="logo-foot" src="logo.png" alt="أكاديمية الخطوة المصرية">' +
+        '<img class="logo-foot lg-light" src="logo.png" alt="أكاديمية الخطوة المصرية">' +
+        '<img class="logo-foot lg-dark" src="logo-dark.png" alt="أكاديمية الخطوة المصرية">' +
         '<span>المنصة تابعة لأكاديمية الخطوة المصرية للتدريب</span>' +
       '</a>' +
       '<div class="foot-soc">' + socRow() + '</div>' +

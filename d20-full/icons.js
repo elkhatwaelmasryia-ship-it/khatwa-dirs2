@@ -121,6 +121,15 @@ const SOC_ICON = {
 };
 function socIcon(name, size){
   const d = SOC_ICON[name] || '';
-  const s = size || 18;
-  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+d+'"/></svg>';
+  const sz = size || 18;
+  if(name === 'instagram'){
+    return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">' +
+      '<stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/>' +
+      '<stop offset=".55" stop-color="#D62976"/><stop offset=".78" stop-color="#962FBF"/>' +
+      '<stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs>' +
+      '<path fill="url(#igGrad)" d="'+d+'"/></svg>';
+  }
+  const paint = { facebook: '#1877F2', whatsapp: '#25D366', tiktok: '#010101' }[name] || '#0b0e13';
+  return '<svg class="ic-'+name+'" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="'+paint+'" aria-hidden="true"><path d="'+d+'"/></svg>';
 }

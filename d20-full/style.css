@@ -604,7 +604,12 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
   width:32px;height:32px;border-radius:11px;display:grid;place-items:center;
   color:var(--ink-2);background:var(--grad);box-shadow:var(--out-sm);
 }
-.foot-soc .off{opacity:.38;background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--ink-3)}
+.foot-soc .off{background:var(--grad);box-shadow:var(--out-sm)}
+[data-theme="dark"] .foot-soc .off{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+[data-theme="dark"] .foot-soc .ic-tiktok path{fill:#f2f6fc}
+.foot-brand .lg-dark{display:none}
+[data-theme="dark"] .foot-brand .lg-light{display:none}
+[data-theme="dark"] .foot-brand .lg-dark{display:block}
 .foot-legal{font-size:10.6px;color:var(--ink-3)}
 
 /* ---------- Bars chart ---------- */
