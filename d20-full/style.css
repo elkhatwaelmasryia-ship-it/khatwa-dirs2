@@ -1499,10 +1499,10 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .phead .phead-act .phead-x{background:var(--grad);color:var(--ink-2);padding:0;border-radius:calc(12px * var(--rad))}
 
 /* ---------- إعدادات الحساب ---------- */
-.set-hero{display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 0 20px}
-.set-ava{width:88px;height:88px;border-radius:50%;overflow:hidden;display:block;background:var(--grad);
-  box-shadow:0 14px 26px -16px rgba(var(--accent-rgb),.6), inset 0 1px 0 rgba(255,255,255,.7)}
-.set-ava svg,.set-ava img{width:88px;height:88px;border-radius:50%;display:block;object-fit:cover}
+.set-hero{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:4px 0 20px;text-align:center}
+.set-ava{width:94px;height:94px;border-radius:50%;overflow:hidden;display:block;background:transparent;
+  box-shadow:0 0 0 1px var(--line);margin:0 auto;padding:0}
+.set-ava svg,.set-ava img{width:100%;height:100%;border-radius:50%;display:block;object-fit:cover}
 .set-link{font-size:calc(12.2px * var(--fs));font-weight:700;color:var(--accent);padding:2px 6px}
 .set-card{background:var(--grad);border-radius:calc(20px * var(--rad));box-shadow:var(--out-sm);overflow:hidden;margin-bottom:14px}
 .set-row{display:flex;align-items:center;gap:12px;width:100%;padding:13px 14px;text-align:start;color:inherit;background:transparent;transition:background .16s var(--tap)}
@@ -1531,3 +1531,7 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 .sw.on::after{content:'';position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.0)}
 .sw-more{background:var(--grad-soft);color:var(--ink-2);font-size:calc(15px * var(--fs));font-weight:700;letter-spacing:1px;display:grid;place-items:center;box-shadow:var(--in-sm)}
 .sw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.phead.ic-first .phead-ic{order:-1}
+.phead:has(.phead-x).ic-first .phead-act{order:-2}
+/* القيم اللاتينية (أرقام/إيميلات) تتزق على اليمين زي باقي الصفوف */
+.set-val[dir="ltr"], .set-lbl[dir="ltr"], .row-val[dir="ltr"], .ltr-val{text-align:right;direction:ltr;unicode-bidi:plaintext}

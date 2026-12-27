@@ -149,8 +149,8 @@ function vbadge(){
     '<circle cx="12" cy="12" r="11"/>' +
     '<path d="m7.1 12.3 3.3 3.3 6.5-6.9" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 }
-function pageHead(ic, title, sub, action){
-  return '<div class="phead">' +
+function pageHead(ic, title, sub, action, icFirst){
+  return '<div class="phead' + (icFirst ? ' ic-first' : '') + '">' +
     '<span class="phead-txt"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' +
     '<span class="phead-ic"><img src="' + ic + '" alt=""></span>' +
     (action ? '<span class="phead-act">' + action + '</span>' : '') +
@@ -556,7 +556,7 @@ V.mycourses = function(){
   const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
-    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>') +
+    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="courses">اكتشف كورسات</button>', true) +
     '<div class="seg" style="margin-bottom:14px">' +
       [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'

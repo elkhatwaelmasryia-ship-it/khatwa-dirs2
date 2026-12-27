@@ -179,7 +179,7 @@ V.teachers = function(){
       '</div>'
     : '';
   return '<div class="screen tight">' +
-    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة') +
+    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة', null, true) +
     '<div class="exbar">' +
       '<div class="search">' + icon('search', 17) +
         '<input type="search" placeholder="ابحث باسم مدرس أو كورس" data-exsearch value="' + (S.exSearch || '') + '" aria-label="بحث">' +
@@ -501,7 +501,7 @@ V.settings = function(){
     '</button>';
   return '<div class="screen tight">' +
     pageHead('ic-gear.png', 'إعدادات الحساب', 'بياناتك الأساسية',
-      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>') +
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     '<div class="set-hero">' +
       '<button class="set-ava" data-act="openAvatar" aria-label="صورة شخصية">' +
         (S.avatarPhoto ? '<img src="' + S.avatarPhoto + '" alt="">' : avatarSVG(S.avatar)) +
@@ -516,8 +516,8 @@ V.settings = function(){
     '</div>' +
     '<div class="set-card">' +
       row('award', 'المرحلة الدراسية', acctStage(), '', '', '', 'pickSheet', 'stage') +
-      row('book', 'نوع المدرسة', acctSchool(), '', '', '', 'pickSheet', 'school') +
-      row('target', 'المسار', acctTrack(), '', '', '', 'pickSheet', 'track') +
+      row('school', 'نوع المدرسة', acctSchool(), '', '', '', 'pickSheet', 'school') +
+      row('route', 'المسار', acctTrack(), '', '', '', 'pickSheet', 'track') +
     '</div>' +
     '<div class="set-card">' +
       '<button class="set-row" data-act="acctSheet" data-v="pass">' +
