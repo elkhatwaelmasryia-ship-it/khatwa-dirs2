@@ -248,12 +248,16 @@ V.home = function(){
   const others = DB.packages.filter(p => !p.featured);
 
   return '<div class="screen">' +
-    '<div class="row">' +
-      '<span class="ava md logo"><img src="logo-circle.png" alt="الخطوة أكاديمي"></span>' +
-      '<div class="grow"><b style="font-size:15px">أهلاً بيك يا ' + u.short + '</b>' +
-        '<div class="tiny">' + u.grade + ' · علمي علوم</div></div>' +
+    '<div class="home-head">' +
+      '<span class="ava logo brand-logo"><img src="logo-circle.png" alt="الخطوة أكاديمي"></span>' +
+      '<div class="brand-txt">' +
+        '<div class="brand-name">الخطوة أكاديمي<span class="brand-vf">' + solid('verified', 15) + '</span></div>' +
+        '<div class="brand-sub">منصة تعليمية معتمدة</div>' +
+      '</div>' +
       '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
     '</div>' +
+    '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
+    '<p class="pitch">كمّل خطوتك <span class="grad-word">النهاردة</span>.</p>' +
 
     '<div class="sec">' +
       '<div class="sec-head"><h2>' + '<span class="emj">' + EMJ.fire + '</span>' + ' العروض والباقات</h2><button data-go="packages">كل الباقات</button></div>' +

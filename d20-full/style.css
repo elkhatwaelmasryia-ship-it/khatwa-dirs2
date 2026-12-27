@@ -893,3 +893,37 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 /* ---------- إيموجي العناوين ---------- */
 .emj{width:15px;height:15px;margin-inline-end:5px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
 .emj svg{width:100%;height:100%;display:block}
+
+/* ---------- هيدر الرئيسية (توزيع الـreference بتنفيذ هويتنا) ---------- */
+.home-head{display:flex;align-items:center;gap:11px}
+.brand-logo{width:50px;height:50px;flex:0 0 auto;animation:none}
+.brand-txt{flex:1;min-width:0}
+.brand-name{
+  display:flex;align-items:center;gap:5px;
+  font-size:18px;font-weight:800;letter-spacing:-.5px;line-height:1.15;color:var(--ink);
+}
+.brand-vf{display:inline-flex;color:#1a7fe3}
+.brand-vf svg{display:block}
+.brand-sub{font-size:11.5px;font-weight:500;color:var(--ink-3);margin-top:3px;letter-spacing:-.1px}
+.hello{
+  display:flex;align-items:center;gap:7px;
+  font-size:21px;font-weight:800;letter-spacing:-.7px;line-height:1.35;
+  margin:22px 0 0;color:var(--ink);
+}
+.hello .emj-xl{width:22px;height:22px;margin:0;vertical-align:0}
+.pitch{
+  font-size:25px;font-weight:800;letter-spacing:-1px;line-height:1.55;
+  margin:8px 0 0;color:var(--ink);
+}
+.grad-word{
+  --gw1:#0b57ad;--gw2:#1f7ad4;
+  position:relative;display:inline-block;white-space:nowrap;
+  background:linear-gradient(100deg,var(--gw1) 0%,var(--gw2) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.grad-word::after{
+  content:'';position:absolute;right:6px;left:9px;bottom:4px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--gw1) 0%,var(--gw2) 100%);opacity:.72;
+}
+[data-theme="dark"] .grad-word{--gw1:#5aa2ef;--gw2:#8ec8ff}
