@@ -166,6 +166,57 @@ const DB = {
           { n: 2, title: 'الانقسام الخلوي', dur: '21:25', done: false }
         ]}
       ]
+    },
+    {
+      id: 'math3', subject: 'رياضيات', title: 'الرياضيات البحتة — الصف الثالث الثانوي',
+      teacher: 'د. أحمد الشريف', tid: 'ahmed', stage: 'ثالثة ثانوي',
+      rating: 4.8, votes: 198, lessons: 18, hours: 9, level: 'متقدم',
+      price: 950, old: 1150, enrolled: false, progress: 0, art: 'orbit',
+      about: 'تفاضل وتكامل والهندسة الفراغية على منهج الوزارة، مع حل مسائل على نمط الامتحان.',
+      chapters: [
+        { title: 'التفاضل', lessons: [
+          { n: 1, title: 'قواعد الاشتقاق', dur: '21:10', done: false },
+          { n: 2, title: 'تطبيقات التفاضل', dur: '26:30', done: false }
+        ]},
+        { title: 'التكامل', lessons: [
+          { n: 3, title: 'التكامل غير المحدود', dur: '24:05', done: false },
+          { n: 4, title: 'المساحات والحجوم', dur: '28:40', done: false }
+        ]}
+      ]
+    },
+    {
+      id: 'eng3', subject: 'إنجليزي', title: 'اللغة الإنجليزية — الصف الثالث الثانوي',
+      teacher: 'أ. هبة كمال', tid: 'heba', stage: 'ثالثة ثانوي',
+      rating: 4.7, votes: 221, lessons: 20, hours: 10, level: 'متوسط',
+      price: 800, old: 980, enrolled: false, progress: 0, art: 'lang',
+      about: 'قواعد وقطع فهم ومفردات وكتابة على نمط امتحان الثانوية العامة.',
+      chapters: [
+        { title: 'Grammar', lessons: [
+          { n: 1, title: 'Tenses', dur: '19:20', done: false },
+          { n: 2, title: 'Reported speech', dur: '22:15', done: false }
+        ]},
+        { title: 'Reading', lessons: [
+          { n: 3, title: 'Comprehension strategies', dur: '18:40', done: false },
+          { n: 4, title: 'Vocabulary in context', dur: '20:05', done: false }
+        ]}
+      ]
+    },
+    {
+      id: 'chem2', subject: 'كيمياء', title: 'الكيمياء — الصف الثاني الثانوي',
+      teacher: 'د. منى السيد', tid: 'mona', stage: 'ثانية ثانوي',
+      rating: 4.6, votes: 143, lessons: 16, hours: 8, level: 'متوسط',
+      price: 700, old: 900, enrolled: false, progress: 0, art: 'cell',
+      about: 'الكيمياء العضوية والتحليلية للصف الثاني الثانوي بشرح مبسط وتجارب على الفيديو.',
+      chapters: [
+        { title: 'الكيمياء العضوية', lessons: [
+          { n: 1, title: 'الهيدروكربونات', dur: '23:10', done: false },
+          { n: 2, title: 'الكحولات والأحماض', dur: '25:35', done: false }
+        ]},
+        { title: 'التحليلية', lessons: [
+          { n: 3, title: 'الكشف عن الأنيونات', dur: '20:50', done: false },
+          { n: 4, title: 'تجارب عملية', dur: '24:00', done: false }
+        ]}
+      ]
     }
   ],
 
@@ -188,7 +239,17 @@ const DB = {
     { id: 'all', title: 'الباقة الشاملة', sub: 'كل كورسات الثانوية العامة', price: 3400, old: 4200, save: 800, courses: 7, hours: 70, featured: false, rating: '4.7',
       items: ['كل الكورسات على المنصة', 'متجر المذكرات بخصم 30٪', 'متابعة أسبوعية من المدرسين', 'أولوية في الدعم'] },
     { id: 'py', title: 'باقة البرمجة', sub: 'Python من الصفر للاحتراف', price: 1200, old: 1400, save: 200, courses: 1, hours: 16, featured: false, rating: '4.9',
-      items: ['الكورس كامل', 'مشروعين عمليين', 'شهادة إتمام', 'تحديثات مجانية'] }
+      items: ['الكورس كامل', 'مشروعين عمليين', 'شهادة إتمام', 'تحديثات مجانية'] },
+    { id: 'math', title: 'باقة الرياضيات', sub: 'رياضة بحتة + تطبيقية', price: 1800, old: 2200, save: 400, courses: 2, hours: 28, featured: false, rating: '4.8',
+      items: ['الكورسين كاملين', 'بنك مسائل محلولة', 'مراجعة ليلة الامتحان', 'ملخصات PDF'] },
+    { id: 'ar', title: 'باقة اللغة العربية', sub: 'نحو + بلاغة + أدب', price: 950, old: 1200, save: 250, courses: 1, hours: 14, featured: false, rating: '4.6',
+      items: ['الكورس كامل', 'تدريبات على نمط الامتحان', 'تصحيح تعبيرات', 'شهادة إتمام'] },
+    { id: 'pro', title: 'باقة البرمجة المتقدمة', sub: 'Python + مشاريع عملية', price: 1600, old: 1950, save: 350, courses: 2, hours: 24, featured: false, rating: '4.9',
+      items: ['كورسين برمجة', 'ثلاث مشاريع عملية', 'مراجعة كود من مهندس', 'شهادة معتمدة'] },
+    { id: 'rev', title: 'باقة المراجعة النهائية', sub: 'مراجعات كل المواد قبل الامتحان', price: 750, old: 950, save: 200, courses: 5, hours: 20, featured: false, rating: '4.7',
+      items: ['مراجعة كل مادة', 'امتحانات سابقة بالحل', 'بث مباشر للأسئلة', 'ملخص نهائي'] },
+    { id: 'g1', title: 'باقة أولى ثانوي', sub: 'تأسيس لكل المواد', price: 1400, old: 1750, save: 350, courses: 4, hours: 30, featured: false, rating: '4.5',
+      items: ['أربع كورسات تأسيس', 'متابعة شهرية', 'واجبات مصححة', 'دعم فني'] }
   ],
 
   notifications: [

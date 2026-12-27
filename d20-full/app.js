@@ -8,6 +8,7 @@ const S = {
   signup: { step: 1, stage: null, school: null, track: null },
   savedTab: 'files',
   myTab: 'all',
+  exSearch: '', exSort: '', exTeacher: '', exYear: '', exOpen: false,
   prefs: { notif: true, wifi: false, live: true },
   msgs: null,
   typing: false,
@@ -296,6 +297,10 @@ const ACT = {
   role(v){ S.role = v; save(); render(); },
   savedTab(v){ S.savedTab = v; render(); },
   myTab(v){ S.myTab = v; render(); },
+  exSort(v){ S.exSort = (S.exSort === v ? '' : v); render(); },
+  exTeacher(v){ S.exTeacher = (S.exTeacher === v ? '' : v); render(); },
+  exYear(v){ S.exYear = (S.exYear === v ? '' : v); render(); },
+  exOpen(){ S.exOpen = !S.exOpen; render(); },
   setTab(v){ S.lessonTab = v; render(); },
 
   /* إنشاء حساب */
@@ -537,6 +542,11 @@ document.addEventListener('input', function(e){
     S.search = el.value;
     const list = document.getElementById('course-list');
     if(list && typeof V !== 'undefined' && V.courseList) list.innerHTML = V.courseList();
+  }
+  if(el.hasAttribute('data-exsearch')){
+    S.exSearch = el.value;
+    const box = document.getElementById('ex-list');
+    if(box && typeof V !== 'undefined' && V.exList) box.innerHTML = V.exList();
   }
 });
 

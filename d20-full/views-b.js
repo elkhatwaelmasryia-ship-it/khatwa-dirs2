@@ -134,23 +134,60 @@ V.packages = function(){
 };
 
 /* ---------- المدرسين ---------- */
-V.teachers = function(){
-  const mine = DB.courses.filter(c => isEnrolled(c));
-  const rest = DB.courses.filter(c => !isEnrolled(c));
-  return '<div class="screen tight">' +
-    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة') +
-    '<div class="hub-sec">' +
+V.exList = function(){
+  const q = (S.exSearch || '').trim();
+  const tid = S.exTeacher || '', yr = S.exYear || '', srt = S.exSort || '';
+  let pool = DB.courses.slice();
+  if(q) pool = pool.filter(c => (c.title + ' ' + c.teacher + ' ' + c.subject + ' ' + c.stage).indexOf(q) >= 0);
+  if(tid) pool = pool.filter(c => c.tid === tid);
+  if(yr) pool = pool.filter(c => c.stage === yr);
+  if(srt === 'asc') pool.sort((a, b) => a.price - b.price);
+  else if(srt === 'desc') pool.sort((a, b) => b.price - a.price);
+  const mine = pool.filter(c => isEnrolled(c));
+  const rest = pool.filter(c => !isEnrolled(c));
+  const none = '<div class="card press center" style="padding:22px"><p class="small muted" style="margin:0">مفيش نتايج مطابقة. جرّب كلمة تانية أو شيل الفلتر.</p></div>';
+  return '<div class="hub-sec">' +
       '<div class="sec-head"><h2><img class="sic" src="ic-gift.png" alt="">العروض والباقات</h2></div>' +
       '<div class="grid2 hub-grid">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
     '</div>' +
     '<div class="hub-sec">' +
       '<div class="sec-head"><h2>كورسات المنصة</h2><span class="tiny">' + rest.length + ' كورس</span></div>' +
-      '<div class="grid2 hub-grid">' + rest.map(myCard).join('') + '</div>' +
+      (rest.length ? '<div class="grid2 hub-grid">' + rest.map(myCard).join('') + '</div>' : none) +
     '</div>' +
     '<div class="hub-sec">' +
       '<div class="sec-head"><h2>كورساتك المشترك فيها</h2><span class="tiny">' + mine.length + ' كورس</span></div>' +
-      '<div class="grid2 hub-grid">' + mine.map(mineCard).join('') + '</div>' +
+      (mine.length ? '<div class="grid2 hub-grid">' + mine.map(mineCard).join('') + '</div>' : none) +
+    '</div>';
+};
+
+V.teachers = function(){
+  const years = [];
+  DB.courses.forEach(c => { if(years.indexOf(c.stage) < 0) years.push(c.stage); });
+  const chip = (act, v, label, on) => '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + v + '">' + label + '</button>';
+  const panel = S.exOpen
+    ? '<div class="exf">' +
+        '<div class="exf-row"><span class="exf-lbl">الترتيب</span><div class="exf-chips">' +
+          chip('exSort', 'desc', 'السعر: الأعلى أولاً', S.exSort === 'desc') +
+          chip('exSort', 'asc', 'السعر: الأقل أولاً', S.exSort === 'asc') +
+        '</div></div>' +
+        '<div class="exf-row"><span class="exf-lbl">المدرس</span><div class="exf-chips">' +
+          DB.teachers.map(t => chip('exTeacher', t.id, t.name.replace('د. ', '').replace('م. ', '').replace('أ. ', ''), S.exTeacher === t.id)).join('') +
+        '</div></div>' +
+        '<div class="exf-row"><span class="exf-lbl">السنة الدراسية</span><div class="exf-chips">' +
+          years.map(y => chip('exYear', y, y, S.exYear === y)).join('') +
+        '</div></div>' +
+      '</div>'
+    : '';
+  return '<div class="screen tight">' +
+    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة') +
+    '<div class="exbar">' +
+      '<div class="search">' + icon('search', 17) +
+        '<input type="search" placeholder="ابحث باسم مدرس أو كورس" data-exsearch value="' + (S.exSearch || '') + '" aria-label="بحث">' +
+      '</div>' +
+      '<button class="exf-btn' + (S.exOpen ? ' on' : '') + '" data-act="exOpen">' + icon('filter', 15) + '<span>فلترة</span></button>' +
     '</div>' +
+    panel +
+    '<div id="ex-list">' + V.exList() + '</div>' +
   '</div>';
 };
 

@@ -1345,3 +1345,23 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .hub-grid{gap:11px}
 .hub-grid .pcard,.hub-grid .scard{width:auto;margin-bottom:0}
 .hub-grid .scard-btns{flex-direction:column;gap:6px}
+
+/* استكشف — بحث وفلترة */
+.exbar{display:flex;gap:9px;align-items:center;margin-bottom:12px}
+.exbar .search{flex:1;margin:0}
+.exf-btn{display:inline-flex;align-items:center;gap:5px;height:42px;padding:0 13px;border-radius:14px;border:0;background:var(--grad);box-shadow:var(--out-sm);color:var(--ink);font-size:11.6px;font-weight:700}
+.exf-btn.on{background:linear-gradient(160deg,#2E7BE8,#0B3F8E);color:#f2f7fc;box-shadow:0 8px 16px -10px rgba(12,70,166,.7)}
+.exf{background:var(--grad);box-shadow:var(--out-sm);border-radius:18px;padding:13px 13px 6px;margin-bottom:14px}
+.exf-row{display:flex;flex-direction:column;gap:7px;margin-bottom:11px}
+.exf-lbl{font-size:10.4px;font-weight:700;color:var(--ink-3)}
+.exf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.exf-chips .chip{height:29px;font-size:10.6px}
+
+/* كروت الشبكة: ارتفاع متساوي وزر ملزوق تحت */
+.grid2{align-items:stretch}
+.grid2 .pcard{display:flex;flex-direction:column;height:100%}
+.grid2 .pcard .pcard-body{flex:1 1 auto}
+.grid2 .pcard .pcard-cta{margin-top:auto}
+.exbar .search{min-width:0;overflow:hidden}
+.exbar .search input{min-width:0;width:100%}
+.exf-chips .chip{max-width:100%}
