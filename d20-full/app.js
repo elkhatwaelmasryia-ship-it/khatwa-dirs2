@@ -78,7 +78,7 @@ const HDR = {
 
 const TABS = [
   { r: 'home', label: 'الرئيسية', i: 'home' },
-  { r: 'mycourses', label: 'كورساتي', i: 'book3d' },
+  { r: 'mycourses', label: 'كورساتي', i: 'book' },
   { r: 'packages', label: 'الباقات', i: 'layers' },
   { r: 'teachers', label: 'المدرسين', i: 'users' },
   { r: 'account', label: 'حسابي', i: 'user' }
