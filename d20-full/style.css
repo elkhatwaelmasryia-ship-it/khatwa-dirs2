@@ -1133,16 +1133,16 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .rc8-name{font-size:11px;font-weight:600;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
 
 /* 9 — صورة خلفية */
-.rc9{display:block;width:100%;height:76px;text-align:start;border-radius:16px;position:relative;overflow:hidden;background:linear-gradient(150deg,#1d4d85 0%,#0e3468 58%,#061f3f 100%);box-shadow:0 2px 6px rgba(6,28,60,.18),0 8px 18px rgba(6,28,60,.16)}
-.rc9-bg{position:absolute;inset:0;display:grid;place-items:center}
+.rc9{display:block;width:100%;height:76px;text-align:start;border-radius:16px;position:relative;overflow:visible;background:linear-gradient(150deg,#1d4d85 0%,#0e3468 58%,#061f3f 100%);box-shadow:0 2px 6px rgba(6,28,60,.18),0 8px 18px rgba(6,28,60,.16)}
+.rc9-bg{position:absolute;inset:0;display:grid;place-items:center;border-radius:16px;overflow:hidden}
 .rc9-bg .art{width:46%;height:auto;opacity:.5;color:#cfe2f7}
-.rc9-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,25,50,.5) 0%,rgba(6,25,50,.78) 100%)}
-.rc9-row{position:relative;z-index:2;display:flex;align-items:center;gap:10px;height:100%;padding:0 14px 4px}
+.rc9-veil{position:absolute;inset:0;border-radius:16px;background:linear-gradient(180deg,rgba(6,25,50,.5) 0%,rgba(6,25,50,.78) 100%)}
+.rc9-row{position:relative;z-index:2;display:flex;align-items:center;gap:10px;height:100%;padding:0 14px 10px}
 .rc9-txt{flex:1;min-width:0}
 .rc9-title{display:block;font-size:13px;font-weight:700;letter-spacing:-.25px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc9-meta{display:block;font-size:9.3px;font-weight:600;color:rgba(233,242,252,.72);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rc9-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
-.rc9-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.18);z-index:2}
+.rc9-bar{position:absolute;left:14px;right:14px;bottom:9px;height:3px;border-radius:2px;overflow:hidden;background:rgba(255,255,255,.22);z-index:3}
 .rc9-bar>i{display:block;height:100%;background:rgba(255,255,255,.92)}
 
 /* 10 — شريط علوي رفيع */
