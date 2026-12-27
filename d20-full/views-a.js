@@ -497,10 +497,6 @@ V.home = function(){
 
     resumeSection() +
 
-    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
-      '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
-    ) +
-
 
     secWrap('packages', 'العروض والباقات<span class="emj-slot"></span>', '<button data-go="packages">كل الباقات</button>',
       '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
@@ -510,6 +506,10 @@ V.home = function(){
       ? secWrap('live', '<img class="sic" src="ic-live.png" alt="">محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
+
+    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
+      '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
+    ) +
 
     secWrap('teachers', '<img class="sic" src="ic-medal.png" alt="">مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">كل المدرسين</button>',
       '<div class="grid4">' +

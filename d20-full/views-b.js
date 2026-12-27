@@ -136,20 +136,8 @@ V.packages = function(){
 /* ---------- المدرسين ---------- */
 V.teachers = function(){
   return '<div class="screen tight">' +
-    '<div class="sheet-top"><button class="icon-btn" data-go="home" aria-label="إغلاق">' + icon('close', 18) + '</button></div>' +
-    pageHead('ic-medal.png', 'استكشف', 'كل حاجة على المنصة في مكان واحد') +
-    '<div class="hub-sec">' +
-      '<div class="sec-head"><h2>الكورسات</h2><button data-go="courses">الكل</button></div>' +
-      '<div class="grid2 hub-grid">' + DB.courses.slice(0, 6).map(myCard).join('') + '</div>' +
-    '</div>' +
-    '<div class="hub-sec">' +
-      '<div class="sec-head"><h2>العروض والباقات</h2></div>' +
-      '<div class="grid2 hub-grid">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
-    '</div>' +
-    '<div class="hub-sec">' +
-      '<div class="sec-head"><h2>المتجر</h2></div>' +
-      '<div class="grid2 hub-grid">' + DB.store.map(storeCard).join('') + '</div>' +
-    '</div>' +
+    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس على المنصة') +
+    '<div class="grid2 hub-grid">' + DB.courses.map(myCard).join('') + '</div>' +
   '</div>';
 };
 
