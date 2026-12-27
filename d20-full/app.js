@@ -19,6 +19,7 @@ const S = {
   resumeHidden: false,
   secClosed: {},
   savedItems: ['chem3','bio3','py','ar3'],
+  fs: 1, rad: 1, hue: 212,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
           stage: 'g3', school: 'lang', track: 'sci' }
@@ -45,6 +46,9 @@ function load(){
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
       if(d.acct) S.acct = Object.assign(S.acct, d.acct);
+      if(d.fs) S.fs = d.fs;
+      if(d.rad) S.rad = d.rad;
+      if(typeof d.hue === 'number') S.hue = d.hue;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
     }
@@ -56,7 +60,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue
     }));
   }catch(e){}
 }
@@ -141,10 +145,41 @@ function renderTabbar(name){
 
 /* ---------- Render ---------- */
 let lastScroll = 0;
+
+/* ---------- الهوية القابلة للتخصيص: حجم النص، لون المنصة، الحواف ---------- */
+function hslToRgb(h, s, l){
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if(h < 60){ r = c; g = x; } else if(h < 120){ r = x; g = c; }
+  else if(h < 180){ g = c; b = x; } else if(h < 240){ g = x; b = c; }
+  else if(h < 300){ r = x; b = c; } else { r = c; b = x; }
+  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+function hx(h, s, l){ return 'hsl(' + h + ' ' + s + '% ' + l + '%)'; }
+function applyLook(){
+  const r = document.documentElement;
+  const dark = S.theme === 'dark';
+  const h = S.hue;
+  r.style.setProperty('--fs', String(S.fs));
+  r.style.setProperty('--rad', String(S.rad));
+  r.style.setProperty('--accent', dark ? hx(h, 74, 70) : hx(h, 82, 33));
+  r.style.setProperty('--accent-soft', dark ? hx(h, 80, 82) : hx(h, 60, 46));
+  r.style.setProperty('--accent-ink', dark ? hx(h, 86, 82) : hx(h, 88, 25));
+  r.style.setProperty('--grad-accent',
+    'linear-gradient(160deg,' + hx(h, 64, 62) + ' 0%,' + hx(h, 70, 44) + ' 36%,' + hx(h, 82, 33) + ' 70%,' + hx(h, 86, 23) + ' 100%)');
+  r.style.setProperty('--grad-hero',
+    'linear-gradient(158deg,' + hx(h, 56, 26) + ' 0%,' + hx(h, 62, 18) + ' 48%,' + hx(h, 70, 11) + ' 100%)');
+  const rgb = hslToRgb(h, dark ? 74 : 82, dark ? 70 : 33);
+  r.style.setProperty('--accent-rgb', rgb.join(','));
+  r.style.setProperty('--logo-rot', String(h - 212));
+}
+
 function render(){
   const { name, args } = parseRoute();
   const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
   S.route = route; S.args = args;
+  applyLook();
   let view = (typeof V !== 'undefined' && V[route]) ? V[route](args) : '<div class="screen"><p>الصفحة غير موجودة</p></div>';
   renderHeader(route);
   renderTabbar(route);
@@ -400,6 +435,22 @@ const ACT = {
     const kind = String(v).slice(0, i), id = String(v).slice(i + 1);
     S.acct[kind] = id;
     save(); closeSheet(); render(); toast('تم التحديث');
+  },
+  /* ---- المظهر: حجم النص، اللون، الحواف ---- */
+  setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); render(); },
+  setRad(v){ S.rad = v === 'sharp' ? 0.18 : v === 'round' ? 1.55 : 1; save(); applyLook(); render(); },
+  setHue(v){
+    S.hue = parseInt(v, 10) || 0;
+    save(); applyLook(); render();
+    if(document.getElementById('sheet') && document.getElementById('sheet').className.indexOf('open') >= 0) ACT.colorSheet();
+  },
+  colorSheet(){
+    const HUES = [];
+    for(let i = 0; i < 360; i += 12) HUES.push(i);
+    openSheet('<h3>لون المنصة</h3><p class="tiny" style="margin:0 0 12px">اختار أي لون، وكل حاجة في المنصة هتتحوّل له.</p>' +
+      '<div class="sw-grid">' + HUES.map(h =>
+        '<button class="sw' + (Math.abs(S.hue - h) < 6 ? ' on' : '') + '" style="--sw:' + hx(h, 78, 46) + '" data-act="setHue" data-v="' + h + '" aria-label="لون"></button>'
+      ).join('') + '</div>');
   },
   themeSheet(){
     const cur = S.theme;

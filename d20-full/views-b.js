@@ -453,21 +453,38 @@ V.wallet = function(){
 
 /* ---------- المظهر ---------- */
 V.appearance = function(){
-  const cur = S.theme;
-  const OPTS = [
-    ['light', 'فاتح', 'أسطح بيضاء ومريحة في النهار', 'sun'],
-    ['dark', 'داكن', 'أسطح غامقة مريحة للعين بالليل', 'moon']
-  ];
+  const opt = (act, val, t, sub, on, ic) =>
+    '<button class="opt-row' + (on ? ' on' : '') + '" data-act="' + act + '" data-v="' + val + '">' +
+      (ic ? '<span class="row-ic">' + icon(ic, 16) + '</span>' : '') +
+      '<span class="grow"><b>' + t + '</b>' + (sub ? '<span class="tiny">' + sub + '</span>' : '') + '</span>' +
+      (on ? '<span class="opt-check">' + icon('check', 12) + '</span>' : '') +
+    '</button>';
+  const FSS = [['s', 'صغير', 'تشوف محتوى أكتر في الشاشة'], ['m', 'متوسط', 'المقاس المريح للأغلبية'], ['l', 'كبير', 'أوضح للقراية الطويلة']];
+  const RAD = [['sharp', 'حادة', 'زوايا مربعة وحديثة'], ['mid', 'متوسطة', 'الشكل الحالي'], ['round', 'مدورة جدًا', 'كروت ناعمة زي iOS']];
+  const HUES = [[212, 'أزرق الخطوة'], [190, 'سماوي'], [160, 'أخضر'], [120, 'زيتي'], [75, 'ليموني'], [45, 'ذهبي'], [25, 'برتقالي'], [5, 'أحمر'], [335, 'وردي'], [275, 'بنفسجي']];
   return '<div class="screen tight">' +
-    pageHead('ic-gear.png', 'المظهر', 'شكل المنصة اللي يريحك',
-      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>') +
-    OPTS.map(o =>
-      '<button class="opt-row' + (cur === o[0] ? ' on' : '') + '" data-act="setTheme" data-v="' + o[0] + '">' +
-        '<span class="row-ic">' + icon(o[3], 16) + '</span>' +
-        '<span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
-        (cur === o[0] ? '<span class="opt-check">' + icon('check', 12) + '</span>' : '') +
-      '</button>').join('') +
-    '<div class="soft-note" style="margin-top:6px">' + icon('moon', 15) + '<span>الوضع الداكن بيشتغل على كل صفحات المنصة، واختيارك بيتحفظ على حسابك.</span></div>' +
+    '<div class="phead">' +
+      '<span class="phead-txt"><b>المظهر</b><span>شكل المنصة اللي يريحك</span></span>' +
+      '<span class="phead-ic">' + icon('moon', 20) + '</span>' +
+      '<span class="phead-act"><button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button></span>' +
+    '</div>' +
+    '<div class="app-sec-t">الوضع</div>' +
+    '<div class="set-card">' +
+      opt('setTheme2', 'light', 'فاتح', 'أسطح بيضاء ومريحة في النهار', S.theme === 'light', 'sun') +
+      opt('setTheme2', 'dark', 'داكن', 'أسطح غامقة مريحة للعين بالليل', S.theme === 'dark', 'moon') +
+    '</div>' +
+    '<div class="app-sec-t">حجم النص</div>' +
+    '<div class="set-card">' + FSS.map(f => opt('setFs', f[0], f[1], f[2], (S.fs === 1 && f[0] === 'm') || (S.fs < 1 && f[0] === 's') || (S.fs > 1 && f[0] === 'l'))).join('') + '</div>' +
+    '<div class="app-sec-t">لون المنصة</div>' +
+    '<div class="set-card" style="padding:14px">' +
+      '<div class="sw-row">' +
+        HUES.map(h => '<button class="sw' + (S.hue === h[0] ? ' on' : '') + '" style="--sw:' + hx(h[0], 78, 46) + '" data-act="setHue" data-v="' + h[0] + '" aria-label="' + h[1] + '"></button>').join('') +
+        '<button class="sw sw-more" data-act="colorSheet" aria-label="كل الألوان">···</button>' +
+      '</div>' +
+      '<p class="tiny" style="margin:10px 0 0">اللون بيتغيّر في كل حاجة: الأزرار، اللينكات، الأيقونات، التوهجات، واللوجو.</p>' +
+    '</div>' +
+    '<div class="app-sec-t">الحواف</div>' +
+    '<div class="set-card">' + RAD.map(r => opt('setRad', r[0], r[1], r[2], (S.rad === 1 && r[0] === 'mid') || (S.rad < 1 && r[0] === 'sharp') || (S.rad > 1 && r[0] === 'round'))).join('') + '</div>' +
   '</div>';
 };
 
