@@ -160,14 +160,12 @@ function pageHead(ic, title, sub, action){
 function mineCard(c){
   return pcard({
     art: c.art,
-    pill: c.subject,
-    tag: 'كورسك',
     title: c.title.split('—')[0].trim(),
-    sub: c.teacher + ' · ' + c.lessons + ' درس',
+    sub: c.teacher + vbadge(9),
     priceHtml: '<button class="pcard-link" data-go="course/' + c.id + '">تفاصيل</button>',
-    cta: 'مشترك',
+    cta: 'الدخول إلى الكورس',
     ctaClass: 'is-sub',
-    ctaDisabled: true,
+    ctaGo: 'course/' + c.id,
     go: 'course/' + c.id,
     save: 'course:' + c.id
   });

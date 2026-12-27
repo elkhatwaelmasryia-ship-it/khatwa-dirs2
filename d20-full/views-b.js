@@ -135,9 +135,22 @@ V.packages = function(){
 
 /* ---------- المدرسين ---------- */
 V.teachers = function(){
+  const mine = DB.courses.filter(c => isEnrolled(c));
+  const rest = DB.courses.filter(c => !isEnrolled(c));
   return '<div class="screen tight">' +
-    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس على المنصة') +
-    '<div class="grid2 hub-grid">' + DB.courses.map(myCard).join('') + '</div>' +
+    pageHead('ic-medal.png', 'استكشف', DB.courses.length + ' كورس و' + DB.packages.length + ' باقات على المنصة') +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2><img class="sic" src="ic-gift.png" alt="">العروض والباقات</h2></div>' +
+      '<div class="grid2 hub-grid">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
+    '</div>' +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2>كورسات المنصة</h2><span class="tiny">' + rest.length + ' كورس</span></div>' +
+      '<div class="grid2 hub-grid">' + rest.map(myCard).join('') + '</div>' +
+    '</div>' +
+    '<div class="hub-sec">' +
+      '<div class="sec-head"><h2>كورساتك المشترك فيها</h2><span class="tiny">' + mine.length + ' كورس</span></div>' +
+      '<div class="grid2 hub-grid">' + mine.map(mineCard).join('') + '</div>' +
+    '</div>' +
   '</div>';
 };
 
