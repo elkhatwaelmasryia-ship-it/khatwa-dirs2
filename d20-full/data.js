@@ -70,7 +70,7 @@ const DB = {
       id: 'chem3', subject: 'كيمياء', title: 'الكيمياء — الصف الثالث الثانوي',
       teacher: 'د. منى السيد', tid: 'mona', stage: 'ثالثة ثانوي',
       rating: 4.8, votes: 268, lessons: 22, hours: 11, level: 'متقدم',
-      price: 800, old: 950, enrolled: false, progress: 0, art: 'hex',
+      price: 800, old: 950, enrolled: true, progress: 34, art: 'hex',
       about: 'الكيمياء العضوية وغير العضوية على منهج الوزارة، مع تجارب مشروحة بالفيديو ومراجعات نهائية وبنك أسئلة على كل باب.',
       chapters: [
         { title: 'الكيمياء العضوية', lessons: [
@@ -88,7 +88,7 @@ const DB = {
       id: 'bio3', subject: 'أحياء', title: 'الأحياء — الصف الثالث الثانوي',
       teacher: 'د. شريف صبحي', tid: 'sherif', stage: 'ثالثة ثانوي',
       rating: 4.9, votes: 401, lessons: 26, hours: 14, level: 'متقدم',
-      price: 900, old: 1100, enrolled: false, progress: 0, art: 'cell',
+      price: 900, old: 1100, enrolled: true, progress: 12, art: 'cell',
       about: 'منهج الأحياء كامل: التغذية، النقل، الإخراج، التكاثر، الوراثة، مع رسومات توضيحية ومراجعات على كل فصل وأسئلة النظام الجديد.',
       chapters: [
         { title: 'التغذية والنقل', lessons: [
@@ -141,7 +141,7 @@ const DB = {
       id: 'phys2', subject: 'فيزياء', title: 'الفيزياء — الصف الثاني الثانوي',
       teacher: 'د. أحمد الشريف', tid: 'ahmed', stage: 'ثانية ثانوي',
       rating: 4.8, votes: 197, lessons: 20, hours: 10, level: 'متوسط',
-      price: 700, old: 850, enrolled: false, progress: 0, art: 'wave',
+      price: 700, old: 850, enrolled: true, progress: 100, art: 'wave',
       about: 'أساسيات الفيزياء للصف الثاني الثانوي: الحركة في خط مستقيم، قوانين نيوتن، الشغل والطاقة، والموجات.',
       chapters: [
         { title: 'الحركة في خط مستقيم', lessons: [

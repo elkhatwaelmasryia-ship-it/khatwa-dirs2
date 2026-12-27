@@ -78,7 +78,7 @@ const HDR = {
 
 const TABS = [
   { r: 'home', label: 'الرئيسية', i: 'home' },
-  { r: 'mycourses', label: 'كورساتي', i: 'book' },
+  { r: 'mycourses', label: 'كورساتي', i: 'book3d' },
   { r: 'packages', label: 'الباقات', i: 'layers' },
   { r: 'teachers', label: 'المدرسين', i: 'users' },
   { r: 'account', label: 'حسابي', i: 'user' }
@@ -198,7 +198,7 @@ function paySheet(opts, keepPromo){
     '<div class="pay-list">' +
       DB.pays.map((m, i) =>
         '<button class="pay-opt' + (S.payMethod === i ? ' on' : '') + '" data-act="pickPay" data-v="' + i + '">' +
-          '<span class="mark">' + payMark(m.mark) + '</span>' +
+          '<span class="mark m-' + m.mark + '">' + payMark(m.mark) + '</span>' +
           '<span class="grow"><b class="pay-lbl">' + m.label + '</b><span class="pay-hint">' + m.hint + '</span></span>' +
           '<span class="pay-radio">' + icon('check', 12) + '</span>' +
         '</button>'

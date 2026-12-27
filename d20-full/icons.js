@@ -52,9 +52,25 @@ const ICONS = {
   mail:'<rect x="3.5" y="5.5" width="17" height="13" rx="3"/><path d="m4.5 8 7.5 5 7.5-5"/>',
   history:'<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4.5V8h3.5"/><path d="M12 8.5V12l3 1.8"/>'
 };
+function book3dIcon(s){
+  return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" aria-hidden="true">'+
+    '<defs>'+
+      '<linearGradient id="bkG" x1="4" y1="4" x2="19" y2="21" gradientUnits="userSpaceOnUse">'+
+        '<stop offset="0" stop-color="#6FB2FF"/><stop offset=".5" stop-color="#2170E4"/><stop offset="1" stop-color="#0A3E96"/></linearGradient>'+
+      '<linearGradient id="bkS" x1="18" y1="4" x2="22" y2="21" gradientUnits="userSpaceOnUse">'+
+        '<stop offset="0" stop-color="#3D8BF5"/><stop offset="1" stop-color="#072F73"/></linearGradient>'+
+    '</defs>'+
+    '<rect x="3.1" y="4.3" width="17.8" height="15.4" rx="2.4" fill="#DCE9FA"/>'+
+    '<rect x="3.1" y="4.3" width="15.3" height="15.4" rx="2.4" fill="url(#bkG)"/>'+
+    '<path d="M9.2 10h6.2M9.2 13h6.2M9.2 16h3.8" stroke="#FFFFFF" stroke-opacity=".72" stroke-width="1.5" stroke-linecap="round"/>'+
+    '<rect x="17.1" y="4.3" width="3.8" height="15.4" rx="1.6" fill="url(#bkS)"/>'+
+    '<path d="M12.2 4.3h3.4v5.2l-1.7-1.5-1.7 1.5z" fill="#FFFFFF" fill-opacity=".92"/>'+
+  '</svg>';
+}
 function icon(name, size){
-  const p = ICONS[name] || ICONS.question;
   const s = size || 20;
+  if(name === 'book3d') return book3dIcon(s);
+  const p = ICONS[name] || ICONS.question;
   return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
 }
 function solid(name, size){

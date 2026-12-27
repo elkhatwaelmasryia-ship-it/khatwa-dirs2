@@ -467,11 +467,17 @@ V.home = function(){
         (((S.cartItems || []).length + (S.reserved || []).length) ? '<i class="cart-badge">' + ((S.cartItems || []).length + (S.reserved || []).length) + '</i>' : '') +
       '</button>' +
       '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
+      '<button class="icon-btn" data-go="courses" aria-label="بحث">' + icon('search', 18) + '</button>' +
     '</div>' +
     '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
     '<p class="pitch">كمّل خطوتك <span class="grad-word">النهاردة</span>.</p>' +
 
     resumeSection() +
+
+    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
+      '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
+    ) +
+
 
     secWrap('packages', 'العروض والباقات<span class="emj-slot"></span>', '<button data-go="packages">كل الباقات</button>',
       '<div class="hscroll">' + [feat].concat(others.slice(0, 1)).map(p => pkgCard(p)).join('') + '</div>', false
@@ -481,10 +487,6 @@ V.home = function(){
       ? secWrap('live', 'محاضرين لايف دلوقتي<span class="emj-slot"></span>', '<button data-go="courses">كل البثوث</button>',
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
-
-    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
-      '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
-    ) +
 
     secWrap('teachers', 'مدرسين المنصة<span class="emj-slot"></span>', '<button data-go="teachers">الكل</button>',
       '<div class="grid4">' +
@@ -528,20 +530,20 @@ V.home = function(){
 /* ---------- كورساتي ---------- */
 V.mycourses = function(){
   const mine = DB.courses.filter(c => isEnrolled(c));
-  const rest = DB.courses.filter(c => !isEnrolled(c));
-  const tab = S.myTab || 'all';
-  const list = tab === 'all' ? mine.concat(rest.slice(0, 3)) : tab === 'active' ? mine : [];
+  const tab = S.myTab === 'done' ? 'done' : 'all';
+  const doneList = mine.filter(c => courseProgress(c) >= 100 || (c.progress || 0) >= 100);
+  const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
     '<div class="sec-head" style="margin-bottom:12px"><h2>' + '<span class="emj">' + EMJ.books + '</span>' + ' كورساتي</h2>' +
       '<button data-go="courses">اكتشف كورسات</button></div>' +
     '<div class="seg" style="margin-bottom:14px">' +
-      [['all', 'الكل'], ['active', 'الجاري'], ['done', 'المكتمل']].map(t =>
+      [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
       ).join('') +
     '</div>' +
-    (list.length ? list.map(myCard).join('')
-      : '<div class="card press center" style="padding:24px"><p class="small muted" style="margin:0">مفيش كورسات في القسم ده لسه.</p></div>') +
+    (list.length ? '<div class="grid2 mine-grid">' + list.map(myCard).join('') + '</div>'
+      : '<div class="card press center" style="padding:24px"><p class="small muted" style="margin:0">مفيش كورس مكتمل لسه — كمّل دروسك وهتلاقيه هنا.</p></div>') +
     '<div class="soft-note">' + icon('clock', 15) +
       '<span>تقدّمك بيتحفظ تلقائي في كل درس، وتقدر تكمّل من أي جهاز بنفس الحساب.</span></div>' +
   '</div>';
