@@ -1,0 +1,68 @@
+/* ============================================================
+   نسخة مقارنة الخطوط — الهيدر بس (d20-fonts, b=20261227a)
+   التخطيط والألوان والجراديينت زي ما هم — الخط والوزن والمسافات بس
+   كل خط متظبط لوحده على إحساس صورة الـreference:
+   نفس الارتفاع البصري للسطر الكبير + مسافات مضغوطة
+   ============================================================ */
+
+/* Noto Sans Arabic — نفس ضبط النسخة اللايف (المرشح الأول في yofont) */
+:root[data-hf="noto"]{
+  --hf-fam:'Noto Sans Arabic',sans-serif;
+  --hf-n-w:700; --hf-n-s:18px;    --hf-n-ls:-0.5px;
+  --hf-s-w:500; --hf-s-s:11.5px;  --hf-s-ls:-0.2px;
+  --hf-h-w:700; --hf-h-s:26px;    --hf-h-ls:-0.5px;
+  --hf-p-w:700; --hf-p-s:31px;    --hf-p-ls:-0.8px;
+}
+
+/* Tajawal — أنعم وأخف، فمحتاج وزن 800 ومقاس أكبر شوية عشان يوصل تقل الـreference */
+:root[data-hf="tajawal"]{
+  --hf-fam:'Tajawal',sans-serif;
+  --hf-n-w:800; --hf-n-s:18.6px;  --hf-n-ls:-0.6px;
+  --hf-s-w:500; --hf-s-s:11.9px;  --hf-s-ls:-0.2px;
+  --hf-h-w:800; --hf-h-s:26.8px;  --hf-h-ls:-0.6px;
+  --hf-p-w:800; --hf-p-s:32px;    --hf-p-ls:-0.9px;
+}
+
+/* Cairo — حروف هندسية عريضة، فبيحتاج مقاس أصغر عشان الارتفاع البصري يساوي Noto */
+:root[data-hf="cairo"]{
+  --hf-fam:'Cairo',sans-serif;
+  --hf-n-w:700; --hf-n-s:17.7px;  --hf-n-ls:-0.7px;
+  --hf-s-w:500; --hf-s-s:11.3px;  --hf-s-ls:-0.3px;
+  --hf-h-w:700; --hf-h-s:25.5px;  --hf-h-ls:-0.7px;
+  --hf-p-w:700; --hf-p-s:29.5px;  --hf-p-ls:-1px;
+}
+
+/* IBM Plex Sans Arabic — أضيق وأطول، فمحتاج مقاس أكبر شوية ومسافات أوسع من الباقي */
+:root[data-hf="plex"]{
+  --hf-fam:'IBM Plex Sans Arabic',sans-serif;
+  --hf-n-w:700; --hf-n-s:18px;    --hf-n-ls:-0.3px;
+  --hf-s-w:500; --hf-s-s:11.6px;  --hf-s-ls:-0.1px;
+  --hf-h-w:700; --hf-h-s:26px;    --hf-h-ls:-0.3px;
+  --hf-p-w:700; --hf-p-s:30.2px;  --hf-p-ls:-0.5px;
+}
+
+:root[data-hf] .home-head,
+:root[data-hf] .brand-name,
+:root[data-hf] .brand-sub,
+:root[data-hf] .hello,
+:root[data-hf] .pitch{font-family:var(--hf-fam)}
+
+:root[data-hf] .brand-name{font-weight:var(--hf-n-w);font-size:var(--hf-n-s);letter-spacing:var(--hf-n-ls)}
+:root[data-hf] .brand-sub{font-weight:var(--hf-s-w);font-size:var(--hf-s-s);letter-spacing:var(--hf-s-ls)}
+:root[data-hf] .hello{font-weight:var(--hf-h-w);font-size:var(--hf-h-s);letter-spacing:var(--hf-h-ls)}
+:root[data-hf] .pitch{font-weight:var(--hf-p-w);font-size:var(--hf-p-s);letter-spacing:var(--hf-p-ls)}
+
+/* ---------- سويتشر الخطوط ---------- */
+.hfbar{
+  position:fixed; z-index:90; inset-inline-start:50%; transform:translateX(50%);
+  bottom:calc(88px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:4px;
+  padding:5px 6px; border-radius:14px;
+  background:rgba(15,26,42,.88); color:#fff;
+  box-shadow:0 8px 24px -8px rgba(8,20,40,.55);
+  font:600 11px/1 'Noto Sans Arabic',system-ui,sans-serif;
+}
+.hfbar button{padding:7px 9px;border-radius:9px;color:#cfdaea;font:inherit;white-space:nowrap}
+.hfbar button.on{background:#fff;color:#0e3468}
+.hfbar .hfbar-x{padding:7px 7px;color:#8fa3bd;font-size:13px}
+.hfbar[hidden]{display:none}
