@@ -482,7 +482,7 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .pay-opt .grow{flex:1}
 .pay-opt > svg{opacity:0;color:var(--accent);transition:opacity .2s}
 .pay-opt.on > svg{opacity:1}
-.sheet .sheet-close{position:absolute;top:10px;inset-inline-end:14px;width:32px;height:32px;border-radius:calc(11px * var(--rad));display:grid;place-items:center;background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-2);z-index:3}
+.sheet .sheet-close{position:absolute;top:10px;inset-inline-start:14px;width:32px;height:32px;border-radius:calc(11px * var(--rad));display:grid;place-items:center;background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-2);z-index:3}
 
 /* ---------- Toast ---------- */
 .toast{
