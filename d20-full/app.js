@@ -1,7 +1,7 @@
 /* المحرّك — التوجيه، الهيدر، البار السفلي، الشيتات، الأحداث */
 const S = {
   route: 'home', args: [], theme: 'light',
-  enrolled: { phys3: true }, done: {}, cart: 0, notes: {}, promo: 0, promoCode: '',
+  enrolled: { phys3: true }, done: {}, cart: 0, cartItems: [], reserved: [], notes: {}, promo: 0, promoCode: '',
   filter: 'الكل', sort: 'rating', view: 'list', search: '',
   quiz: { picked: null, submitted: false },
   role: 'student',
@@ -28,6 +28,8 @@ function load(){
       if(d.enrolled) S.enrolled = d.enrolled;
       if(d.done) S.done = d.done;
       if(d.cart) S.cart = d.cart;
+      if(d.cartItems) S.cartItems = d.cartItems;
+      if(d.reserved) S.reserved = d.reserved;
       if(d.notes) S.notes = d.notes;
       if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
       if(d.role) S.role = d.role;
@@ -41,6 +43,7 @@ function save(){
   try{
     localStorage.setItem('khatwa_d20_full', JSON.stringify({
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
+      cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed
     }));
@@ -55,6 +58,8 @@ const HDR = {
   home:     { title: 'الخطوة أكاديمي', sub: 'منصة تعليمية' },
   mycourses:{ title: 'كورساتي', sub: 'اللي مشترك فيه' },
   courses:  { title: 'الكورسات', sub: 'اختر مادتك وابدأ' },
+  cart:     { title: 'السلة', sub: 'اللي هتشتريه' },
+  reserved: { title: 'المحجوزات', sub: 'اللي حجزته' },
   course:   { title: 'تفاصيل الكورس', back: true },
   lesson:   { title: 'الدرس', back: true },
   quiz:     { title: 'كويز الدرس', back: true },
@@ -79,7 +84,7 @@ const TABS = [
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 
-const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','progress','notifications','store','saved','settings','support','assistant'];
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
 
 function parseRoute(){
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -105,7 +110,7 @@ function courseProgress(c){
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
 /* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
-const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','settings','support','assistant'];
+const NEED_BACK = ['course','lesson','quiz','teacher','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
 function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
@@ -202,6 +207,39 @@ function paySheet(opts, keepPromo){
     '<button class="btn primary block" style="margin-top:16px" data-act="' + opts.confirmAct + '" data-v="' + opts.id + '">ادفع ' + money(total) + '</button>' +
     '<p class="tiny center pay-secure">دفع آمن</p>'
   );
+}
+
+/* ---------- أنيميشن: المنتج بيطير للعربة ---------- */
+function flyToCart(cardEl, kind){
+  const target = document.querySelector('.home-head .icon-btn[data-act="openCart"]') ||
+                 document.querySelector('[data-act="openCart"]');
+  if(!cardEl || !target || !cardEl.animate){ render(); return; }
+  const from = cardEl.getBoundingClientRect();
+  const to = target.getBoundingClientRect();
+  const ghost = document.createElement('div');
+  ghost.className = 'fly-ghost';
+  const artEl = cardEl.querySelector('.scard-art');
+  ghost.innerHTML = artEl ? artEl.innerHTML : '';
+  ghost.style.left = from.left + 'px';
+  ghost.style.top = from.top + 'px';
+  ghost.style.width = Math.min(from.width, 110) + 'px';
+  ghost.style.height = Math.min(from.height, 140) + 'px';
+  document.body.appendChild(ghost);
+  const dx = (to.left + to.width / 2) - (from.left + Math.min(from.width, 110) / 2);
+  const dy = (to.top + to.height / 2) - (from.top + Math.min(from.height, 140) / 2);
+  cardEl.classList.add('scard-out');
+  const anim = ghost.animate([
+    { transform: 'translate(0,0) scale(1)', opacity: .95 },
+    { transform: 'translate(' + (dx * .55) + 'px,' + (dy * .35 - 60) + 'px) scale(.6)', opacity: .9, offset: .55 },
+    { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.12)', opacity: 0 }
+  ], { duration: 620, easing: 'cubic-bezier(.4,.1,.5,1)' });
+  target.classList.add('bump');
+  setTimeout(function(){
+    ghost.remove();
+    cardEl.classList.remove('scard-out');
+    target.classList.remove('bump');
+    render();
+  }, 640);
 }
 
 /* ---------- Actions ---------- */
@@ -353,14 +391,71 @@ const ACT = {
   },
 
   /* المتجر والحساب */
-  addCart(id){
-    const s = (DB.store || []).filter(x => x.id === id)[0];
-    S.cart += 1; save(); render();
-    toast(s ? 'تمت إضافة «' + s.title + '» للسلة' : 'تمت الإضافة للسلة');
+  openCart(){
+    openSheet('<h3>العربة</h3>' +
+      '<p class="small muted" style="margin:0 0 14px">اختار اللي تحبه</p>' +
+      '<button class="btn block cart-choice" data-go="cart">' + icon('cart', 18) + ' السلة (' + (S.cartItems || []).length + ')</button>' +
+      '<button class="btn block cart-choice" style="margin-top:10px" data-go="reserved">' + icon('bookmark', 18) + ' المحجوزات (' + (S.reserved || []).length + ')</button>');
   },
-  reserveItem(id){
-    const s = (DB.store || []).filter(x => x.id === id)[0];
-    toast(s ? 'تم حجز «' + s.title + '» — هنبلغك أول ما يجهز' : 'تم الحجز');
+  sizeCheck(v, el){
+    const parts = String(v || '').split('|');
+    const id = parts[0], mode = parts[1] || 'cart';
+    const it = (DB.store || []).filter(x => x.id === id)[0];
+    if(!it) return;
+    if(!it.sizes){ ACT.confirmAdd(id + '||' + mode, el); return; }
+    openSheet('<h3>اختر المقاس</h3>' +
+      '<p class="small muted" style="margin:0 0 12px">' + it.title + ' — المقاس مطلوب قبل ' + (mode === 'reserve' ? 'الحجز' : 'الشراء') + '</p>' +
+      '<div class="size-row">' + ['S','M','L'].map(z =>
+        '<button class="size-opt" data-act="confirmAdd" data-v="' + id + '|' + z + '|' + mode + '">' + z + '</button>'
+      ).join('') + '</div>');
+  },
+  confirmAdd(v, el){
+    const parts = String(v || '').split('|');
+    const id = parts[0], size = parts[1] || '', mode = parts[2] || 'cart';
+    const it = (DB.store || []).filter(x => x.id === id)[0];
+    if(!it) return;
+    const fly = el && el.closest ? el.closest('.scard') : null;
+    closeSheet();
+    if(mode === 'reserve'){
+      S.reserved = (S.reserved || []).concat([{ id: id, size: size }]);
+      save();
+      flyToCart(fly, 'bookmark');
+      toast('تم حجز «' + it.title + '»' + (size ? ' — مقاس ' + size : ''));
+    } else {
+      const list = S.cartItems || [];
+      const ex = list.filter(x => x.id === id && (x.size || '') === size)[0];
+      if(ex) ex.qty = (ex.qty || 1) + 1;
+      else list.push({ id: id, size: size, qty: 1 });
+      S.cartItems = list; S.cart = list.length; save();
+      flyToCart(fly, 'cart');
+      toast('اتضاف «' + it.title + '» للعربة' + (size ? ' — مقاس ' + size : ''));
+    }
+  },
+  dropItem(v){
+    const parts = String(v || '').split('|');
+    const kind = parts[0], idx = Number(parts[1]);
+    if(kind === 'cart'){ S.cartItems.splice(idx, 1); S.cart = S.cartItems.length; }
+    else { S.reserved.splice(idx, 1); }
+    save(); render(); toast('اتشال من القائمة');
+  },
+  checkoutCart(){
+    const items = S.cartItems || [];
+    if(!items.length) return;
+    const total = items.reduce(function(sum, x){
+      const it = DB.store.filter(y => y.id === x.id)[0];
+      return sum + (it ? it.price * (x.qty || 1) : 0);
+    }, 0);
+    paySheet({
+      title: 'إتمام الشراء', sub: items.length + ' منتج من المتجر', id: 'cart', amount: total,
+      confirmAct: 'confirmCart', detailKind: '', 
+      rows: '<div class="kv"><span>عدد المنتجات</span><b>' + items.length + '</b></div>' +
+            '<div class="kv"><span>الشحن</span><b>مجاني</b></div>' +
+            '<div class="kv"><span>الإجمالي</span><b>' + money(total) + '</b></div>'
+    });
+  },
+  confirmCart(){
+    S.cartItems = []; S.cart = 0; save(); closeSheet(); render();
+    toast('تم الشراء — هيوصلك في ٢-٤ أيام');
   },
   readAll(){ DB.notifications.forEach(n => n.unread = false); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
   supportSend(){

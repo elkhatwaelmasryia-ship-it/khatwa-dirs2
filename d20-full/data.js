@@ -196,10 +196,14 @@ const DB = {
   ],
 
   store: [
-    { id: 's1', title: 'ملخص الفيزياء — الفصل الأول', sub: 'PDF · 24 صفحة', price: 45, kind: 'ملخص' },
-    { id: 's2', title: 'بنك أسئلة الكيمياء العضوية', sub: 'PDF · 62 سؤال', price: 60, kind: 'أسئلة' },
-    { id: 's3', title: 'مذكرة الأحياء — الوراثة', sub: 'PDF · 38 صفحة', price: 55, kind: 'مذكرة' },
-    { id: 's4', title: 'مراجعة اللغة العربية النهائية', sub: 'PDF · 20 صفحة', price: 40, kind: 'مراجعة' }
+    { id: 's1', title: 'بالطو تمريض — أزرق', sub: 'قطن · مقاسات S/M/L', price: 320, kind: 'لبس', art: 'coat', sizes: true },
+    { id: 's2', title: 'يونيفورم قسم العلوم', sub: 'مريلة معمل · S/M/L', price: 260, kind: 'لبس', art: 'uniform', sizes: true },
+    { id: 's3', title: 'خوذة مساحة — بيضاء', sub: 'بلاستيك مقوى · مقاس واحد', price: 180, kind: 'أدوات', art: 'helmet' },
+    { id: 's4', title: 'كتاب الفيزياء الشامل', sub: 'ورق ٤٨٠ صفحة · ٢٠٢٦', price: 210, kind: 'كتب', art: 'book' },
+    { id: 's5', title: 'مذكرة الأحياء — الوراثة', sub: 'PDF · 38 صفحة', price: 55, kind: 'مذكرات', art: 'notes' },
+    { id: 's6', title: 'بنك أسئلة الكيمياء العضوية', sub: 'PDF · 62 سؤال', price: 60, kind: 'أسئلة', art: 'notes' },
+    { id: 's7', title: 'طقم أقلام هندسية — ٥ قطع', sub: 'مسطرة · فرجار · قلم رصاص', price: 95, kind: 'أدوات', art: 'pens' },
+    { id: 's8', title: 'ملخص اللغة العربية النهائي', sub: 'PDF · 20 صفحة', price: 40, kind: 'مذكرات', art: 'notes' }
   ],
 
   saved: [

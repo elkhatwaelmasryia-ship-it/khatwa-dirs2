@@ -341,33 +341,15 @@ V.notifications = function(){
 
 /* ---------- المتجر ---------- */
 V.store = function(){
+  const cartN = (S.cartItems || []).length, resN = (S.reserved || []).length;
   return '<div class="screen tight">' +
-    '<div class="card" style="padding:14px">' +
-      '<div class="inline" style="justify-content:space-between">' +
-        '<div><b style="font-size:13px">سلة المشتريات</b><div class="tiny">' + S.cart + ' عنصر في السلة</div></div>' +
-        '<button class="btn sm" data-act="soon">' + icon('cart', 15) + ' السلة</button>' +
-      '</div>' +
+    '<div class="store-bar">' +
+      '<button class="store-chip" data-go="cart">' + icon('cart', 15) + '<span>السلة</span>' + (cartN ? '<i class="chip-n">' + cartN + '</i>' : '') + '</button>' +
+      '<button class="store-chip" data-go="reserved">' + icon('bookmark', 15) + '<span>المحجوزات</span>' + (resN ? '<i class="chip-n">' + resN + '</i>' : '') + '</button>' +
     '</div>' +
     '<div class="sec">' +
-      '<div class="sec-head"><h2>ملخصات ومذكرات</h2><span class="tiny">PDF جاهز للتحميل</span></div>' +
-      '<div class="grid2">' +
-        DB.store.map(s =>
-          '<div class="card" style="padding:11px">' +
-            '<div class="cover" style="height:82px;border-radius:12px">' + art('book') +
-              '<div class="ct" style="padding:8px"><div class="top"><span class="pill" style="font-size:9px;padding:2px 6px">' + s.kind + '</span></div><div class="btm"></div></div>' +
-            '</div>' +
-            '<b style="font-size:11.5px;display:block;margin-top:9px;line-height:1.5">' + s.title + '</b>' +
-            '<div class="tiny" style="margin-top:2px">' + s.sub + '</div>' +
-            '<div class="inline" style="justify-content:space-between;margin-top:9px">' +
-              '<b style="font-size:12px">' + money(s.price) + '</b>' +
-              '<button class="icon-btn" style="width:32px;height:32px;border-radius:10px" data-act="addCart" data-v="' + s.id + '" aria-label="أضف للسلة">' + icon('plus', 15) + '</button>' +
-            '</div>' +
-          '</div>'
-        ).join('') +
-      '</div>' +
-    '</div>' +
-    '<div class="card press" style="padding:14px;margin-top:8px">' +
-      '<div class="inline" style="gap:10px">' + icon('download', 17) + '<span class="small muted">كل المشتريات بتفضل متاحة في «المحفوظات» على حسابك للأبد.</span></div>' +
+      '<div class="sec-head"><h2>كل المنتجات</h2><span class="tiny">لبس · كتب · أدوات</span></div>' +
+      '<div class="grid2">' + DB.store.map(storeCard).join('') + '</div>' +
     '</div>' +
   '</div>';
 };

@@ -640,7 +640,7 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 [data-theme="dark"] .scard-art{color:#6f9bc9}
 .scard-art .art{display:block;width:100%;height:auto}
 .scard-save{
-  position:absolute;top:7px;inset-inline-end:7px;z-index:3;
+  position:absolute;top:7px;inset-inline-start:7px;z-index:3;
   width:27px;height:27px;border-radius:9px;display:grid;place-items:center;
   background:rgba(255,255,255,.86);color:var(--ink-2);box-shadow:0 4px 10px -5px rgba(8,20,40,.5);
   backdrop-filter:blur(6px);
@@ -652,6 +652,70 @@ textarea.input{height:96px;padding:12px 15px;resize:none;line-height:1.6}
 .scard-price b{font-size:15px;font-weight:700;letter-spacing:-.4px}
 .scard-price span{font-size:9.6px;font-weight:600;color:var(--ink-3)}
 .scard-btns{display:flex;gap:6px;margin-top:9px}
+.scard-btns .btn.buy{font-size:10.4px;letter-spacing:-.2px}
+.scard-out{opacity:.35;transform:scale(.97);transition:opacity .25s,transform .25s}
+
+/* ---------- أنيميشن الطيران للعربة ---------- */
+.fly-ghost{
+  position:fixed;z-index:9999;pointer-events:none;border-radius:14px;
+  background:#fff;box-shadow:0 18px 40px -14px rgba(8,20,40,.55);
+  display:grid;place-items:center;padding:8px;color:#2c5f97;overflow:hidden;
+}
+[data-theme="dark"] .fly-ghost{background:#1b2534;color:#6f9bc9}
+.fly-ghost .art{width:70%;height:auto;display:block}
+.cart-btn{position:relative}
+.cart-badge{
+  position:absolute;top:-3px;inset-inline-start:-3px;min-width:16px;height:16px;border-radius:9px;
+  background:#b4553f;color:#fff;font-size:9.5px;font-weight:700;display:grid;place-items:center;padding:0 4px;
+  box-shadow:0 0 0 2px var(--bg);
+}
+.cart-btn.bump{animation:cartBump .5s ease}
+@keyframes cartBump{0%{transform:scale(1)}35%{transform:scale(1.16)}70%{transform:scale(.96)}100%{transform:scale(1)}}
+
+/* ---------- اختيار المقاس ---------- */
+.size-row{display:flex;gap:9px;margin-top:4px}
+.size-opt{
+  flex:1;height:48px;border-radius:14px;font-size:15px;font-weight:700;color:var(--ink);
+  background:var(--grad);box-shadow:var(--out-sm);
+}
+.size-opt:active{box-shadow:var(--in-sm);transform:scale(.98)}
+.cart-choice{height:52px;font-size:13.4px}
+
+/* ---------- السلة والمحجوزات ---------- */
+.store-bar{display:flex;gap:9px;margin-bottom:14px}
+.store-chip{
+  flex:1;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:7px;
+  font-size:12.2px;font-weight:700;color:var(--ink);background:var(--grad);box-shadow:var(--out-sm);
+}
+.chip-n{
+  font-style:normal;min-width:17px;height:17px;border-radius:9px;background:var(--grad-accent);color:#f2f7fc;
+  font-size:9.6px;display:grid;place-items:center;padding:0 4px;
+}
+.line-row{
+  display:flex;align-items:center;gap:11px;padding:10px;border-radius:15px;
+  background:var(--grad);box-shadow:var(--out-sm);margin-bottom:9px;
+}
+.line-img{
+  width:52px;height:64px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(160deg,#e9eff8,#d9e3f1);color:#2c5f97;
+}
+[data-theme="dark"] .line-img{background:linear-gradient(160deg,#1b2534,#141c27);color:#6f9bc9}
+.line-img .art{width:66%;height:auto;display:block}
+.line-title{display:block;font-size:12.2px;font-weight:700;color:var(--ink);letter-spacing:-.2px;line-height:1.45}
+.line-meta{display:block;font-size:10.2px;font-weight:600;color:var(--ink-3);margin-top:2px}
+.line-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:0 0 auto}
+.line-price{font-size:13px;font-weight:700;color:var(--ink)}
+.line-drop{
+  width:22px;height:22px;border-radius:8px;display:grid;place-items:center;
+  color:var(--ink-3);background:var(--grad-soft);box-shadow:var(--in-sm);
+}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 20px}
+.empty-ic{
+  width:64px;height:64px;border-radius:20px;display:grid;place-items:center;margin-bottom:14px;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-3);
+}
+.empty b{font-size:14.5px;font-weight:700;color:var(--ink)}
+.empty p{margin:5px 0 0}
 .scard-btns .btn{flex:1;height:32px;font-size:11.6px;font-weight:700;padding:0;border-radius:10px;letter-spacing:-.1px}
 .scard-btns .btn.buy{
   flex:1.35;

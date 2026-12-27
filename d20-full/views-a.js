@@ -190,16 +190,66 @@ function storeCard(s){
       '<button class="scard-save' + (isSaved(key) ? ' on' : '') + '" data-act="toggleSave" data-v="' + key + '" aria-label="' + (isSaved(key) ? 'شيل الحفظ' : 'حفظ') + '">' +
         (isSaved(key) ? solid('bookmark', 12) : icon('bookmark', 13)) +
       '</button>' +
-      '<span class="scard-art">' + art('book') + '</span>' +
+      '<span class="scard-art">' + art(s.art || 'book') + '</span>' +
     '</div>' +
     '<b class="scard-title">' + s.title + '</b>' +
     '<div class="scard-price"><b class="num">' + s.price + '</b><span>ج.م</span></div>' +
     '<div class="scard-btns">' +
-      '<button class="btn buy" data-act="addCart" data-v="' + s.id + '">اشتري</button>' +
-      '<button class="btn reserve" data-act="reserveItem" data-v="' + s.id + '">احجز</button>' +
+      '<button class="btn buy" data-act="sizeCheck" data-v="' + s.id + '|cart">أضف إلى العربة</button>' +
+      '<button class="btn reserve" data-act="sizeCheck" data-v="' + s.id + '|reserve">احجز</button>' +
     '</div>' +
   '</div>';
 }
+
+/* ---------- السلة والمحجوزات ---------- */
+function lineRow(it, i, kind){
+  const s = (DB.store || []).filter(x => x.id === it.id)[0] || {};
+  const qty = it.qty || 1;
+  return '<div class="line-row">' +
+    '<span class="line-img">' + art(s.art || 'book') + '</span>' +
+    '<span class="grow">' +
+      '<b class="line-title">' + (s.title || '') + '</b>' +
+      '<span class="line-meta">' + (it.size ? 'مقاس ' + it.size + ' · ' : '') + (kind === 'reserve' ? 'محجوز' : 'الكمية ' + qty) + '</span>' +
+    '</span>' +
+    '<span class="line-side">' +
+      '<b class="num line-price">' + ((s.price || 0) * (kind === 'reserve' ? 1 : qty)).toLocaleString('en-US') + '</b>' +
+      '<button class="line-drop" data-act="dropItem" data-v="' + kind + '|' + i + '" aria-label="شيل">' + icon('close', 12) + '</button>' +
+    '</span>' +
+  '</div>';
+}
+V.cart = function(){
+  const items = S.cartItems || [];
+  if(!items.length){
+    return '<div class="screen"><div class="empty"><span class="empty-ic">' + icon('cart', 26) + '</span>' +
+      '<b>السلة فاضية</b><p class="small muted">اختار من المتجر وابدأ</p>' +
+      '<button class="btn primary" data-go="store" style="margin-top:12px">روح المتجر</button></div></div>';
+  }
+  const total = items.reduce(function(sum, x){
+    const s = DB.store.filter(y => y.id === x.id)[0];
+    return sum + (s ? s.price * (x.qty || 1) : 0);
+  }, 0);
+  return '<div class="screen">' +
+    '<div class="stack">' + items.map((x, i) => lineRow(x, i, 'cart')).join('') + '</div>' +
+    '<div class="card" style="padding:13px;margin-top:14px">' +
+      '<div class="kv"><span>عدد المنتجات</span><b>' + items.length + '</b></div>' +
+      '<div class="kv" style="margin-top:6px"><span>الشحن</span><b>مجاني</b></div>' +
+      '<div class="kv" style="margin-top:6px"><span>الإجمالي</span><b>' + money(total) + '</b></div>' +
+    '</div>' +
+    '<button class="btn primary block" style="margin-top:14px" data-act="checkoutCart">إتمام الشراء</button>' +
+  '</div>';
+};
+V.reserved = function(){
+  const items = S.reserved || [];
+  if(!items.length){
+    return '<div class="screen"><div class="empty"><span class="empty-ic">' + icon('bookmark', 26) + '</span>' +
+      '<b>مفيش محجوزات</b><p class="small muted">أي حاجة تحجزها هتظهر هنا</p>' +
+      '<button class="btn primary" data-go="store" style="margin-top:12px">روح المتجر</button></div></div>';
+  }
+  return '<div class="screen">' +
+    '<p class="small muted" style="margin:0 0 12px">هنبلغك أول ما الحجز يجهز — الاستلام من الفرع أو توصيل.</p>' +
+    '<div class="stack">' + items.map((x, i) => lineRow(x, i, 'reserve')).join('') + '</div>' +
+  '</div>';
+};
 function arNum(n){ return String(n).replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]); }
 
 /* قسم «محاضرين لايف دلوقتي»
@@ -389,7 +439,9 @@ V.home = function(){
         '<div class="brand-name">الخطوة أكاديمي<span class="brand-vf">' + solid('verified', 15) + '</span></div>' +
         '<div class="brand-sub">منصة تعليمية معتمدة</div>' +
       '</div>' +
-      '<button class="icon-btn" data-go="store" aria-label="المتجر">' + icon('cart', 18) + '</button>' +
+      '<button class="icon-btn cart-btn" data-act="openCart" aria-label="العربة">' + icon('cart', 18) +
+        (((S.cartItems || []).length + (S.reserved || []).length) ? '<i class="cart-badge">' + ((S.cartItems || []).length + (S.reserved || []).length) + '</i>' : '') +
+      '</button>' +
       '<button class="icon-btn" data-go="notifications" aria-label="الإشعارات">' + icon('bell', 18) + '<i class="dot"></i></button>' +
     '</div>' +
     '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
@@ -423,7 +475,7 @@ V.home = function(){
     ) +
 
     secWrap('store', 'المتجر<span class="emj-slot"></span>', '<button data-go="store">الكل</button>',
-      '<div class="grid2">' + DB.store.slice(0, 2).map(storeCard).join('') + '</div>', false
+      '<div class="grid2">' + DB.store.slice(0, 4).map(storeCard).join('') + '</div>', false
     ) +
 
     /* --- قسم «نشاطك الأسبوع ده» متشال من الرئيسية مؤقتًا (الكود محفوظ للرجوع له) ---

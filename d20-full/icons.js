@@ -72,6 +72,11 @@ function art(kind){
   if(kind === 'code') return '<svg '+common+'><path d="M70 62 40 100l30 38"/><path d="M130 62l30 38-30 38"/><path d="M112 54 88 146"/><rect x="24" y="24" width="152" height="152" rx="26" opacity=".45"/></svg>';
   if(kind === 'wave') return '<svg '+common+'><path d="M20 120c14-34 28-34 42 0s28 34 42 0 28-34 42 0 28 34 34 12"/><path d="M20 78c14-30 28-30 42 0s28 30 42 0 28-30 42 0"/><circle cx="100" cy="40" r="5"/></svg>';
   if(kind === 'lang') return '<svg '+common+'><path d="M46 44h64v52H72l-18 16V96H46z"/><path d="M96 74h58v50h-16v14l-16-14H96z"/><path d="M58 62h40M58 76h26M108 90h34M108 104h22"/></svg>';
+  if(kind === 'coat') return '<svg '+common+'><path d="M74 30h52l-8 16 12 10v118a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8V56l12-10z"/><path d="M100 46v136"/><path d="M74 30l26 26 26-26"/><path d="M84 96h16M120 96h-8"/><path d="M120 96a10 10 0 1 0-20 0"/><path d="M84 96a10 10 0 1 1 20 0"/></svg>';
+  if(kind === 'uniform') return '<svg '+common+'><path d="M66 44h68l14 16-14 16v100H66V76L52 60z"/><path d="M66 76h68"/><path d="M86 108h28v34H86z"/><path d="M100 44v16"/></svg>';
+  if(kind === 'helmet') return '<svg '+common+'><path d="M40 118a60 60 0 0 1 120 0"/><path d="M40 118h120v14H40z"/><path d="M100 58v60"/><path d="M60 118a40 40 0 0 1 80 0"/><path d="M148 132v18a10 10 0 0 1-10 10H62a10 10 0 0 1-10-10v-18"/></svg>';
+  if(kind === 'notes') return '<svg '+common+'><path d="M52 34h72l24 24v108H52z"/><path d="M124 34v24h24"/><path d="M70 82h60M70 104h60M70 126h38"/></svg>';
+  if(kind === 'pens') return '<svg '+common+'><path d="M56 150 138 58l14 12-82 92z"/><path d="M56 150l-4 18 18-4"/><path d="M138 58l10-10 14 12-10 10"/><path d="M84 44h72v10H84z"/><path d="M120 44v-8h24v8"/></svg>';
   return '<svg '+common+'><path d="M52 40h56a16 16 0 0 1 16 16v108H68a16 16 0 0 1-16-16z"/><path d="M124 56h24v108H68"/><path d="M70 74h36M70 94h36M70 114h24"/></svg>';
 }
 
