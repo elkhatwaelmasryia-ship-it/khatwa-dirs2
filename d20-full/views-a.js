@@ -30,8 +30,10 @@ function resumeInfo(){
   if(!c) return null;
   const l = nextLessonOf(c);
   if(!l) return null;
+  let ch = '';
+  c.chapters.forEach(x => { if(x.lessons.some(y => y.n === l.n)) ch = x.title; });
   const pct = Math.max(0, Math.min(97, l.watched || 0));
-  return { c: c, l: l, pct: pct, left: durLeft(l.dur, pct) };
+  return { c: c, l: l, pct: pct, total: flatLessons(c).length, chapter: ch };
 }
 function resumeSection(){
   const r = resumeInfo();
@@ -43,20 +45,20 @@ function resumeSection(){
       '<button class="sec-chev" data-act="toggleResume" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'اقفل الخانة' : 'افتح الخانة') + '">' + icon('chevDown', 15) + '</button>' +
     '</div>' +
     '<div class="rcard-wrap">' +
-      '<div class="rcard">' +
-        '<div class="rcard-cover cover">' + art(r.c.art) +
-          '<span class="rcard-play">' + solid('play', 14) + '</span>' +
-        '</div>' +
-        '<div class="rcard-body">' +
-          '<b class="rcard-title">' + r.l.title + '</b>' +
-          '<div class="rcard-prog">' +
-            '<div class="bar thin"><i style="width:' + r.pct + '%"></i></div>' +
-            '<b class="rcard-pct num">' + r.pct + '%</b>' +
-          '</div>' +
-          '<span class="rcard-note">اتفرجت على <b class="num">' + r.pct + '%</b> · باقي <b class="num">' + r.left + '</b></span>' +
-          '<button class="rcard-cta" data-go="lesson/' + r.c.id + '/' + r.l.n + '">' + icon('play', 13) + '<span>كمّل من نفس اللحظة</span></button>' +
-        '</div>' +
-      '</div>' +
+      '<button class="rcard" data-go="lesson/' + r.c.id + '/' + r.l.n + '">' +
+        '<span class="rcard-cover">' + art(r.c.art) + '</span>' +
+        '<span class="rcard-row">' +
+          '<span class="rcard-txt">' +
+            '<span class="rcard-meta">الدرس ' + r.l.n + ' من ' + r.total + ' · ' + r.chapter + '</span>' +
+            '<b class="rcard-title">' + r.l.title + '</b>' +
+          '</span>' +
+          '<span class="rcard-play">' + solid('play', 15) + '</span>' +
+        '</span>' +
+        '<span class="rcard-foot">' +
+          '<span class="rcard-bar"><i style="width:' + r.pct + '%"></i></span>' +
+          '<b class="rcard-pct num">' + r.pct + '%</b>' +
+        '</span>' +
+      '</button>' +
     '</div>' +
   '</div>';
 }
