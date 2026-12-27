@@ -376,6 +376,19 @@ V.progress = function(){
 /* ---------- الإشعارات ---------- */
 V.notifications = function(){
   const PREFS = [['notif', 'الدروس الجديدة', 'أول ما درس ينزل'], ['live', 'المراجعات المباشرة', 'قبل البث بنص ساعة'], ['wifi', 'التحميل على Wi-Fi فقط', 'عشان ما تستهلكش الباقة']];
+  const fresh = S.notifRead ? [] : DB.notifications.filter(n => n.unread);
+  const list = fresh.length
+    ? fresh.map(n =>
+        '<div class="note unread">' +
+          '<span class="ico">' + icon(n.icon, 16) + '</span>' +
+          '<div class="grow"><b>' + n.title + '</b><p>' + n.body + '</p><div class="when">' + n.when + '</div></div>' +
+          '<span class="note-dot" aria-label="جديد"></span>' +
+        '</div>').join('')
+    : '<div class="empty-notes">' +
+        '<span class="en-ic">' + icon('bell', 22) + '</span>' +
+        '<b>لا توجد إشعارات جديدة</b>' +
+        '<span class="tiny">لما ينزل درس جديد أو مراجعة مباشرة، هتلاقيها هنا.</span>' +
+      '</div>';
   return '<div class="screen tight">' +
     '<div class="grp-head">مفاتيح الإشعارات</div>' +
     '<div class="acct-grp">' + PREFS.map(o =>
@@ -383,16 +396,15 @@ V.notifications = function(){
         '<span class="grow"><b>' + o[1] + '</b><span class="tiny">' + o[2] + '</span></span>' +
         '<button class="switch' + (S.prefs[o[0]] ? ' on' : '') + '" data-act="togglePref" data-v="' + o[0] + '"><i></i></button>' +
       '</div>').join('') + '</div>' +
-    '<div class="inline" style="justify-content:space-between;margin:18px 4px 10px">' +
-      '<span class="tiny">' + DB.notifications.filter(n => n.unread).length + ' إشعار غير مقروء</span>' +
-      '<button class="btn ghost sm" data-act="readAll">تعليم الكل كمقروء</button>' +
-    '</div>' +
-    DB.notifications.map(n =>
-      '<div class="note' + (n.unread ? ' unread' : '') + '">' +
-        '<span class="ico">' + icon(n.icon, 16) + '</span>' +
-        '<div class="grow"><b>' + n.title + '</b><p>' + n.body + '</p><div class="when">' + n.when + '</div></div>' +
-      '</div>'
-    ).join('') +
+    (fresh.length
+      ? '<div class="inline" style="justify-content:space-between;margin:18px 4px 10px">' +
+          '<span class="tiny">' + fresh.length + ' إشعار غير مقروء</span>' +
+          '<button class="btn ghost sm" data-act="readAll">تعليم الكل كمقروء</button>' +
+        '</div>'
+      : '<div class="inline" style="justify-content:space-between;margin:18px 4px 10px">' +
+          '<span class="tiny">مفيش جديد</span>' +
+        '</div>') +
+    list +
     '<div class="card press" style="padding:14px;margin-top:6px">' +
       '<div class="inline" style="gap:10px">' + icon('bell', 17) + '<span class="small muted">هتوصلك إشعارات الدروس الجديدة والمراجعات المباشرة أول ما تنزل.</span></div>' +
     '</div>' +
@@ -420,7 +432,7 @@ V.saved = function(){
   const list = DB.courses.filter(c => ids.indexOf(c.id) > -1);
   return '<div class="screen tight">' +
     pageHead('ic-doc.png', 'الكورسات المحفوظة', 'الكورسات اللي حفظتها للرجوع ليها',
-      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>', true) +
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     (list.length
       ? '<div class="grid2 hub-grid">' + list.map(myCard).join('') + '</div>'
       : '<div class="empty"><span class="empty-ic">' + icon('bookmark', 26) + '</span>' +
@@ -454,7 +466,7 @@ V.wallet = function(){
     '</div>';
   return '<div class="screen tight">' +
     pageHead('ic-wallet.png', 'المحفظة', 'رصيدك وآخر العمليات',
-      '<button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button>', true) +
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     walletBody +
   '</div>';
 };
@@ -474,7 +486,7 @@ V.appearance = function(){
     '<div class="phead ic-first">' +
       '<span class="phead-txt"><b>المظهر</b><span>شكل المنصة اللي يريحك</span></span>' +
       '<span class="phead-ic solid-ic">' + icon('moon', 20) + '</span>' +
-      '<span class="phead-act"><button class="phead-x" data-back aria-label="إغلاق">' + icon('close', 16) + '</button></span>' +
+      '<span class="phead-act"><button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button></span>' +
     '</div>' +
     '<div class="app-sec-t">الوضع</div>' +
     '<div class="opt-list">' +

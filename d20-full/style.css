@@ -1613,3 +1613,13 @@ img[src*="logo"], .brand-logo{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 img[src*="lesson-16x9"]{filter:hue-rotate(calc(var(--logo-rot) * 1deg))}
 .opt-list{margin-bottom:4px}
 .opt-list .opt-row:last-child{margin-bottom:12px}
+
+/* ---------- الإشعارات: غير المقروء + الحالة الفاضية ---------- */
+.note-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.16);margin-inline-start:2px}
+.empty-notes{
+  display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  padding:30px 18px;border-radius:calc(20px * var(--rad));background:var(--grad);box-shadow:var(--out-sm);margin-top:4px;
+}
+.empty-notes .en-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--accent-3, var(--accent))}
+.empty-notes b{font-size:calc(13.4px * var(--fs));color:var(--ink)}
+.empty-notes .tiny{max-width:230px;line-height:1.7}

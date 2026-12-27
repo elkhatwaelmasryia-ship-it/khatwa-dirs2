@@ -53,6 +53,7 @@ function load(){
       if(typeof d.hue === 'number') S.hue = d.hue;
       if(typeof d.sat === 'number') S.sat = d.sat;
       if(typeof d.lvl === 'number') S.lvl = d.lvl;
+      if(d.notifRead) S.notifRead = true;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
     }
@@ -64,7 +65,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
-      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl
+      resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
 }
@@ -774,7 +775,7 @@ const ACT = {
     S.cartItems = []; S.cart = 0; save(); closeSheet(); render();
     toast('تم الشراء — هيوصلك في ٢-٤ أيام');
   },
-  readAll(){ DB.notifications.forEach(n => n.unread = false); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
+  readAll(){ S.notifRead = true; DB.notifications.forEach(function(n){ n.unread = false; }); save(); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
   supportSend(){
     const el = document.querySelector('[data-support-input]');
     if(el && el.value.trim().length < 4){ toast('اكتب رسالتك الأول'); return; }
