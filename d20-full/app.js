@@ -1,7 +1,7 @@
 /* المحرّك — التوجيه، الهيدر، البار السفلي، الشيتات، الأحداث */
 const S = {
   route: 'home', args: [], theme: 'light',
-  enrolled: { phys3: true }, done: {}, cart: 0, notes: {},
+  enrolled: { phys3: true }, done: {}, cart: 0, notes: {}, promo: 0, promoCode: '',
   filter: 'الكل', sort: 'rating', view: 'list', search: '',
   quiz: { picked: null, submitted: false },
   role: 'student',
@@ -169,21 +169,38 @@ function toast(msg){
 }
 
 /* ---------- Payment sheet ---------- */
-function paySheet(opts){
+let PAY = null;
+function paySheet(opts, keepPromo){
+  PAY = opts;
+  if(!keepPromo) S.promo = 0;
+  const disc = Math.round((opts.amount * (S.promo || 0)) / 100);
+  const total = opts.amount - disc;
+  const detailBtn = opts.detailKind
+    ? '<button class="pay-det" data-act="payDetails" data-v="' + opts.detailKind + '|' + opts.id + '">' + 'التفاصيل' + '</button>'
+    : '';
   openSheet(
     '<h3>' + opts.title + '</h3>' +
-    '<p class="small muted" style="margin:0 0 12px">' + opts.sub + '</p>' +
-    '<div class="card press" style="padding:12px 14px">' + opts.rows + '</div>' +
-    '<p class="tiny" style="margin:13px 0 4px">اختر طريقة الدفع</p>' +
-    DB.pays.map((m, i) =>
-      '<button class="pay-opt' + (S.payMethod === i ? ' on' : '') + '" data-act="pickPay" data-v="' + i + '">' +
-        '<span class="mark">' + payMark(m.mark) + '</span>' +
-        '<span class="grow">' + m.label + '<span class="tiny" style="display:block;font-weight:500;margin-top:1px">' + m.hint + '</span></span>' +
-        icon('check', 16) +
-      '</button>'
-    ).join('') +
-    '<button class="btn primary block" style="margin-top:16px" data-act="' + opts.confirmAct + '" data-v="' + opts.id + '">ادفع ' + money(opts.amount) + '</button>' +
-    '<p class="tiny center" style="margin:10px 0 0">دفع آمن · استرداد خلال 14 يوم</p>'
+    '<div class="pay-sub"><span>' + opts.sub + '</span>' + detailBtn + '</div>' +
+    '<div class="card press pay-sum" style="padding:12px 14px">' + opts.rows +
+      (disc ? '<div class="kv pay-disc"><span>خصم (' + (S.promoCode || '') + ')</span><b>−' + money(disc) + '</b></div>' : '') +
+      (disc ? '<div class="kv"><span>الإجمالي بعد الخصم</span><b>' + money(total) + '</b></div>' : '') +
+    '</div>' +
+    '<div class="promo-row">' +
+      '<input id="promo-input" class="promo-in" type="text" placeholder="كود خصم" autocomplete="off" value="' + (S.promoCode || '') + '">' +
+      '<button class="promo-btn" data-act="applyPromo">تطبيق</button>' +
+    '</div>' +
+    '<p class="pay-cap">اختر طريقة الدفع</p>' +
+    '<div class="pay-list">' +
+      DB.pays.map((m, i) =>
+        '<button class="pay-opt' + (S.payMethod === i ? ' on' : '') + '" data-act="pickPay" data-v="' + i + '">' +
+          '<span class="mark">' + payMark(m.mark) + '</span>' +
+          '<span class="grow"><b class="pay-lbl">' + m.label + '</b><span class="pay-hint">' + m.hint + '</span></span>' +
+          '<span class="pay-radio">' + icon('check', 12) + '</span>' +
+        '</button>'
+      ).join('') +
+    '</div>' +
+    '<button class="btn primary block" style="margin-top:16px" data-act="' + opts.confirmAct + '" data-v="' + opts.id + '">ادفع ' + money(total) + '</button>' +
+    '<p class="tiny center pay-secure">دفع آمن</p>'
   );
 }
 
@@ -261,11 +278,31 @@ const ACT = {
   pay(cid){
     const c = courseById(cid);
     paySheet({
-      title: 'إتمام الاشتراك', sub: c.title, id: cid, amount: c.price, confirmAct: 'confirmPay',
+      title: 'إتمام الاشتراك', sub: c.title, id: cid, amount: c.price, confirmAct: 'confirmPay', detailKind: 'course',
       rows: '<div class="kv"><span>سعر الكورس</span><b>' + money(c.price) + '</b></div>' +
             '<div class="kv"><span>رسوم المنصة</span><b>0 ج.م</b></div>' +
             '<div class="kv"><span>الإجمالي</span><b>' + money(c.price) + '</b></div>'
     });
+  },
+  applyPromo(){
+    const el = document.getElementById('promo-input');
+    const code = (el && el.value ? el.value : '').trim().toUpperCase();
+    if(!code){ toast('اكتب كود الخصم الأول'); return; }
+    if(code === 'KHATWA10' || code === 'خطوة10'){
+      S.promo = 10; S.promoCode = code; save();
+      paySheet(PAY, true);
+      toast('تم تطبيق الكود — خصم ١٠٪');
+    } else {
+      S.promo = 0; S.promoCode = ''; save();
+      paySheet(PAY, true);
+      toast('الكود مش صحيح');
+    }
+  },
+  payDetails(v){
+    const parts = String(v || '').split('|');
+    const kind = parts[0], id = parts[1];
+    if(kind === 'pkg'){ ACT.pkgInfo(id); return; }
+    closeSheet(); go('course/' + id);
   },
   pickPay(v, el){
     S.payMethod = Number(v);
@@ -285,7 +322,7 @@ const ACT = {
   payPkg(id){
     const p = DB.packages.filter(x => x.id === id)[0];
     paySheet({
-      title: p.title, sub: p.sub + ' · ' + p.courses + ' كورس', id: id, amount: p.price, confirmAct: 'confirmPkg',
+      title: p.title, sub: p.sub + ' · ' + p.courses + ' كورس', id: id, amount: p.price, confirmAct: 'confirmPkg', detailKind: 'pkg',
       rows: '<div class="kv"><span>سعر الباقة</span><b>' + money(p.price) + '</b></div>' +
             '<div class="kv"><span>الإجمالي</span><b>' + money(p.price) + '</b></div>'
     });

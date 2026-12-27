@@ -77,13 +77,19 @@ function art(kind){
 
 /* ---------- علامات طرق الدفع ---------- */
 function payMark(kind){
-  if(kind === 'visa') return '<span class="wm" style="font-style:italic;letter-spacing:-.6px">VISA</span>';
+  if(kind === 'fawry') return '<span class="wm fawry"><i></i>fawry</span>';
+  if(kind === 'instapay') return '<span class="wm ipay">insta<i>Pay</i></span>';
+  if(kind === 'valu') return '<span class="wm valu">val<i>U</i></span>';
+  if(kind === 'wallet') return '<span class="wallets">' +
+      '<i style="background:#e60000"></i><i style="background:#ff7900"></i><i style="background:#7cbb00"></i>' +
+    '</span>';
+  if(kind === 'card') return '<span class="cards">' +
+      '<svg viewBox="0 0 34 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="#eb001b"/><circle cx="12" cy="6" r="5.4" fill="#f79e1b" fill-opacity=".92"/></svg>' +
+      '<b class="wm visa">VISA</b>' +
+    '</span>';
+  if(kind === 'applepay') return '<span class="wm apay"><svg viewBox="0 0 24 24" fill="currentColor" style="width:11px;height:11px" aria-hidden="true">'+ICONS.apple+'</svg><b>Pay</b></span>';
+  if(kind === 'visa') return '<b class="wm visa">VISA</b>';
   if(kind === 'mc') return '<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="8" r="5.4"/><circle cx="16" cy="8" r="5.4"/></svg>';
-  if(kind === 'applepay') return '<svg viewBox="0 0 24 24" fill="currentColor" style="width:12px;height:12px" aria-hidden="true">'+ICONS.apple+'</svg><span class="wm" style="margin-inline-start:3px">Pay</span>';
-  if(kind === 'vodafone') return '<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="13" cy="8" r="6.6"/><path d="M14.7 4.6c-2.3.6-3.7 2.8-3.3 5.1.3 1.9 2 3.2 3.9 2.9" stroke-linecap="round"/></svg>';
-  if(kind === 'fawry') return '<span class="wm">fawry</span>';
-  if(kind === 'instapay') return '<span class="wm">instaPay</span>';
-  if(kind === 'telda') return '<span class="wm" style="letter-spacing:-.5px">telda</span>';
   return '<span class="wm">'+kind+'</span>';
 }
 

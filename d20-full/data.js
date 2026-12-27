@@ -243,10 +243,10 @@ const DB = {
   pays: [
     { id: 'fawry', label: 'فوري', hint: 'كود دفع من أقرب منفذ', mark: 'fawry' },
     { id: 'instapay', label: 'إنستاباي', hint: 'تحويل فوري من تطبيق بنكك', mark: 'instapay' },
-    { id: 'vodafone', label: 'فودافون كاش', hint: '0106 138 6911', mark: 'vodafone' },
-    { id: 'card', label: 'فيزا / ماستركارد', hint: '•••• 4821', mark: 'visa' },
-    { id: 'apple', label: 'Apple Pay', hint: 'Face ID', mark: 'applepay' },
-    { id: 'telda', label: 'تيلدا', hint: 'بطاقة تيلدا', mark: 'telda' }
+    { id: 'valu', label: 'فاليو', hint: 'قسّمها على ٦ أو ١٢ شهر', mark: 'valu' },
+    { id: 'wallet', label: 'محفظة الموبايل', hint: 'فودافون كاش · أورنج كاش · اتصالات كاش', mark: 'wallet' },
+    { id: 'card', label: 'فيزا / ماستركارد', hint: 'بطاقة تنتهي بـ 4821', mark: 'card' },
+    { id: 'apple', label: 'Apple Pay', hint: 'بصمة الوش', mark: 'applepay' }
   ],
 
   /* محادثة مساعد خطوة */
