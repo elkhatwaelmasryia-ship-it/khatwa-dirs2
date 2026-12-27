@@ -82,20 +82,19 @@ function art(kind){
 
 /* ---------- علامات طرق الدفع ---------- */
 function payMark(kind){
-  if(kind === 'fawry') return '<span class="wm fawry"><i></i>fawry</span>';
-  if(kind === 'instapay') return '<span class="wm ipay">insta<i>Pay</i></span>';
-  if(kind === 'valu') return '<span class="wm valu">val<i>U</i></span>';
-  if(kind === 'wallet') return '<span class="wallets">' +
-      '<i style="background:#e60000"></i><i style="background:#ff7900"></i><i style="background:#7cbb00"></i>' +
-    '</span>';
+  const LOGO = {
+    fawry:   ['pay-fawry.svg','pm-fawry'],
+    visa:    ['pay-visa.svg','pm-visa'],
+    applepay:['pay-applepay.svg','pm-apay'],
+    instapay:['pay-instapay.png','pm-ipay'],
+    vodafone:['pay-vodafone.png','pm-vf'],
+    telda:   ['pay-telda.png','pm-telda']
+  };
+  if(LOGO[kind]) return '<img class="pm '+LOGO[kind][1]+'" src="'+LOGO[kind][0]+'" alt="" aria-hidden="true">';
   if(kind === 'card') return '<span class="cards">' +
       '<svg viewBox="0 0 34 12" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="5.4" fill="#eb001b"/><circle cx="12" cy="6" r="5.4" fill="#f79e1b" fill-opacity=".92"/></svg>' +
       '<b class="wm visa">VISA</b>' +
     '</span>';
-  if(kind === 'applepay') return '<span class="wm apay"><svg viewBox="0 0 24 24" fill="currentColor" style="width:11px;height:11px" aria-hidden="true">'+ICONS.apple+'</svg><b>Pay</b></span>';
-  if(kind === 'visa') return '<b class="wm visa">VISA</b>';
-  if(kind === 'vodafone') return '<span class="wm vf"><i></i>Vodafone</span>';
-  if(kind === 'telda') return '<span class="wm telda">telda</span>';
   if(kind === 'mc') return '<svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="8" r="5.4"/><circle cx="16" cy="8" r="5.4"/></svg>';
   return '<span class="wm">'+kind+'</span>';
 }
