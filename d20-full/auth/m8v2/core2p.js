@@ -80,15 +80,16 @@
     star:'<path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.8l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>'
   };
   var DD = [
-    ['cam',   -6,  -4, 150, -10], ['books', 64,   2, 168,   8],
-    ['cap',    4,  64, 156,   6], ['pen',   70,  62, 148, -12],
-    ['chat',  30,  18,  74,   8], ['play',  46,  76,  78,  -8],
-    ['bulb',  14,  38,  64,   6], ['star',  78,  36,  58, -14],
-    ['cam',   84,  22,  56,  12], ['books', -8,  86,  90,  -6]
+    ['books', 58,  -2, 208,   7],
+    ['cap',   -10,  60, 200,   6],
+    ['pen',    64,  58, 188, -10],
+    ['bulb',    6,  20,  96,   4],
+    ['star',   74,  26,  72, -12],
+    ['play',   42,  74,  86,  -6]
   ];
   function doodles(){
-    return DD.map(function(d){
-      return '<svg class="dd" style="left:' + d[1] + '%;top:' + d[2] + '%;width:' + d[3] + 'px;height:' + d[3] + 'px;transform:rotate(' + d[4] + 'deg)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">' + DOODLE[d[0]] + '</svg>';
+    return DD.map(function(d, i){
+      return '<svg class="dd" style="left:' + d[1] + '%;top:' + d[2] + '%;width:' + d[3] + 'px;height:' + d[3] + 'px;transform:rotate(' + d[4] + 'deg);animation-delay:' + (i * 1.1).toFixed(1) + 's" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' + DOODLE[d[0]] + '</svg>';
     }).join('');
   }
   VIEW.splash = function(){
@@ -123,24 +124,29 @@
   var TYPES = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك خطوة بخطوة.', LINE.user],
                ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور والدرجات والتقارير أول بأول.', LINE.parent],
                ['teacher','مدرس','انشر كورساتك، حدّد مواعيدك، وابني جمهورك على المنصة.', LINE.teacher]];
+  var ROLES = [
+    ['student', 'طالب', 'اتعلم واتقدّم مع مدرسين فاهمين', 'user'],
+    ['parent',  'ولي أمر', 'تابع مستوى ابنك بوضوح', 'parent'],
+    ['teacher', 'مدرس', 'انشر كورساتك واكسب من مجهودك', 'teacher']
+  ];
   VIEW.type = function(){
-    var i = tIdx(), cur = TYPES[i];
-    return '<div class="screen typo">' +
+    return '<div class="screen ty">' +
       '<div class="tbar">' + backBtn('home') +
         '<div class="typo-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
       '</div>' +
-      '<div class="typo-body swipe">' +
-        '<span class="typo-ic" id="ty-ic">' + svg(cur[3], 26) + '</span>' +
-        '<span class="typo-w" id="ty-w">' + cur[1] + '</span>' +
-        '<span class="typo-line"></span>' +
-        '<p class="typo-desc" id="ty-d">' + cur[2] + '</p>' +
-        '<div class="typo-dots" id="ty-dots">' + TYPES.map(function(c, k){
-          return '<button class="tdot' + (k === i ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '" aria-label="' + c[1] + '"></button>';
-        }).join('') + '</div>' +
-        '<span class="typo-hint">دوس على النقط أو اسحب لتغيير النوع</span>' +
-      '</div>' +
-      '<button class="btn primary" data-act="typeNext">كمّل</button>' +
-      '<p class="foot">معندكش حساب؟ <button class="link" data-go="signup">اعمل حساب جديد</button></p>' +
+      '<h2 class="ty-h">أهلاً بيك!</h2>' +
+      '<p class="ty-s">اختار طريقك معانا، وهنظبط تجربتك على مقاسك.</p>' +
+      '<div class="ty-list">' + ROLES.map(function(c, k){
+        var on = S.type === c[0];
+        return '<button class="ty-c' + (on ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '" style="animation-delay:' + (0.04 + k * 0.07).toFixed(2) + 's">' +
+          '<span class="ty-av">' + svg(LINE[c[3]], 23) + '</span>' +
+          '<span class="ty-tx"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
+          '<span class="ty-r"><i></i></span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn primary ty-cta" data-act="typeNext">التالي</button>' +
+      '<p class="foot ty-foot">معندكش حساب؟ <button class="link" data-go="signup">اعمل حساب جديد</button></p>' +
+      '<div class="ty-grow"></div>' +
     '</div>';
   };
 
@@ -223,12 +229,16 @@
         '<div class="hint" id="h-phone2">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
       '<div class="field"><label class="lbl">كلمة السر</label>' +
         '<div class="inp" id="f-pass2">' + svg(LINE.lock, 17) + '<input id="pass2" type="password" placeholder="٦ حروف على الأقل" value="' + S.pass + '">' +
-        '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
-        '<div class="hint" id="h-pass2">كلمة السر ٦ حروف على الأقل</div></div>' +
+        '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div></div>' +
+      '<div class="reqs" id="reqs">' +
+        '<span class="rq" id="rq-len"><i>' + svg(LINE.check, 10) + '</i>٦ حروف على الأقل</span>' +
+        '<span class="rq" id="rq-num"><i>' + svg(LINE.check, 10) + '</i>فيها رقم</span>' +
+        '<span class="rq" id="rq-mix"><i>' + svg(LINE.check, 10) + '</i>حرف كبير ورمز</span>' +
+        '<span class="rq" id="rq-match"><i>' + svg(LINE.check, 10) + '</i>كلمتا السر متطابقتين</span>' +
+      '</div>' +
       '<div class="field"><label class="lbl">تأكيد كلمة السر</label>' +
         '<div class="inp" id="f-pass3">' + svg(LINE.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
-        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
-        '<div class="hint" id="h-pass3">كلمتين السر مش متطابقين</div></div>' +
+        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div></div>' +
       '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
       '<button class="btn primary" data-act="signup">التالي</button>' +
       '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
@@ -355,9 +365,6 @@
       }
       if(el) el.classList.toggle('haspre', !!el.querySelector('.pre'));
       var inp = el && el.querySelector('input');
-      if(inp && inp.type === 'password' && inp.id !== 'pass' && !f.querySelector('.pw')){
-        var pw = document.createElement('div'); pw.className='pw'; pw.innerHTML='<i></i><i></i><i></i><i></i>'; f.appendChild(pw);
-      }
       if(el) checkField(el);
     });
   }
@@ -370,23 +377,22 @@
     else if(/^(pass|pass2)$/.test(id)) ok = v.length >= 6;
     else if(id === 'pass3'){ var p1 = document.getElementById('pass2'); ok = !!v && !!p1 && v === p1.value; }
     el.classList.toggle('good', ok);
-    if(inp.type === 'password'){
-      var pw = el.parentNode.querySelector('.pw');
-      if(pw) pw.classList.toggle('on', !!v);
-      if(pw){
-        var n = v.length >= 10 ? 4 : (v.length >= 8 ? 3 : (v.length >= 6 ? 2 : (v.length ? 1 : 0)));
-        Array.prototype.forEach.call(pw.children, function(b, i){ b.classList.toggle('on', i < n); });
-      }
-    }
+    paintReqs();
   }
 
+  var NO_ENTER = false;
   function render(){
     clearTimers();
     var r = route();
     if(ROUTES.indexOf(r) < 0) r = 'splash';
     app.innerHTML = VIEW[r]();
     document.body.setAttribute('data-screen', r);
-    if(r === 'splash'){ timers.push(setTimeout(function(){ go('home'); }, 2000)); }
+    if(NO_ENTER){
+      var ns = document.querySelector('.screen');
+      if(ns) ns.style.animation = 'none';
+      NO_ENTER = false;
+    }
+    if(r === 'splash'){ timers.push(setTimeout(splashOut, 2700)); }
     decorate();
     if(r === 'otp'){
       startCountdown();
@@ -399,31 +405,46 @@
     var r = from.getBoundingClientRect();
     var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     var dx = Math.max(cx, window.innerWidth - cx), dy = Math.max(cy, window.innerHeight - cy);
-    var R = Math.ceil(Math.sqrt(dx * dx + dy * dy)) + 8;
+    var R = Math.ceil(Math.sqrt(dx * dx + dy * dy)) + 12;
     var d = document.createElement('div');
     d.className = 'reveal';
-    d.style.clipPath = 'circle(' + (r.height / 2) + 'px at ' + cx + 'px ' + cy + 'px)';
-    d.style.webkitClipPath = d.style.clipPath;
+    d.style.width = (R * 2) + 'px';
+    d.style.height = (R * 2) + 'px';
+    d.style.left = (cx - R) + 'px';
+    d.style.top = (cy - R) + 'px';
+    var s0 = Math.max(0.0001, (r.height / 2) / R);
+    d.style.transform = 'translateZ(0) scale(' + s0.toFixed(5) + ')';
     document.body.classList.add('reveal-on');
     document.body.appendChild(d);
     void d.offsetWidth;
-    requestAnimationFrame(function(){
-      d.style.clipPath = 'circle(' + R + 'px at ' + cx + 'px ' + cy + 'px)';
-      d.style.webkitClipPath = d.style.clipPath;
-    });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      d.style.transform = 'translateZ(0) scale(1)';
+    }); });
     timers.push(setTimeout(function(){
+      NO_ENTER = true;
       go(to);
-      var ns = document.querySelector('.screen');
-      if(ns) ns.style.animation = 'none';
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        d.style.transition = 'opacity .18s linear';
+        d.style.transition = 'opacity .16s linear';
         d.style.opacity = '0';
         setTimeout(function(){
           if(d.parentNode) d.parentNode.removeChild(d);
           document.body.classList.remove('reveal-on');
-        }, 220);
+        }, 200);
       }); });
-    }, 700));
+    }, 680));
+  }
+
+  function splashOut(){
+    var sp = document.querySelector('.splash.lds');
+    if(!sp){ NO_ENTER = true; go('home'); return; }
+    document.body.appendChild(sp);
+    void sp.offsetWidth;
+    NO_ENTER = true;
+    go('home');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      sp.classList.add('lds-out');
+    }); });
+    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 820);
   }
 
   function paintType(){
@@ -442,13 +463,23 @@
   }
 
   function paintReqs(){
-    var p = document.getElementById('pass'); if(!p) return;
-    var v = p.value || '';
-    var st = { len: v.length >= 6, num: /[0-9]/.test(v), mix: /[A-Z؀-ۿ]/.test(v) && /[^A-Za-z0-9؀-ۿ]/.test(v) || /[A-Z]/.test(v) };
+    var p = document.getElementById('pass') || document.getElementById('pass2');
+    var v = p ? (p.value || '') : '';
+    var st = {
+      len: v.length >= 6,
+      num: /[0-9]/.test(v),
+      mix: /[A-Z]/.test(v) && /[^A-Za-z0-9]/.test(v)
+    };
     ['len','num','mix'].forEach(function(k){
       var el = document.getElementById('rq-' + k);
       if(el) el.classList.toggle('on', !!st[k]);
     });
+    var m = document.getElementById('rq-match');
+    if(m){
+      var c = document.getElementById('pass3');
+      var ok = !!c && c.value.length > 0 && c.value === v;
+      m.classList.toggle('on', ok);
+    }
   }
 
   function mark(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle('bad', !!bad); }
@@ -522,6 +553,13 @@
     type: function(v){
       S.type = v;
       if(document.getElementById('ty-w')){ paintType(); return; }
+      var cards = document.querySelectorAll('.ty-c');
+      if(cards.length){
+        Array.prototype.forEach.call(cards, function(b){
+          b.classList.toggle('on', b.getAttribute('data-v') === v);
+        });
+        return;
+      }
       Array.prototype.forEach.call(document.querySelectorAll('.rtab'), function(b){
         b.classList.toggle('on', b.getAttribute('data-v') === v);
       });
