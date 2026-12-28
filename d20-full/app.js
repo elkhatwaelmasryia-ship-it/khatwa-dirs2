@@ -1095,6 +1095,29 @@ const ACT = {
     go('home');
     setTimeout(function(){ window.scrollTo(0, mineScroll); }, 140);
   },
+  changeSize(i){
+    const it = (S.cartItems || [])[Number(i)];
+    if(!it) return;
+    const s = (DB.store || []).filter(x => x.id === it.id)[0] || {};
+    openSheet('<h3>تغيير المقاس</h3>' +
+      '<p class="small muted" style="margin:0 0 12px">' + (s.title || '') + ' — اختار المقاس الجديد</p>' +
+      '<div class="size-row">' + ['S','M','L'].map(z =>
+        '<button class="size-opt' + ((it.size || '') === z ? ' on' : '') + '" data-act="setSize" data-v="' + i + '|' + z + '">' + z + '</button>'
+      ).join('') + '</div>');
+  },
+  setSize(v){
+    const parts = String(v || '').split('|');
+    const idx = Number(parts[0]), z = parts[1];
+    const list = S.cartItems || [];
+    const it = list[idx];
+    if(!it || !z) return;
+    const dup = list.filter((x, j) => j !== idx && x.id === it.id && (x.size || '') === z)[0];
+    if(dup){ dup.qty = (dup.qty || 1) + (it.qty || 1); list.splice(idx, 1); }
+    else { it.size = z; }
+    S.cartItems = list; S.cart = list.length; save();
+    closeSheet(); renderKeep();
+    toast('اتغيّر المقاس لـ ' + z);
+  },
   cartQty(v){
     const parts = String(v || '').split('|');
     const idx = Number(parts[0]), d = Number(parts[1]);
