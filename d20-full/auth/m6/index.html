@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8fafd">
+<title>الخطوة أكاديمي — M6 مقسّم</title>
+<link rel="stylesheet" href="../base2.css">
+<style>
+:root{--accent:#08499a;--ink:#0c1523;--muted:#8896a8;--line:#e9eef6;--bg:#f8fafd;--card:#fff;
+ --title-ink:#0c1523;--lbl:#8896a8;--r-card:20px;--r-inp:16px;--r-cta:18px;--r-btn:14px;--r-soc:16px;--r-ic:14px;--r-box:7px;
+ --title:28px;--cta-h:56px;--inp-h:56px;--cta-bg:#08499a;--cta-ink:#fff;
+ --cta-sh:0 16px 30px -20px rgba(8,73,154,.5);--sh-sm:0 8px 24px -24px rgba(12,21,35,.4);--bd:1px solid #e9eef6;
+ --bar-fg:#08499a;--step-h:4px;--logo:104px;--r-sheet:26px;--r-toast:14px;--inp-bg:#fff;--ph:#b4c0cf;--pad:20px 18px 28px}
+body{background:linear-gradient(180deg,#f2f7fd 0%,#f8fafd 30%,#fbfcfe 100%);background-attachment:fixed}
+.motif{position:absolute;inset:0;background:radial-gradient(50% 32% at 50% 6%,rgba(8,73,154,.07),transparent 70%)}
+.steps.seg{background:#edf1f8;border-radius:999px;padding:3px;gap:3px}
+.steps.seg i{height:5px;border-radius:999px;background:transparent}
+.steps.seg i.on{background:#08499a}
+.steps.seg i.done{background:#bcd3ee}
+.title{letter-spacing:-1.1px}
+.sub{font-size:12.5px}
+.opts{gap:8px}
+.opt{padding:13px 14px;border-radius:18px}
+.opt-ic{background:#f3f7fd;color:#0a5cb8;width:40px;height:40px;border-radius:13px}
+.opt-t b{font-size:14.5px}
+.stages.chips .stg{padding:9px 14px;border-radius:999px;background:#fff}
+.stages.chips .stg.on{background:#08499a;border-color:#08499a}
+.primary{font-size:14px}
+.opt{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.opt:active{transform:scale(.985)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-wrap" class="sheet-wrap" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet" id="sheet"></div></div>
+<script>window.V={"id": "m6", "logo": "../../assets/opt/logo-mark.png", "icons": "line", "stroke": 1.5, "typeLayout": "rows", "stageLayout": "chips", "stepStyle": "seg", "motif": "<div class='motif'></div>"};</script>
+<script src="../core2.js"></script>
+</body>
+</html>
