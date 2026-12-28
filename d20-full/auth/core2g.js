@@ -93,14 +93,14 @@
       backBtn('splash') + steps(0) +
       '<h2 class="title">أهلاً بيك! اختار طريقك معانا</h2>' +
       '<p class="sub">اسحب واختار نوع حسابك عشان نظبط تجربتك من أول لحظة.</p>' +
-      '<div class="roles rail" id="rail">' + C.map(function(c){
+      '<div class="rail-vp"><div class="roles rail" id="rail">' + C.map(function(c){
         return '<button class="role' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
           '<span class="role-glow"></span>' +
           '<span class="role-tick">' + (S.type === c[0] ? svg(LINE.check, 13) : '') + '</span>' +
           '<span class="role-av">' + svg(c[3], 26) + '</span>' +
           '<span class="role-t"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
         '</button>';
-      }).join('') + '</div>' +
+      }).join('') + '</div></div>' +
       '<div class="rail-dots">' + C.map(function(c){
         return '<i class="' + (S.type === c[0] ? 'on' : '') + '"></i>';
       }).join('') + '</div>' +
@@ -271,6 +271,18 @@
     }
   }
 
+  function positionRail(){
+    var rail = document.getElementById('rail');
+    if(!rail || !rail.children.length) return;
+    var idx = 0;
+    Array.prototype.forEach.call(rail.children, function(c, i){ if(c.classList.contains('on')) idx = i; });
+    var vp = rail.parentNode.clientWidth;
+    var cw = rail.children[0].offsetWidth;
+    var step = cw + 8;
+    var shift = -((vp - cw) / 2) + idx * step;
+    rail.style.transform = 'translateX(' + shift + 'px)';
+  }
+
   function render(){
     clearTimers();
     var r = route();
@@ -278,6 +290,7 @@
     app.innerHTML = VIEW[r]();
     document.body.setAttribute('data-screen', r);
     decorate();
+    positionRail();
     if(r === 'otp'){
       startCountdown();
       var first = document.getElementById('o0');
