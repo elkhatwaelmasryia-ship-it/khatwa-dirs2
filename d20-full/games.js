@@ -51,9 +51,9 @@
 
   var TRACKS = [
     { id:'nurse', n:'التمريض', live:true },
-    { id:'sec', n:'ثانوية عامة', live:false },
-    { id:'cs', n:'حاسبات ومعلومات', live:false },
-    { id:'surv', n:'مساحة وخرائط', live:false }
+    { id:'sec', n:'ثانوية عامة', live:true },
+    { id:'cs', n:'حاسبات ومعلومات', live:true },
+    { id:'surv', n:'مساحة وخرائط', live:true }
   ];
   var SOON = {
     sec:{ i:'layers', t:'ثانوية عامة — فيزياء وكيمياء وأحياء', s:'معامل افتراضية: توصيل دائرة، معايرة، وتفاعل كيميائي بنتيجة واقعية.' },
@@ -162,6 +162,44 @@
       '<circle cx="252" cy="34" r="5" fill="rgba(126,240,189,.95)"/>' +
       '<circle cx="272" cy="76" r="5" fill="rgba(255,255,255,.75)"/>' +
       '<path d="M246,34 L268,76" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    if(kind === 'bulb') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect x="34" y="20" width="252" height="66" rx="12" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.6"/>' +
+      '<circle cx="160" cy="53" r="19" fill="rgba(255,214,110,.22)" stroke="rgba(255,214,110,.9)" stroke-width="2.4"/>' +
+      '<path d="M154 53h12M160 47v12" stroke="rgba(255,214,110,.95)" stroke-width="2" stroke-linecap="round"/>' +
+      '<rect x="72" y="42" width="30" height="22" rx="4" fill="rgba(255,255,255,.85)"/>' +
+      '<path d="M84 44v18M92 42v22" stroke="rgba(30,50,80,.55)" stroke-width="2"/>' +
+      '<path d="M214 42 L238 42" stroke="rgba(255,255,255,.8)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="214" cy="53" r="3" fill="rgba(255,255,255,.85)"/><circle cx="238" cy="53" r="3" fill="rgba(255,255,255,.85)"/>' +
+      '<path d="M214 42 L238 34" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/></svg>';
+    if(kind === 'flask') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect x="150" y="10" width="14" height="46" rx="4" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.6)"/>' +
+      '<rect x="152" y="22" width="10" height="34" rx="3" fill="rgba(140,200,240,.85)"/>' +
+      '<path d="M142 60 h30 l20 26 a9 9 0 0 1 -8 12 h-54 a9 9 0 0 1 -8 -12 z" fill="rgba(226,110,160,.55)" stroke="rgba(255,255,255,.65)" stroke-width="2"/>' +
+      '<circle cx="157" cy="46" r="2.4" fill="rgba(255,255,255,.9)"/>' +
+      '<circle cx="157" cy="56" r="2.2" fill="rgba(255,255,255,.75)"/>' +
+      '<path d="M232 34h34M232 46h34M232 58h34" stroke="rgba(255,255,255,.35)" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M214 34v24" stroke="rgba(126,240,189,.9)" stroke-width="2.4" stroke-linecap="round"/></svg>';
+    if(kind === 'cell') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<ellipse cx="160" cy="52" rx="118" ry="42" fill="rgba(126,240,189,.12)" stroke="rgba(126,240,189,.75)" stroke-width="2.4"/>' +
+      '<ellipse cx="138" cy="48" rx="26" ry="20" fill="rgba(150,190,255,.35)" stroke="rgba(190,215,255,.8)" stroke-width="1.8"/>' +
+      '<ellipse cx="86" cy="62" rx="20" ry="11" fill="rgba(240,180,120,.4)" stroke="rgba(240,190,130,.9)" stroke-width="1.6"/>' +
+      '<ellipse cx="214" cy="44" rx="18" ry="10" fill="rgba(126,220,150,.4)" stroke="rgba(150,235,175,.9)" stroke-width="1.6"/>' +
+      '<circle cx="252" cy="70" r="4.4" fill="rgba(226,150,210,.9)"/><circle cx="264" cy="62" r="4" fill="rgba(226,150,210,.7)"/>' +
+      '<circle cx="196" cy="78" r="4" fill="rgba(226,150,210,.6)"/></svg>';
+    if(kind === 'calc') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<rect x="92" y="12" width="136" height="82" rx="12" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.45)" stroke-width="2"/>' +
+      '<rect x="106" y="24" width="108" height="20" rx="5" fill="rgba(255,255,255,.75)"/>' +
+      '<text x="160" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#1d3350" direction="ltr">8+4x3-6/2</text>' +
+      '<g fill="rgba(255,255,255,.55)"><rect x="106" y="54" width="22" height="14" rx="4"/><rect x="136" y="54" width="22" height="14" rx="4"/><rect x="166" y="54" width="22" height="14" rx="4"/><rect x="196" y="54" width="18" height="14" rx="4"/>' +
+      '<rect x="106" y="74" width="22" height="14" rx="4"/><rect x="136" y="74" width="22" height="14" rx="4"/><rect x="166" y="74" width="22" height="14" rx="4"/></g>' +
+      '<rect x="196" y="74" width="18" height="14" rx="4" fill="rgba(126,240,189,.9)"/></svg>';
+    if(kind === 'gate') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M40 30h44M40 74h44" stroke="rgba(255,255,255,.7)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M84 22 h40 a30 30 0 0 1 0 60 h-40 z" fill="rgba(126,240,189,.22)" stroke="rgba(126,240,189,.9)" stroke-width="2.4"/>' +
+      '<path d="M124 52h44" stroke="rgba(255,255,255,.7)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="178" cy="52" r="6" fill="rgba(255,255,255,.85)"/>' +
+      '<g fill="rgba(255,255,255,.5)"><circle cx="40" cy="30" r="3"/><circle cx="40" cy="74" r="3"/></g>' +
+      '<text x="96" y="58" font-size="11" font-weight="700" fill="rgba(255,255,255,.9)" direction="ltr">AND</text></svg>';
     if(kind === 'net') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
       '<g stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none">' +
         '<path d="M70,72 C110,52 150,52 190,66"/><path d="M70,40 C112,34 150,42 190,58"/><path d="M190,62 C214,48 236,40 262,34"/></g>' +
