@@ -32,6 +32,7 @@ const S = {
   savedItems: ['chem3','bio3','py','ar3'],
   downloads: ['phys3:3','phys3:5','chem3:1'],
   steps: 248, stepsDay: null, stepsVids: {}, rewardCourse: '',
+  ctab: 0, copen: {},
   fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
@@ -72,6 +73,7 @@ function load(){
       if(d.notifRead) S.notifRead = true;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
+      if(d.copen && typeof d.copen === 'object') S.copen = d.copen;
     }
   }catch(e){}
 }
@@ -81,7 +83,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems, downloads: S.downloads,
-      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse,
+      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse, copen: S.copen,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
@@ -307,6 +309,65 @@ function renderFab(name){
   el.innerHTML = '<button class="fab' + (S.fabHide ? ' hide' : '') + '" data-act="supportSheet" aria-label="الدعم الفني">' + icon('headset', 22) + '</button>';
 }
 
+/* ---------- صفحة الكورس: التابّين والسوايب ---------- */
+function syncPaneH(){
+  const panes = document.getElementById('cpanes');
+  if(!panes) return;
+  const p = document.getElementById('cpane-' + (S.ctab ? 1 : 0));
+  if(p && p.offsetHeight) panes.style.height = p.offsetHeight + 'px';
+}
+function applyCourseTab(){
+  const panes = document.getElementById('cpanes');
+  const track = document.getElementById('ctrack');
+  if(!panes || !track) return;
+  const i = S.ctab ? 1 : 0;
+  track.classList.toggle('p1', i === 1);
+  const tabs = document.querySelectorAll('.ctabs .ctab');
+  for(let k = 0; k < tabs.length; k++) tabs[k].classList.toggle('on', k === i);
+  const ink = document.querySelector('.ctab-ink');
+  if(ink) ink.classList.toggle('i1', i === 1);
+  syncPaneH();
+}
+function wireCourseTabs(){
+  const panes = document.getElementById('cpanes');
+  const track = document.getElementById('ctrack');
+  if(!panes || !track) return;
+  syncPaneH();
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = false, decided = false;
+  const w = function(){ return panes.clientWidth || 1; };
+  const base = function(){ return S.ctab ? -w() : 0; };
+  panes.addEventListener('pointerdown', function(e){
+    drag = true; decided = false; x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0;
+    track.style.transition = 'none';
+    try{ panes.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  panes.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    if(!decided){
+      if(Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      decided = true;
+      if(Math.abs(dy) > Math.abs(dx)){ drag = false; track.style.transition = ''; track.style.transform = ''; return; }
+    }
+    const lim = w();
+    let off = base() + dx;
+    if(off > 0) off = off * 0.25;
+    if(off < -lim) off = -lim + (off + lim) * 0.25;
+    track.style.transform = 'translateX(' + off + 'px)';
+  });
+  const end = function(){
+    if(!drag) return;
+    drag = false;
+    track.style.transition = '';
+    track.style.transform = '';
+    if(Math.abs(dx) > Math.min(64, w() * 0.2)) S.ctab = dx < 0 ? 1 : 0;
+    dx = 0;
+    applyCourseTab();
+  };
+  panes.addEventListener('pointerup', end);
+  panes.addEventListener('pointercancel', end);
+}
+
 function render(){
   const { name, args } = parseRoute();
   const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
@@ -326,6 +387,7 @@ function render(){
   const tb = document.getElementById('tabbar');
   if(tb) tb.classList.remove('hide');
   S.fabHide = false;
+  if(route === 'course') wireCourseTabs();
   if(route === 'assistant') scrollChat();
 }
 function scrollChat(){
@@ -604,6 +666,22 @@ const ACT = {
     window.open(link, '_blank');
     S.supMsg = ''; save(); closeSheet();
     toast(SUPPORT_WA ? 'فاتحلك واتساب الدعم' : 'الرسالة اتنسخت — رقم الدعم هيتضاف قريب');
+  },
+  /* ---- صفحة الكورس: تابّين + فصول ---- */
+  courseTab(v){
+    S.ctab = parseInt(v, 10) ? 1 : 0;
+    applyCourseTab();
+  },
+  chapTog(v){
+    const k = String(v);
+    if(!S.copen) S.copen = {};
+    if(S.copen[k]) delete S.copen[k]; else S.copen[k] = 1;
+    save();
+    const el = document.querySelector('[data-chap="' + k + '"]');
+    if(el) el.classList.toggle('open', !!S.copen[k]);
+    syncPaneH();
+    setTimeout(syncPaneH, 120);
+    setTimeout(syncPaneH, 360);
   },
   /* ---- المظهر: حجم النص، اللون، الحواف ---- */
   setFs(v){ S.fs = v === 's' ? 0.92 : v === 'l' ? 1.1 : 1; save(); applyLook(); syncAppearance(); },
