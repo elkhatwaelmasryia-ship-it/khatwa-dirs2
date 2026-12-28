@@ -10,7 +10,7 @@
   /* ---------- ستايل الوحدة ---------- */
   if(!document.getElementById('kg-css')){
     var lk = document.createElement('link');
-    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=3';
+    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=4';
     document.head.appendChild(lk);
   }
 
@@ -36,17 +36,18 @@
 
   /* ---------- الألعاب ---------- */
   var GAMES = [
-    { id:'vitals', n:'غرفة الطوارئ', s:'اقرأ العلامات الحيوية وقرّر',
+    { id:'vitals', track:'nurse', n:'غرفة الطوارئ', s:'اقرأ العلامات الحيوية وقرّر',
       goal:'تفرّق بين القراءة الطبيعية وغير الطبيعية في النبض والحرارة والضغط والتنفس والأكسجين، وتحدد أول تصرف صح مع المريض.',
       ch:'العلامات الحيوية', mins:'٤ دقايق', lvl:'أساسي', art:'mon' },
-    { id:'sterile', n:'غرفة التعقيم', s:'رتّب خطوات الغيار المعقّم',
+    { id:'sterile', track:'nurse', n:'غرفة التعقيم', s:'رتّب خطوات الغيار المعقّم',
       goal:'ترتّب إجراء تغيير الغيار المعقّم بالترتيب الصح، من نظافة اليدين لحد تغطية الجرح وكتابة البيانات.',
       ch:'مكافحة العدوى والعناية بالجروح', mins:'٣ دقايق', lvl:'متوسط', art:'glove' },
-    { id:'inject', n:'خريطة الحقن', s:'حدّد مكان الحقن الصح',
+    { id:'inject', track:'nurse', n:'خريطة الحقن', s:'حدّد مكان الحقن الصح',
       goal:'تختار مكان الحقن العضلي وتحت الجلد حسب السن وكتلة العضل، وتعرف الزاوية وحجم الإبرة لكل حالة.',
       ch:'إعطاء الأدوية', mins:'٣ دقايق', lvl:'متقدم', art:'syr' }
   ];
   function gmeta(id){ for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===id) return GAMES[i]; return null; }
+  var START = {};
 
   var TRACKS = [
     { id:'nurse', n:'التمريض', live:true },
@@ -153,6 +154,22 @@
       '<circle cx="201" cy="88" r="3.2" fill="rgba(126,240,189,.95)"/>' +
       '<circle cx="201" cy="97" r="2.2" fill="rgba(126,240,189,.6)"/>' +
       '<path d="M232 30l12 0M238 24l0 12" stroke="rgba(126,240,189,.85)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+    if(kind === 'map') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M96,26 C132,26 158,46 158,70 C158,92 132,104 96,104 C60,104 34,92 34,70 C34,46 60,26 96,26 Z" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.45)" stroke-dasharray="5 4" stroke-width="1.6"/>' +
+      '<path d="M96,40 C122,40 140,54 140,70 C140,86 122,96 96,96 C70,96 52,86 52,70 C52,54 70,40 96,40 Z" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 4" stroke-width="1.6"/>' +
+      '<path d="M96,54 C112,54 122,61 122,70 C122,79 112,86 96,86 C80,86 70,79 70,70 C70,61 80,54 96,54 Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.6)" stroke-dasharray="5 4" stroke-width="1.6"/>' +
+      '<path d="M206,8 C196,40 226,62 214,96" fill="none" stroke="rgba(140,205,240,.55)" stroke-width="16" stroke-linecap="round"/>' +
+      '<circle cx="252" cy="34" r="5" fill="rgba(126,240,189,.95)"/>' +
+      '<circle cx="272" cy="76" r="5" fill="rgba(255,255,255,.75)"/>' +
+      '<path d="M246,34 L268,76" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    if(kind === 'net') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g stroke="rgba(255,255,255,.5)" stroke-width="2" fill="none">' +
+        '<path d="M70,72 C110,52 150,52 190,66"/><path d="M70,40 C112,34 150,42 190,58"/><path d="M190,62 C214,48 236,40 262,34"/></g>' +
+      '<g fill="rgba(255,255,255,.85)">' +
+        '<rect x="52" y="58" width="22" height="16" rx="3"/><rect x="52" y="26" width="22" height="16" rx="3"/></g>' +
+      '<rect x="182" y="50" width="26" height="18" rx="4" fill="rgba(126,240,189,.9)"/>' +
+      '<rect x="250" y="22" width="26" height="18" rx="4" fill="rgba(255,255,255,.7)"/>' +
+      '<circle cx="205" cy="59" r="3" fill="#0b2a52"/><circle cx="63" cy="66" r="3" fill="#0b2a52"/><circle cx="263" cy="31" r="3" fill="#0b2a52"/></svg>';
     return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
       '<rect x="96" y="42" width="104" height="26" rx="6" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.8)" stroke-width="2"/>' +
       '<path d="M110 42v26 M126 42v26 M142 42v26 M158 42v26 M174 42v26" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>' +
@@ -193,23 +210,22 @@
           (x.live ? '' : ' <i>قريبًا</i>') + '</button>';
       }).join('') + '</div>';
 
-    if(t !== 'nurse'){
-      var s = SOON[t];
+    var list = GAMES.filter(function(g){ return (g.track || 'nurse') === t; });
+    if(!list.length){
+      var s2 = SOON[t] || { i:'clock', t:'المسار ده', s:'المحتوى بيتجهّز على منهج الأكاديمية.' };
       return head +
         '<div class="kg-lead">' + icon('spark', 15) +
-          '<span><b>' + s.t + '</b><br>' + s.s + '</span></div>' +
+          '<span><b>' + s2.t + '</b><br>' + s2.s + '</span></div>' +
         '<div class="kg-soon"><span class="kg-soonic">' + icon('clock', 17) + '</span>' +
           '<span><b>المرحلة الجاية</b><span>المحتوى العلمي بيتجهّز على منهج الأكاديمية، وأول ما يخلص بينزل هنا بنفس الشكل اللي شايفه في التمريض.</span></span></div>' +
-        '<div class="kg-soon"><span class="kg-soonic">' + icon('medal', 17) + '</span>' +
-          '<span><b>اللي جاهز دلوقتي</b><span>٣ ألعاب تمريض شغالة: علامات حيوية، غيار معقّم، وأماكن الحقن.</span></span></div>' +
         '</div>';
     }
 
     return head +
       '<div class="kg-lead">' + icon('question', 15) +
         '<span><b>إزاي تلعب؟</b> اسحب البطاقة وحطها في مكانها — أو المس البطاقة الأول وبعدين المس المكان. كل لعبة بتديك نتيجة وتقييم لكل إجابة، و<b>+2 خطوة</b> على حسابك أول مرة تلعبها في اليوم.</span></div>' +
-      '<div class="kg-sec-t">ألعاب التمريض · ٣ ألعاب</div>' +
-      GAMES.map(function(g){
+      '<div class="kg-sec-t">' + TRACKS.filter(function(x){ return x.id===t; })[0].n + ' · ' + ar(list.length) + ' ' + (list.length===1?'لعبة':'ألعاب') + '</div>' +
+      list.map(function(g){
         var b = KG.best[g.id] || 0;
         return '<button class="kg-gcard" data-kg="open" data-v="' + g.id + '">' +
           '<span class="kg-gart">' + art(g.art) +
@@ -502,11 +518,12 @@
 
     if(act === 'track'){ KG.track = v; paint(hub()); return; }
     if(act === 'open'){
-      if(v==='vitals') startVitals(); else if(v==='sterile') startSterile(); else startInject();
+      if(START[v]) START[v]();
+      else if(v==='vitals') startVitals(); else if(v==='sterile') startSterile(); else startInject();
       return;
     }
     if(act === 'hub'){ KG.sel=null; KG.st=null; paint(hub()); return; }
-    if(act === 'again'){ if(v==='vitals') startVitals(); else if(v==='sterile') startSterile(); else startInject(); return; }
+    if(act === 'again'){ if(START[v]) START[v](); else if(v==='vitals') startVitals(); else if(v==='sterile') startSterile(); else startInject(); return; }
 
     if(act === 'pick'){ KG.sel = (KG.sel === v) ? null : v; paint(vitalsView()); return; }
     if(act === 'bin'){
@@ -607,5 +624,11 @@
 
   /* ---------- الهوك في المنصة ---------- */
   V.games = function(){ return hub(); };
-  window.KGAMES = { hub:hub, GAMES:GAMES, state:KG };
+  window.KGAMES = {
+    hub: hub, GAMES: GAMES, state: KG,
+    register: function(def){ if(!def || !def.meta || !def.start) return; GAMES.push(def.meta); START[def.meta.id] = def.start; },
+    api: { paint:paint, shell:shell, finish:finish, ar:ar, icon:icon, refreshRing:refreshRing,
+           startGame:function(){ document.body.classList.add('kg-playing'); },
+           clearGame:function(){ document.body.classList.remove('kg-playing'); } }
+  };
 })();
