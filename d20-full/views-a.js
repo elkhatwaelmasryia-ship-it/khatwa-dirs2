@@ -670,27 +670,32 @@ V.course = function(args){
   ];
   const ratePane =
     '<div class="crate">' +
-      '<div class="crate-top"><div><b class="crate-n num" dir="ltr">' + c.rating + '</b>' +
-        '<span class="tiny">من 5 · <span class="num">' + c.votes + '</span> تقييم</span></div>' +
-        starsHtml(c.rating) + '</div>' +
-      '<div class="crate-mine"><span class="tiny">قيّم الكورس</span>' +
+      '<div class="crate-top">' +
+        '<b class="crate-n num" dir="ltr">' + c.rating + '</b>' +
+        '<div class="crate-starsview">' + starsHtml(c.rating) + '</div>' +
+        '<span class="tiny crate-votes"><span class="num">' + c.votes + '</span> تقييم</span>' +
+      '</div>' +
+      '<div class="crate-mine">' +
+        '<b class="crate-mine-t">قيّم الكورس</b>' +
         '<div class="crate-stars">' + [1,2,3,4,5].map(i =>
           '<button class="cstar' + (myRate >= i ? ' on' : '') + '" data-act="courseRate" data-v="' + c.id + ':' + i + '" aria-label="' + i + ' نجوم">' + starSvg() + '</button>').join('') + '</div>' +
-        '<span class="crate-note tiny" id="crate-note">' + (myRate ? 'شكراً — سجّلنا تقييمك ' + myRate + ' من 5' : 'لسه مقيّمتش') + '</span>' +
+        '<span class="crate-note tiny" id="crate-note">' + (myRate ? 'شكراً — سجّلنا تقييمك ' + myRate + ' من ٥' : 'اضغط على النجوم') + '</span>' +
       '</div>' +
     '</div>' +
     '<div class="rv-list">' + REVIEWS.map(r =>
-      '<div class="rv"><div class="rv-h"><b>' + r[0] + '</b>' +
-        '<span class="rv-stars">' + [1,2,3,4,5].map(i => '<span class="' + (i <= r[1] ? 'on' : '') + '">' + starSvg() + '</span>').join('') + '</span></div>' +
-        '<p>' + r[2] + '</p></div>').join('') + '</div>';
-  const open = S.copen || {};
+      '<div class="rv">' +
+        '<div class="rv-h"><b>' + r[0] + '</b>' +
+          '<span class="rv-stars">' + [1,2,3,4,5].map(i => '<span class="' + (i <= r[1] ? 'on' : '') + '">' + starSvg() + '</span>').join('') + '</span>' +
+        '</div>' +
+        '<p>' + r[2] + '</p>' +
+      '</div>').join('') + '</div>';
+
   const totalDone = c.chapters.reduce((a, ch) => a + ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length, 0);
 
   /* تاب المحتوى: فصول تفتح وتقفل */
   const contentPane = c.chapters.map((ch, ci) => {
     const chDone = ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length;
-    const isOpen = !!open[c.id + ':' + ci];
-    return '<div class="chap' + (isOpen ? ' open' : '') + '" data-chap="' + c.id + ':' + ci + '">' +
+    return '<div class="chap" data-chap="' + c.id + ':' + ci + '">' +
       '<button class="chap-head" data-act="chapTog" data-v="' + c.id + ':' + ci + '">' +
         '<span class="chap-n">' + (ci + 1) + '</span>' +
         '<span class="grow"><b>' + chapName(ci) + '</b>' +
@@ -699,13 +704,15 @@ V.course = function(args){
       '</button>' +
       '<div class="chap-body"><div class="chap-inner">' +
         ch.lessons.map(l => {
-          const done = l.done || isDone(c.id, l.n);
+          const dn = l.done || isDone(c.id, l.n);
           const locked = !en;
-          return '<div class="lesson' + (done ? ' done' : '') + (locked ? ' locked' : '') + '" ' +
+          const wp = (!dn && !locked && l.watched) ? Math.max(3, Math.min(96, l.watched)) : 0;
+          return '<div class="lesson' + (dn ? ' done' : '') + (locked ? ' locked' : '') + (wp ? ' has-prog' : '') + '" ' +
             (locked ? 'data-act="pay" data-v="' + c.id + '"' : 'data-go="lesson/' + c.id + '/' + l.n + '"') + '>' +
-            '<span class="n">' + (done ? icon('check', 13) : locked ? icon('lock', 12) : l.n) + '</span>' +
-            '<span class="grow"><b>' + l.title + '</b><span class="tiny">' + l.dur + (done ? ' · مكتمل' : '') + '</span></span>' +
+            '<span class="n">' + (dn ? icon('check', 13) : locked ? icon('lock', 12) : l.n) + '</span>' +
+            '<span class="grow"><b>' + l.title + '</b><span class="tiny">' + l.dur + (dn ? ' · مكتمل' : wp ? ' · شفت <span class="num">' + wp + '%</span>' : '') + '</span></span>' +
             '<span style="color:var(--ink-3)">' + (locked ? '' : icon('play', 15)) + '</span>' +
+            (wp ? '<span class="lprog"><i style="width:' + wp + '%"></i></span>' : '') +
           '</div>';
         }).join('') +
         (chDone === ch.lessons.length ? '<div class="chap-done">' + icon('check', 12) + ' خلصت الفصل ده</div>' : '') +
@@ -772,11 +779,11 @@ V.course = function(args){
         '<div class="ctab-head"><span class="tiny">' + c.chapters.length + ' فصول · ' + c.lessons + ' درس</span>' +
           (en ? '<span class="tiny"><span class="num" dir="ltr">' + totalDone + ' / ' + c.lessons + '</span> مكتمل</span>' : '') +
         '</div>' + contentPane +
+        '<div class="course-end">' + enrollCard + '</div>' +
       '</div>' +
       '<div class="cpane" id="cpane-1">' + aboutPane + '</div>' +
       '<div class="cpane" id="cpane-2">' + ratePane + '</div>' +
     '</div></div>' +
 
-    '<div class="sec course-end">' + enrollCard + '</div>' +
   '</div>';
 };
