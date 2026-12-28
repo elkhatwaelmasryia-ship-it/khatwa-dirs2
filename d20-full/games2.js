@@ -12,7 +12,7 @@
   /* ستايل الدفعة */
   if(!document.getElementById('k2-css')){
     var lk = document.createElement('link');
-    lk.id = 'k2-css'; lk.rel = 'stylesheet'; lk.href = 'games2.css?v=4';
+    lk.id = 'k2-css'; lk.rel = 'stylesheet'; lk.href = 'games2.css?v=9';
     document.head.appendChild(lk);
   }
 

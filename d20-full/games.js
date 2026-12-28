@@ -10,7 +10,7 @@
   /* ---------- ستايل الوحدة ---------- */
   if(!document.getElementById('kg-css')){
     var lk = document.createElement('link');
-    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=4';
+    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=9';
     document.head.appendChild(lk);
   }
 

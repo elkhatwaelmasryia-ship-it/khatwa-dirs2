@@ -14,7 +14,7 @@
 
   if(!document.getElementById('k3-css')){
     var lk = document.createElement('link');
-    lk.id = 'k3-css'; lk.rel = 'stylesheet'; lk.href = 'games3.css?v=5';
+    lk.id = 'k3-css'; lk.rel = 'stylesheet'; lk.href = 'games3.css?v=9';
     document.head.appendChild(lk);
   }
 
@@ -159,9 +159,9 @@
     var s2 = '<svg class="k3-flask" viewBox="0 0 240 200" aria-hidden="true">';
     s2 += '<rect x="104" y="14" width="22" height="150" rx="5" fill="rgba(255,255,255,.65)" stroke="#9fb3cd" stroke-width="1.6"/>';
     /* سائل من فوق لحد 20 */
-    s2 += '<rect x="107" y="17" width="16" height="66" rx="3" fill="#8fb6d8"/>';
+    s2 += '<rect x="107" y="17" width="16" height="33" rx="3" fill="#8fb6d8"/>';
     /* التقوّس */
-    s2 += '<path d="M107 83 q8 7 16 0" fill="#6fa3cc" stroke="#4f86b3" stroke-width="1.2"/>';
+    s2 += '<path d="M107 50 q8 7 16 0" fill="#6fa3cc" stroke="#4f86b3" stroke-width="1.2"/>';
     /* تدريجات */
     for(var i=0;i<=8;i++){
       var y = 17 + i * 16.5;
