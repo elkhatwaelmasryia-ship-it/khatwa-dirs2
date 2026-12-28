@@ -3,6 +3,13 @@
    بتقرأ متغيرات المنصة كلها: الثيم، لون الأكسنت، الحواف، حجم الخط
    ============================================================ */
 
+.kg-scr{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.kg-playing #tabbar{display:none!important}
+body.kg-playing .kg-scr{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.kg-vital,.kg-step,.kg-syr{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.kg-bins.await .kg-bin{border-color:var(--accent);animation:kgbin 1.5s ease-in-out infinite}
+@keyframes kgbin{0%,100%{box-shadow:var(--in-sm)}50%{box-shadow:0 0 0 2px rgba(var(--accent-rgb),.35),var(--in-sm);color:var(--accent)}}
+
 /* ---------- مركز الألعاب ---------- */
 .kg-tracks{display:flex;flex-wrap:wrap;gap:7px;padding:2px 2px 10px;margin:0}
 .kg-tracks::-webkit-scrollbar{display:none}
