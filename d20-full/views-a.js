@@ -614,81 +614,41 @@ V.courses = function(){
 };
 
 /* ---------- صفحة الكورس ---------- */
+function starSvg(){
+  return '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="m12 4 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.7l5.4-.8z"/></svg>';
+}
+function starsHtml(r){
+  const pct = Math.max(0, Math.min(100, (r / 5) * 100));
+  let row = '';
+  for(let i = 0; i < 5; i++) row += starSvg();
+  return '<span class="stars"><span class="stars-bg">' + row + '</span>' +
+    '<span class="stars-fg" style="width:' + pct.toFixed(1) + '%">' + row + '</span></span>';
+}
+function chapName(i){
+  const N = ['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+  return 'الفصل ' + (N[i] || (i + 1));
+}
 V.course = function(args){
   const c = courseById(args[0]) || DB.courses[0];
   const en = isEnrolled(c);
   const prog = courseProgress(c);
-  return '<div class="screen tight">' +
-    '<div class="cover" style="height:172px;border-radius:22px">' + art(c.art) +
-      '<div class="ct" style="padding:14px">' +
-        '<div class="top"><span class="pill">' + c.subject + '</span>' +
-          '<span class="pill" style="background:rgba(255,255,255,.22)">' + c.level + '</span></div>' +
-        '<div class="btm">' +
-          '<div><h4 style="font-size:16px;margin-bottom:3px">' + c.title + '</h4>' +
-          '<div class="sub">' + c.teacher + '</div></div>' +
-          (en ? '<span class="price">' + prog + '% مكتمل</span>' : '') +
-        '</div>' +
-      '</div>' +
-    '</div>' +
+  const tab = S.ctab ? 1 : 0;
+  const open = S.copen || {};
+  const totalDone = c.chapters.reduce((a, ch) => a + ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length, 0);
 
-    '<div class="card" style="margin-top:14px;padding:14px">' +
-      '<div class="row">' +
-        '<div class="grow"><b style="font-size:14px">' + c.title + '</b>' +
-          '<div class="meta"><span>' + c.teacher + '</span>' +
-          '<span class="inline" style="gap:3px;color:#a97f45">' + icon('star', 12) + '<span class="num">' + c.rating + '</span> (' + c.votes + ')</span></div>' +
-        '</div>' +
-        '<button class="icon-btn" data-go="teacher/' + c.tid + '" aria-label="صفحة المدرس">' + icon('user', 18) + '</button>' +
-      '</div>' +
-      '<div class="wrap" style="margin-top:12px">' +
-        '<span class="chip tag">' + icon('play', 12) + ' ' + c.lessons + ' درس</span>' +
-        '<span class="chip tag">' + icon('clock', 12) + ' ' + c.hours + ' ساعة</span>' +
-        '<span class="chip tag">' + icon('award', 12) + ' شهادة إتمام</span>' +
-        '<span class="chip tag">' + icon('download', 12) + ' مذكرات PDF</span>' +
-      '</div>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      (en
-        ? '<div class="card press" style="padding:13px">' +
-            '<div class="inline" style="justify-content:space-between"><span class="inline" style="gap:7px"><span class="badge ok">' + icon('check', 12) + ' أنت مشترك</span>' +
-            (isFreeCourse(c)
-              ? '<span class="tiny is-free"><s>مجاني</s></span>'
-              : '<span class="tiny muted"><s>' + c.price.toLocaleString('en-US') + ' ج.م</s></span>') +
-            '</span>' +
-            '<span class="tiny">تقدّمك <span class="num" dir="ltr">' + prog + '%</span></span></div>' +
-            '<div class="bar thin" style="margin-top:9px"><i style="width:' + prog + '%"></i></div>' +
-          '</div>'
-        : (isFreeCourse(c)
-          ? '<div class="card gloss" style="padding:14px">' +
-              '<div class="inline" style="justify-content:space-between;align-items:flex-end">' +
-                '<div><span class="tiny">سعر الكورس كامل</span>' +
-                  '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">مجاني</span></div></div>' +
-                '<button class="btn is-free" data-act="enrollFree" data-v="' + c.id + '">مجاني</button>' +
-              '</div>' +
-            '</div>'
-          : '<div class="card gloss" style="padding:14px">' +
-              '<div class="inline" style="justify-content:space-between;align-items:flex-end">' +
-                '<div><span class="tiny">سعر الكورس كامل</span>' +
-                  '<div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">' + money(c.price) + '</span>' +
-                  '<span class="old">' + c.old + ' ج.م</span></div></div>' +
-                '<button class="btn" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button>' +
-              '</div>' +
-            '</div>')) +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>عن الكورس</h2></div>' +
-      '<p class="small muted" style="margin:0;line-height:1.85">' + c.about + '</p>' +
-    '</div>' +
-
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>محتوى الكورس</h2><span class="tiny">' + c.chapters.length + ' فصول · ' + c.lessons + ' درس</span></div>' +
-      c.chapters.map((ch, ci) => {
-        const chDone = ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length;
-        return '<div class="chapter-head">' +
-          '<div class="inline" style="gap:8px"><span class="ava sm">' + (ci + 1) + '</span><b>' + ch.title + '</b></div>' +
-          '<span class="tiny" dir="ltr">' + chDone + ' / ' + ch.lessons.length + '</span>' +
-        '</div>' +
+  /* تاب المحتوى: فصول تفتح وتقفل */
+  const contentPane = c.chapters.map((ch, ci) => {
+    const chDone = ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length;
+    const isOpen = !!open[c.id + ':' + ci];
+    return '<div class="chap' + (isOpen ? ' open' : '') + '" data-chap="' + c.id + ':' + ci + '">' +
+      '<button class="chap-head" data-act="chapTog" data-v="' + c.id + ':' + ci + '">' +
+        '<span class="chap-n">' + (ci + 1) + '</span>' +
+        '<span class="grow"><b>' + chapName(ci) + '</b>' +
+          '<span class="tiny">' + ch.title + ' · ' + ch.lessons.length + ' دروس</span></span>' +
+        '<span class="chap-chev">' + icon('chevDown', 15) + '</span>' +
+      '</button>' +
+      '<div class="chap-body"><div class="chap-inner">' +
         ch.lessons.map(l => {
           const done = l.done || isDone(c.id, l.n);
           const locked = !en;
@@ -698,9 +658,74 @@ V.course = function(args){
             '<span class="grow"><b>' + l.title + '</b><span class="tiny">' + l.dur + (done ? ' · مكتمل' : '') + '</span></span>' +
             '<span style="color:var(--ink-3)">' + (locked ? '' : icon('play', 15)) + '</span>' +
           '</div>';
-        }).join('');
-      }).join('') +
-      (!en ? '<div class="locked-note">' + icon('lock', 14) + ' الفصول مقفولة لحد ما تشترك في الكورس</div>' : '') +
+        }).join('') +
+        (chDone === ch.lessons.length ? '<div class="chap-done">' + icon('check', 12) + ' خلصت الفصل ده</div>' : '') +
+      '</div></div>' +
+    '</div>';
+  }).join('') +
+  (!en ? '<div class="locked-note">' + icon('lock', 14) + ' الفصول مقفولة لحد ما تشترك في الكورس</div>' : '');
+
+  /* تاب عن الكورس */
+  const aboutPane =
+    '<div class="about-card"><p class="small" style="margin:0;line-height:1.9">' + c.about + '</p></div>' +
+    '<div class="info-list">' +
+      [['play', 'عدد الدروس', c.lessons + ' درس'],
+       ['clock', 'مدة الكورس', c.hours + ' ساعة'],
+       ['layers', 'المستوى', c.level],
+       ['award', 'شهادة إتمام', 'معتمدة'],
+       ['doc', 'مذكرات', 'PDF مع كل فصل'],
+       ['user', 'المدرّس', c.teacher]].map(r =>
+        '<div class="info-row"><span class="info-ic">' + icon(r[0], 15) + '</span>' +
+          '<span class="grow">' + r[1] + '</span><b>' + r[2] + '</b></div>').join('') +
+    '</div>';
+
+  const enrollCard = en
+    ? '<div class="card sub-block">' +
+        '<div class="inline" style="justify-content:space-between;align-items:center">' +
+          '<span class="badge ok">' + icon('check', 12) + ' أنت مشترك</span>' +
+          '<span class="sub-prog"><span class="num" dir="ltr">' + prog + '%</span><span class="tiny">تقدّمك</span></span>' +
+        '</div>' +
+        '<div class="bar thin" style="margin-top:11px"><i style="width:' + prog + '%"></i></div>' +
+        '<div class="sub-foot"><span class="tiny">' + totalDone + ' من ' + c.lessons + ' درس مكتمل</span>' +
+          '<button class="btn sm primary" data-go="lesson/' + c.id + '/' + nextLessonOf(c).n + '">كمّل من حيث وقفت</button></div>' +
+      '</div>'
+    : (isFreeCourse(c)
+      ? '<div class="card gloss" style="padding:14px"><div class="inline" style="justify-content:space-between;align-items:flex-end">' +
+          '<div><span class="tiny">سعر الكورس كامل</span><div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">مجاني</span></div></div>' +
+          '<button class="btn is-free" data-act="enrollFree" data-v="' + c.id + '">مجاني</button></div></div>'
+      : '<div class="card gloss" style="padding:14px"><div class="inline" style="justify-content:space-between;align-items:flex-end">' +
+          '<div><span class="tiny">سعر الكورس كامل</span><div class="price-line" style="margin-top:2px"><span style="font-size:20px;font-weight:700;letter-spacing:-.5px">' + money(c.price) + '</span>' +
+          '<span class="old">' + c.old + ' ج.م</span></div></div>' +
+          '<button class="btn" style="background:rgba(255,255,255,.94);color:#0a3f7d;box-shadow:0 8px 18px -10px rgba(0,0,0,.55)" data-act="pay" data-v="' + c.id + '">اشترك في الكورس</button></div></div>');
+
+  return '<div class="screen tight">' +
+    '<div class="cover ccover">' + art(c.art) + '</div>' +
+
+    '<div class="card cinfo">' +
+      '<div class="cinfo-h"><h1 class="cinfo-t">' + c.subject + '</h1>' +
+        '<span class="cinfo-lvl">' + c.stage + '</span></div>' +
+      '<div class="cteach"><span>' + c.teacher + '</span>' + vbadge() + '</div>' +
+      '<div class="rate-row">' + starsHtml(c.rating) +
+        '<span class="rate-n num" dir="ltr">' + c.rating + '</span>' +
+        '<span class="rate-more"><span class="num">' + c.votes + '</span>' + icon('chev', 13) + '</span>' +
+      '</div>' +
     '</div>' +
+
+    '<div class="ctabs" role="tablist">' +
+      '<span class="ctab-ink' + (tab ? ' i1' : '') + '"></span>' +
+      '<button class="ctab' + (tab ? '' : ' on') + '" role="tab" data-act="courseTab" data-v="0">المحتوى</button>' +
+      '<button class="ctab' + (tab ? ' on' : '') + '" role="tab" data-act="courseTab" data-v="1">عن الكورس</button>' +
+    '</div>' +
+
+    '<div class="cpanes" id="cpanes"><div class="ctrack' + (tab ? ' p1' : '') + '" id="ctrack">' +
+      '<div class="cpane" id="cpane-0">' +
+        '<div class="ctab-head"><span class="tiny">' + c.chapters.length + ' فصول · ' + c.lessons + ' درس</span>' +
+          (en ? '<span class="tiny"><span class="num" dir="ltr">' + totalDone + ' / ' + c.lessons + '</span> مكتمل</span>' : '') +
+        '</div>' + contentPane +
+      '</div>' +
+      '<div class="cpane" id="cpane-1">' + aboutPane + '</div>' +
+    '</div></div>' +
+
+    '<div class="sec course-end">' + enrollCard + '</div>' +
   '</div>';
 };
