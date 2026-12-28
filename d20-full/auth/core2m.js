@@ -1,10 +1,10 @@
-/* الخطوة أكاديمي — محرك مسار الدخول المشترك بين الاتجاهات (v1..v5) */
+/* الخطوة أكاديمي — m1 «هادئ» : محرك مسار الدخول الكامل (سبلاش ← نوع ← حساب ← كود ← مرحلة ← خلاص) */
 (function(){
   'use strict';
   var V = window.V || {};
   var LOGO = V.logo || '../../assets/opt/logo-mark.png';
   var app = document.getElementById('app');
-  var S = { name:'', phone:'', pass:'', pass2:'', type:'', stage:'', terms:false, code:'', flow:'signup' };
+  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup' };
 
   var LINE = {
     back:'<path d="M9 6l6 6-6 6"/>',
@@ -16,27 +16,18 @@
     check:'<path d="M4.5 12.5l5 5 10-11"/>',
     lock:'<rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.6a4 4 0 018 0V10"/>',
     phone:'<rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M10.6 18.2h2.8"/>',
-    arrow:'<path d="M5 12h13"/><path d="M12 5.5l6.5 6.5-6.5 6.5"/>',
+    shield:'<path d="M12 3.2l7 2.8v5.4c0 4.2-2.9 7.6-7 9.4-4.1-1.8-7-5.2-7-9.4V6z"/><path d="M9 12l2.2 2.2L15.4 10"/>',
     google:'<path fill="#4285F4" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34A853" stroke="none" d="M12 22c2.7 0 4.9-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 01-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#FBBC05" stroke="none" d="M6.4 14a6 6 0 010-3.8V7.6H3.1a10 10 0 000 8.9L6.4 14z"/><path fill="#EA4335" stroke="none" d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 003.1 7.6L6.4 10A5.9 5.9 0 0112 5.9z"/>',
     apple:'<path fill="#0b1420" stroke="none" d="M16.1 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.4zM14.3 5.6c.6-.7 1-1.7.9-2.6-.9.1-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2z"/>'
   };
-  var SOLID = {
-    back:LINE.back, eye:LINE.eye, eyeOff:LINE.eyeOff, check:LINE.check, lock:LINE.lock, phone:LINE.phone, arrow:LINE.arrow,
-    google:LINE.google, apple:LINE.apple,
-    user:'<path fill="currentColor" stroke="none" d="M12 3.2a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zM12 13.2c-4 0-7.2 2.2-7.2 5.2 0 .8.6 1.4 1.4 1.4h11.6c.8 0 1.4-.6 1.4-1.4 0-3-3.2-5.2-7.2-5.2z"/>',
-    teacher:'<path fill="currentColor" stroke="none" d="M11.4 3.4a1.4 1.4 0 011.2 0l8 3.9a.9.9 0 010 1.6l-8 3.9a1.4 1.4 0 01-1.2 0l-8-3.9a.9.9 0 010-1.6l8-3.9zM5.6 12.1v3.6c0 2 2.9 3.6 6.4 3.6s6.4-1.6 6.4-3.6v-3.6l-5.8 2.8a1.4 1.4 0 01-1.2 0l-5.8-2.8z"/>',
-    parent:'<path fill="currentColor" stroke="none" d="M8.4 3.6a3.4 3.4 0 100 6.8 3.4 3.4 0 000-6.8zM16.6 4.9a2.8 2.8 0 100 5.6 2.8 2.8 0 000-5.6zM8.4 11.6c-3.3 0-6 2-6 4.6 0 .8.6 1.4 1.4 1.4h9.2c.8 0 1.4-.6 1.4-1.4 0-2.6-2.7-4.6-6-4.6zM16.6 11.8c-.5 0-1 0-1.4.2 1.4 1.1 2.3 2.6 2.3 4.2 0 .5-.1 1-.3 1.4h2.2c.8 0 1.4-.6 1.4-1.4 0-2.4-2.2-4.4-4.2-4.4z"/>'
-  };
-  var IC = V.icons === 'solid' ? SOLID : LINE;
 
-  function svg(p, size, cls){
-    return '<svg class="' + (cls||'') + '" width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (V.stroke||1.7) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  function svg(p, size){
+    return '<svg width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (V.stroke||1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
   }
   function solid(p, size){
     return '<svg width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
   }
 
-  /* sheet + toast */
   var wrap = document.getElementById('sheet-wrap'), sheet = document.getElementById('sheet');
   function openSheet(html){ sheet.innerHTML = '<div class="grab"></div>' + html; wrap.classList.add('open'); wrap.setAttribute('aria-hidden','false'); }
   function closeSheet(){ wrap.classList.remove('open'); wrap.setAttribute('aria-hidden','true'); }
@@ -48,154 +39,153 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  /* router */
-  var ROUTES = ['splash','login','signup','otp','type','stage','done','forgot'];
+  var ROUTES = ['splash','type','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   function go(r){ location.hash = '#/' + r; }
   window.addEventListener('hashchange', render);
   var timers = [];
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
-  function render(){
-    clearTimers();
-    var r = route();
-    if(ROUTES.indexOf(r) < 0) r = 'splash';
-    app.innerHTML = VIEW[r]();
-    document.body.setAttribute('data-screen', r);
-    if(r === 'splash' && location.search.indexOf('hold') < 0){
-      timers.push(setTimeout(function(){ go('login'); }, 2400));
-    }
-    if(r === 'otp') startCountdown();
-    if(r === 'otp'){
-      var first = document.getElementById('o0'); if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 120);
-    }
-  }
-
   var VIEW = {};
 
+  function shell(inner){
+    return '<div class="screen">' + inner + '</div>';
+  }
+  function brand(){
+    return '<div class="brand"><img src="' + LOGO + '" alt=""><span class="brand-t"><b>الخطوة أكاديمي</b><small>Al Khatwa Academy</small></span></div>';
+  }
+  function backBtn(to){
+    return '<button class="back" data-go="' + to + '" aria-label="رجوع">' + svg(LINE.back, 18) + '</button>';
+  }
+  function steps(n){
+    return '<div class="steps">' + [0,1,2].map(function(i){
+      return '<i class="' + (i < n ? 'done' : (i === n ? 'on' : '')) + '"><b>' + (i+1) + '</b></i>';
+    }).join('') + '</div>';
+  }
+  function roleTabs(){
+    var T = [['student','طالب'],['parent','ولي أمر'],['teacher','مدرس']];
+    return '<div class="rtabs">' + T.map(function(t){
+      return '<button class="rtab' + (S.type === t[0] ? ' on' : '') + '" data-act="type" data-v="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '</div>';
+  }
+
   VIEW.splash = function(){
-    return '<div class="splash">' + (V.motif||'') + (V.graphic||'') +
+    return '<div class="splash">' + (V.motif||'') +
       '<div class="sp-inner">' +
         '<div class="sp-logo"><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
         '<h1>الخطوة أكاديمي</h1>' +
-        '<p>خطوتك الأولى للتفوق</p>' +
-        (V.dots ? '<div class="sp-dots"><i></i><i></i><i></i></div>' : '<div class="sp-bar"><i></i></div>') +
+        '<p class="sp-tag">كل خطوة بتبني مستقبلك</p>' +
+        '<button class="btn primary sp-cta" data-go="type">يلا نبدأ</button>' +
+        '<p class="foot">عندك حساب؟ <button class="link" data-go="login">سجّل دخول</button></p>' +
+        '<p class="sp-note">' + svg(LINE.shield, 14) + '<span>بياناتك محفوظة ومشفّرة — مش بنشارك رقمك مع حد.</span></p>' +
       '</div>' +
       '<div class="sp-foot">Al Khatwa Academy</div>' +
     '</div>';
   };
 
-  function brand(){
-    return '<div class="brand"><img src="' + LOGO + '" alt=""><span class="brand-t"><b>الخطوة أكاديمي</b><small>Al Khatwa Academy</small></span></div>';
-  }
-  function backBtn(to){
-    return '<button class="back" data-go="' + to + '" aria-label="رجوع">' + svg(IC.back, 18) + '</button>';
-  }
-  function steps(n){
-    return '<div class="steps ' + (V.stepStyle || 'bar') + '">' + [0,1,2].map(function(i){
-      return '<i class="' + (i < n ? 'done' : (i === n ? 'on' : '')) + '"><b>' + (i + 1) + '</b></i>';
-    }).join('') + '</div>';
-  }
-  function sideSteps(n){
-    var L = ['بياناتك','نوع الحساب','مرحلتك'];
-    return '<div class="side-head">' + brand() + '</div><ol class="ssteps">' + L.map(function(t,i){
-      return '<li class="' + (i < n ? 'done' : (i === n ? 'on' : '')) + '"><span class="num">' + (i < n ? svg(IC.check,13) : (i+1)) + '</span><b>' + t + '</b></li>';
-    }).join('') + '</ol><div class="side-foot">خطوتك الأولى للتفوق</div>';
-  }
-  function shell(inner, step){
-    if(V.side){
-      return '<div class="shell"><aside class="side">' + sideSteps(step||0) + '</aside><div class="screen">' + inner + '</div></div>';
-    }
-    return '<div class="screen">' + inner + '</div>';
-  }
-
-  VIEW.login = function(){
+  VIEW.type = function(){
+    var C = [
+      ['student','طالب','اتذاكر واتعلم واتقدم', LINE.user],
+      ['parent','ولي أمر','تابع مستوى ابنك بوضوح', LINE.parent],
+      ['teacher','مدرس','انشر كورساتي وابني جمهورك', LINE.teacher]
+    ];
     return shell(
-      '<div class="head">' + brand() + '</div>' +
-      '<h2 class="title">تسجيل الدخول</h2>' +
-      '<p class="sub">ادخل بحسابك وكمّل من حيث وقفت — كورساتك وتقدمك مستنيينك.</p>' +
-      '<div class="socials">' +
-        '<button class="btn social" data-act="social" data-v="جوجل">' + solid(IC.google, 18) + '<span>جوجل</span></button>' +
-        '<button class="btn social" data-act="social" data-v="أبل">' + solid(IC.apple, 18) + '<span>أبل</span></button>' +
-      '</div>' +
-      '<div class="or"><i></i><span>أو بالرقم</span><i></i></div>' +
-      '<div class="field">' +
-        '<label class="lbl">رقم الموبايل</label>' +
-        '<div class="inp" id="f-phone"><span class="pre">+20</span>' + svg(IC.phone, 17) +
-          '<input id="phone" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '">' +
-        '</div><div class="hint" id="h-phone">اكتب رقم موبايل مصري صحيح (11 رقم)</div>' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl">كلمة السر</label>' +
-        '<div class="inp" id="f-pass">' + svg(IC.lock, 17) +
-          '<input id="pass" type="password" placeholder="كلمة السر" value="' + S.pass + '">' +
-          '<button class="eye" data-act="togglePass" data-v="pass" aria-label="إظهار كلمة السر">' + svg(IC.eye, 16) + '</button>' +
-        '</div><div class="hint" id="h-pass">كلمة السر مطلوبة</div>' +
-      '</div>' +
-      '<div class="row-end"><button class="link" data-act="forgot">نسيت كلمة السر؟</button></div>' +
-      '<button class="btn primary" data-act="login">سجّل الدخول</button>' +
-      '<p class="foot">معندكش حساب؟ <button class="link" data-go="signup">إنشاء حساب</button></p>' +
-      '<p class="terms">بالدخول انت موافق على <a href="#/login" data-act="terms">الشروط والأحكام</a> و<a href="#/login" data-act="terms">سياسة الخصوصية</a>.</p>',
-      0);
+      backBtn('splash') + steps(0) +
+      '<h2 class="title">أهلاً بيك! اختار طريقك معانا</h2>' +
+      '<p class="sub">اختار نوع حسابك عشان نظبط تجربتك من أول لحظة.</p>' +
+      '<div class="roles">' + C.map(function(c){
+        return '<button class="role' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
+          '<span class="role-av">' + svg(c[3], 26) + '</span>' +
+          '<span class="role-t"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
+          '<span class="role-tick">' + (S.type === c[0] ? svg(LINE.check, 13) : '') + '</span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+    );
   };
 
   VIEW.signup = function(){
     return shell(
-      backBtn('login') +
+      backBtn('type') + steps(0) +
       '<h2 class="title">إنشاء حساب</h2>' +
       '<p class="sub">دقيقة واحدة وتكون جاهز تبدأ أول خطوة.</p>' +
-      '<div class="field">' +
-        '<label class="lbl">الاسم بالكامل</label>' +
-        '<div class="inp" id="f-name">' + svg(IC.user, 17) + '<input id="name" type="text" placeholder="اسمك زي ما هو في المدرسة" value="' + S.name + '"></div>' +
-        '<div class="hint" id="h-name">اكتب اسمك (٣ حروف على الأقل)</div>' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl">رقم الموبايل</label>' +
-        '<div class="inp" id="f-phone2"><span class="pre">+20</span>' + svg(IC.phone, 17) + '<input id="phone2" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
-        '<div class="hint" id="h-phone2">اكتب رقم موبايل مصري صحيح (11 رقم)</div>' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl">كلمة السر</label>' +
-        '<div class="inp" id="f-pass2">' + svg(IC.lock, 17) + '<input id="pass2" type="password" placeholder="اختار كلمة سر قوية" value="' + S.pass + '">' +
-          '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(IC.eye, 16) + '</button></div>' +
-        '<div class="rules">' +
-          '<span class="rule" data-r="len"><i></i>٨ حروف على الأقل</span>' +
-          '<span class="rule" data-r="up"><i></i>حرف كبير</span>' +
-          '<span class="rule" data-r="num"><i></i>رقم</span>' +
-          '<span class="rule" data-r="sym"><i></i>رمز</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="field">' +
-        '<label class="lbl">تأكيد كلمة السر</label>' +
-        '<div class="inp" id="f-pass3">' + svg(IC.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
-          '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(IC.eye, 16) + '</button></div>' +
-        '<div class="hint" id="h-pass3">كلمتين السر مش متطابقين</div>' +
-      '</div>' +
-      '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(IC.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b> وطريقة استرجاع الحساب.</span></div>' +
-      '<button class="btn primary" data-act="signup">إنشاء الحساب</button>' +
-      '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>',
-      0);
+      roleTabs() +
+      '<div class="field"><label class="lbl">الاسم بالكامل</label>' +
+        '<div class="inp" id="f-name">' + svg(LINE.user, 17) + '<input id="name" type="text" placeholder="اسمك زي ما هو في المدرسة" value="' + S.name + '"></div>' +
+        '<div class="hint" id="h-name">اكتب اسمك (٣ حروف على الأقل)</div></div>' +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-phone2"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="phone2" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-phone2">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
+      '<div class="field"><label class="lbl">كلمة السر</label>' +
+        '<div class="inp" id="f-pass2">' + svg(LINE.lock, 17) + '<input id="pass2" type="password" placeholder="٦ حروف على الأقل" value="' + S.pass + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass2">كلمة السر ٦ حروف على الأقل</div></div>' +
+      '<div class="field"><label class="lbl">تأكيد كلمة السر</label>' +
+        '<div class="inp" id="f-pass3">' + svg(LINE.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass3">كلمتين السر مش متطابقين</div></div>' +
+      '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
+      '<button class="btn primary" data-act="signup">التالي</button>' +
+      '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
+    );
   };
 
-  VIEW.type = function(){
-    var opts = [
-      ['student','طالب','هتابع كورساتك وامتحاناتك وتقدمك', IC.user],
-      ['teacher','مدرس','هترفع دروسك وتتابع طلبتك', IC.teacher],
-      ['parent','ولي أمر','هتابع ابنك ومصروفاته وتعليمه', IC.parent]
-    ];
+  VIEW.login = function(){
     return shell(
-      (V.side ? '' : backBtn('signup') + steps(0)) +
-      '<h2 class="title">انت مين؟</h2>' +
-      '<p class="sub">اختار نوع الحساب عشان نظبط تجربتك من أول لحظة.</p>' +
-      '<div class="opts ' + (V.typeLayout || 'rows') + '">' + opts.map(function(o){
-        return '<button class="opt' + (S.type === o[0] ? ' on' : '') + '" data-act="type" data-v="' + o[0] + '">' +
-          '<span class="opt-ic">' + svg(o[3], 22) + '</span>' +
-          '<span class="opt-t"><b>' + o[1] + '</b><small>' + o[2] + '</small></span>' +
-          '<span class="tick">' + (S.type === o[0] ? svg(IC.check, 13) : '') + '</span>' +
-        '</button>';
-      }).join('') + '</div>' +
-      '<button class="btn primary" data-act="typeNext">كمّل</button>',
-      1);
+      '<div class="head">' + brand() + '</div>' +
+      '<h2 class="title">نوّرت من تاني</h2>' +
+      '<p class="sub">ادخل بحسابك وكمّل من حيث وقفت.</p>' +
+      roleTabs() +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-phone"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="phone" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-phone">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
+      '<div class="field"><label class="lbl">كلمة السر</label>' +
+        '<div class="inp" id="f-pass">' + svg(LINE.lock, 17) + '<input id="pass" type="password" placeholder="كلمة السر" value="' + S.pass + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass">كلمة السر مطلوبة</div></div>' +
+      '<div class="row-end"><button class="link" data-act="forgot">نسيت كلمة السر؟</button></div>' +
+      '<button class="btn primary" data-act="login">سجّل الدخول</button>' +
+      '<div class="or"><i></i><span>أو</span><i></i></div>' +
+      '<div class="socials">' +
+        '<button class="btn social" data-act="social" data-v="جوجل">' + solid(LINE.google, 18) + '<span>جوجل</span></button>' +
+        '<button class="btn social" data-act="social" data-v="أبل">' + solid(LINE.apple, 18) + '<span>أبل</span></button>' +
+      '</div>' +
+      '<p class="foot">معندكش حساب؟ <button class="link" data-go="signup">إنشاء حساب جديد</button></p>'
+    );
+  };
+
+  function otpBoxes(){
+    return '<div class="otp" id="otp">' + [0,1,2,3].map(function(i){
+      return '<input id="o' + i + '" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ' + (i+1) + '">';
+    }).join('') + '</div>';
+  }
+  function digits(v){ return String(v||'').replace(/\D/g,''); }
+  function maskedPhone(){
+    var d = digits(S.phone || '');
+    if(d.length < 11) return '+20 1XX XXX XXXX';
+    return '+20 ' + d.slice(1,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11);
+  }
+  function startCountdown(){
+    var left = 45, el = document.getElementById('rt');
+    if(!el) return;
+    (function tick(){
+      if(!document.getElementById('rt')) return;
+      el.textContent = left > 0 ? '0:' + (left < 10 ? '0' + left : left) : 'دلوقتي';
+      if(left <= 0) return;
+      left--; timers.push(setTimeout(tick, 1000));
+    })();
+  }
+
+  VIEW.otp = function(){
+    return shell(
+      backBtn(S.flow === 'reset' ? 'forgot' : 'signup') + steps(1) +
+      '<h2 class="title">كود التحقق</h2>' +
+      '<p class="sub">بعتنالك ٤ أرقام على <b>' + maskedPhone() + '</b>. اكتبهم عشان نتأكد إن الرقم بتاعك.</p>' +
+      otpBoxes() +
+      '<div class="row-end"><button class="link" data-act="resend">مبعتش؟ ابعت تاني <span id="rt" class="cd">0:45</span></button></div>' +
+      '<button class="btn primary" data-act="verifyOtp">تأكيد الكود</button>' +
+      '<p class="foot">الرقم غلط؟ <button class="link" data-go="' + (S.flow === 'reset' ? 'forgot' : 'signup') + '">عدّل رقمك</button></p>'
+    );
   };
 
   VIEW.stage = function(){
@@ -207,65 +197,14 @@
       ['ابتدائي','من ١ لـ ٦ ابتدائي'], ['خريج','بعد التخرج']
     ];
     return shell(
-      (V.side ? '' : backBtn('type') + steps(1)) +
+      backBtn('otp') + steps(2) +
       '<h2 class="title">مرحلتك الدراسية</h2>' +
       '<p class="sub">على أساسها بنعرضلك الكورسات والمحاضرين المناسبين ليك.</p>' +
-      '<div class="stages ' + (V.stageLayout || 'grid') + '">' + ST.map(function(s){
-        return '<button class="stg' + (S.stage === s[0] ? ' on' : '') + '" data-act="stage" data-v="' + s[0] + '">' +
-          '<b>' + s[0] + '</b><small>' + s[1] + '</small></button>';
+      '<div class="stages grid">' + ST.map(function(s){
+        return '<button class="stg' + (S.stage === s[0] ? ' on' : '') + '" data-act="stage" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small></button>';
       }).join('') + '</div>' +
-      '<button class="btn primary" data-act="stageNext">يلا نبدأ</button>',
-      2);
-  };
-
-  VIEW.done = function(){
-    return shell(
-      '<div class="done">' +
-        '<div class="done-ic">' + svg(IC.check, 42) + '</div>' +
-        '<h2 class="title">أهلاً بيك يا ' + (S.name || 'صاحبنا').split(' ')[0] + '</h2>' +
-        '<p class="sub">حسابك جاهز' + (S.stage ? ' على ' + S.stage : '') + '. أول خطوة بتبدأ بدرس واحد.</p>' +
-        '<button class="btn primary" data-act="finish">ادخل على المنصة</button>' +
-        '<p class="foot">تقدر تعدّل بياناتك في أي وقت من «حسابي».</p>' +
-      '</div>',
-      2);
-  };
-
-
-  function otpBoxes(){
-    return '<div class="otp" id="otp">' + [0,1,2,3].map(function(i){
-      return '<input id="o' + i + '" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ' + (i+1) + '">';
-    }).join('') + '</div>';
-  }
-  function maskedPhone(){
-    var d = digits(S.phone || '');
-    if(d.length < 11) return '+20 1XX XXX XXXX';
-    return '+20 ' + d.slice(1,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11);
-  }
-  var cdTimer = null;
-  function startCountdown(){
-    var left = 45;
-    var el = document.getElementById('rt');
-    if(!el) return;
-    function tick(){
-      if(!document.getElementById('rt')) return;
-      el.textContent = '0:' + (left < 10 ? '0' + left : left);
-      if(left <= 0){ el.textContent = 'دلوقتي'; return; }
-      left--;
-      cdTimer = setTimeout(tick, 1000); timers.push(cdTimer);
-    }
-    tick();
-  }
-
-  VIEW.otp = function(){
-    return shell(
-      backBtn(S.flow === 'reset' ? 'forgot' : 'signup') + steps(0) +
-      '<h2 class="title">كود التحقق</h2>' +
-      '<p class="sub">بعتنالك ٤ أرقام على <b>' + maskedPhone() + '</b>. اكتبهم عشان نتأكد إن الرقم بتاعك.</p>' +
-      otpBoxes() +
-      '<div class="row-end"><button class="link" data-act="resend">مبعتش؟ ابعت تاني <span id="rt" class="cd">0:45</span></button></div>' +
-      '<button class="btn primary" data-act="verifyOtp">تأكيد الكود</button>' +
-      '<p class="foot">الرقم غلط؟ <button class="link" data-go="' + (S.flow === 'reset' ? 'forgot' : 'signup') + '">عدّل رقمك</button></p>',
-      0);
+      '<button class="btn primary" data-act="stageNext">يلا نبدأ</button>'
+    );
   };
 
   VIEW.forgot = function(){
@@ -273,31 +212,42 @@
       backBtn('login') +
       '<h2 class="title">نسيت كلمة السر؟</h2>' +
       '<p class="sub">اكتب رقم موبايلك وهنبعتلك كود ترجّع بيه حسابك — من غير ما تعمل حساب جديد.</p>' +
-      '<div class="field">' +
-        '<label class="lbl">رقم الموبايل</label>' +
-        '<div class="inp" id="f-fp"><span class="pre">+20</span>' + svg(IC.phone, 17) +
-          '<input id="fp" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '">' +
-        '</div><div class="hint" id="h-fp">اكتب رقم موبايل مصري صحيح (11 رقم)</div>' +
-      '</div>' +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-fp"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="fp" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-fp">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
       '<button class="btn primary" data-act="sendReset">ابعت الكود</button>' +
-      '<p class="foot">فاكرها؟ <button class="link" data-go="login">سجّل الدخول</button></p>',
-      0);
+      '<p class="foot">فاكرها؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
+    );
   };
 
-  /* validation */
+  VIEW.done = function(){
+    return shell(
+      '<div class="done">' +
+        '<div class="done-ic">' + svg(LINE.check, 42) + '</div>' +
+        '<h2 class="title">أهلاً بيك يا ' + (S.name || 'صاحبنا').split(' ')[0] + '</h2>' +
+        '<p class="sub">حسابك جاهز' + (S.stage ? ' على ' + S.stage : '') + '. أول خطوة بتبتدي بدرس واحد.</p>' +
+        '<button class="btn primary" data-act="finish">ادخل على المنصة</button>' +
+        '<p class="foot">تقدر تعدّل بياناتك في أي وقت من «حسابي».</p>' +
+      '</div>'
+    );
+  };
+
+  function render(){
+    clearTimers();
+    var r = route();
+    if(ROUTES.indexOf(r) < 0) r = 'splash';
+    app.innerHTML = VIEW[r]();
+    document.body.setAttribute('data-screen', r);
+    if(r === 'otp'){
+      startCountdown();
+      var first = document.getElementById('o0');
+      if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 150);
+    }
+  }
+
   function mark(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle('bad', !!bad); }
   function hint(id, show){ var el = document.getElementById(id); if(el) el.classList.toggle('show', !!show); }
-  function digits(v){ return String(v||'').replace(/\D/g,''); }
   function validPhone(v){ var d = digits(v); return d.length === 11 && d.charAt(0) === '1'; }
-  function passScore(p){ return { len:p.length>=8, up:/[A-Z]/.test(p), num:/[0-9]/.test(p), sym:/[^A-Za-z0-9]/.test(p) }; }
-  function paintRules(p){
-    var sc = passScore(p);
-    Object.keys(sc).forEach(function(k){
-      var el = document.querySelector('.rule[data-r="' + k + '"]');
-      if(el) el.classList.toggle('ok', sc[k]);
-    });
-    return sc;
-  }
 
   var ACT = {
     togglePass: function(v){
@@ -305,7 +255,7 @@
       var show = inp.type === 'password';
       inp.type = show ? 'text' : 'password';
       var btn = document.querySelector('.eye[data-v="' + v + '"]');
-      if(btn){ btn.classList.toggle('on', show); btn.innerHTML = svg(show ? IC.eyeOff : IC.eye, 16); }
+      if(btn){ btn.classList.toggle('on', show); btn.innerHTML = svg(show ? LINE.eyeOff : LINE.eye, 16); }
     },
     toggleTerms: function(){
       S.terms = !S.terms;
@@ -324,18 +274,8 @@
       for(var i=0;i<4;i++){ var el = document.getElementById('o'+i); code += (el && el.value) || ''; }
       if(code.length !== 4){ toast('اكتب الـ٤ أرقام'); return; }
       S.code = code;
-      if(S.flow === 'reset'){ toast('الكود صح — تقدر تحط كلمة سر جديدة'); go('done'); return; }
-      go('type');
-    },
-    sendCode: function(){
-      var v = document.getElementById('fp');
-      if(!v || !validPhone(v.value)){ toast('اكتب رقم موبايل صحيح الأول'); return; }
-      closeSheet(); toast('بعتنالك كود على ' + v.value + ' (تجريبي)');
-    },
-    terms: function(){
-      openSheet('<h3>الشروط والأحكام</h3><p>دي نسخة تجريبية للشكل — النص النهائي هييجي من الأكاديمية.</p>' +
-        '<ul><li>الكورسات نهائية وغير قابلة للاسترجاع.</li><li>الاستبدال في المتجر داخل فرع الأكاديمية فقط.</li><li>النقاط بتتحسب على إكمال الفيديو والوقت على المنصة.</li></ul>' +
-        '<button class="btn ghost" data-close>تمام</button>');
+      if(S.flow === 'reset'){ toast('الكود صح — تقدر تحط كلمة سر جديدة'); go('login'); return; }
+      go(S.type === 'student' ? 'stage' : 'done');
     },
     login: function(){
       var ph = document.getElementById('phone'), ps = document.getElementById('pass');
@@ -343,30 +283,27 @@
       mark('f-phone', !okP); hint('h-phone', !okP);
       mark('f-pass', !okS); hint('h-pass', !okS);
       if(!okP || !okS){ toast('راجع البيانات اللي فوق'); return; }
-      S.phone = ph.value; go('type');
+      S.phone = ph.value; S.pass = ps.value;
+      toast('أهلاً بيك يا ' + (S.name || 'أحمد').split(' ')[0]);
+      go('done');
     },
     signup: function(){
       var n = document.getElementById('name'), ph = document.getElementById('phone2'),
           p1 = document.getElementById('pass2'), p2 = document.getElementById('pass3');
       var okN = n.value.trim().length >= 3, okP = validPhone(ph.value);
-      var sc = passScore(p1.value), okPass = sc.len && sc.up && sc.num;
-      var okMatch = p1.value && p1.value === p2.value;
+      var okPass = p1.value.length >= 6;
+      var okMatch = !!p1.value && p1.value === p2.value;
       mark('f-name', !okN); hint('h-name', !okN);
       mark('f-phone2', !okP); hint('h-phone2', !okP);
-      mark('f-pass2', !okPass);
+      mark('f-pass2', !okPass); hint('h-pass2', !okPass);
       mark('f-pass3', !okMatch); hint('h-pass3', !okMatch && !!p2.value);
       if(!okN || !okP || !okPass || !okMatch){ toast('كمّل البيانات الناقصة'); return; }
       if(!S.terms){ toast('لازم توافق على الشروط والأحكام'); return; }
       S.name = n.value.trim(); S.phone = ph.value; S.pass = p1.value;
-      S.flow = 'signup';
-      go('otp');
+      S.flow = 'signup'; go('otp');
     },
     type: function(v){ S.type = v; render(); },
-    typeNext: function(){
-      if(!S.type){ toast('اختار نوع الحساب الأول'); return; }
-      if(S.type === 'student'){ go('stage'); return; }
-      S.stage = ''; go('done');
-    },
+    typeNext: function(){ go('signup'); },
     stage: function(v){ S.stage = v; render(); },
     stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
     finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }
@@ -376,7 +313,7 @@
     var t = e.target.closest('[data-act],[data-go]');
     if(!t) return;
     if(t.hasAttribute('data-close')){ closeSheet(); return; }
-    if(t.hasAttribute('data-go')){ go(t.getAttribute('data-go')); return; }
+    if(t.hasAttribute('data-go')){ e.preventDefault(); go(t.getAttribute('data-go')); return; }
     var act = t.getAttribute('data-act');
     if(ACT[act]){ e.preventDefault(); ACT[act](t.getAttribute('data-v')); }
   });
@@ -388,19 +325,17 @@
     }
   });
   document.addEventListener('input', function(e){
-    var id = e.target.id;
-    if(id === 'pass2') paintRules(e.target.value);
+    var id = e.target.id || '';
+    if(id === 'phone' || id === 'phone2' || id === 'fp'){ e.target.value = digits(e.target.value).slice(0,11); }
+    if(/^o[0-3]$/.test(id)){
+      e.target.value = digits(e.target.value).slice(0,1);
+      var n = parseInt(id.slice(1), 10);
+      if(e.target.value && n < 3){ var nx = document.getElementById('o' + (n + 1)); if(nx) nx.focus(); }
+    }
     if(id === 'pass3'){
       var p1 = document.getElementById('pass2');
       var same = p1 && e.target.value && p1.value === e.target.value;
       mark('f-pass3', !!e.target.value && !same); hint('h-pass3', !!e.target.value && !same);
-    }
-    if(id === 'phone' || id === 'phone2' || id === 'fp'){ e.target.value = digits(e.target.value).slice(0,11); }
-    if(/^o[0-3]$/.test(id || '')){
-      e.target.value = digits(e.target.value).slice(0,1);
-      var n = parseInt(id.slice(1), 10);
-      if(e.target.value && n < 3){ var nx = document.getElementById('o' + (n + 1)); if(nx) nx.focus(); }
-      if(!e.target.value && e.data === undefined && n > 0){}
     }
   });
 
