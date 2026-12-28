@@ -496,7 +496,7 @@ V.home = function(){
       '<button class="icon-btn" data-go="courses" aria-label="بحث">' + icon('search', 18) + '</button>' +
     '</div>' +
     '<h1 class="hello">أهلاً يا ' + u.short + '<span class="emj emj-xl">' + EMJ.smile + '</span></h1>' +
-    '<p class="pitch">كمّل خطوتك <span class="grad-word">النهاردة</span>.</p>' +
+    '<p class="pitch">كمّل خطوتك <span class="grad-word">النهاردة</span><span class="pitch-dot">.</span></p>' +
 
     resumeSection() +
 
