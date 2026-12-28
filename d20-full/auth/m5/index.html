@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f7ff">
+<title>الخطوة أكاديمي — M5 تدرّج</title>
+<link rel="stylesheet" href="../base2.css">
+<style>
+:root{--accent:#08499a;--ink:#0b1a2e;--muted:#7f92aa;--line:#e9f0fa;--bg:#f2f7ff;--card:#fff;
+ --title-ink:#0a1f3a;--lbl:#7f92aa;--r-card:26px;--r-inp:20px;--r-cta:20px;--r-btn:16px;--r-soc:20px;--r-ic:16px;--r-box:8px;
+ --title:31px;--cta-h:58px;--inp-h:58px;--cta-bg:linear-gradient(135deg,#2a72d0,#08499a);--cta-ink:#fff;
+ --cta-sh:0 20px 38px -22px rgba(8,73,154,.6);--sh-sm:0 16px 40px -34px rgba(10,31,58,.5);--bd:1px solid #eaf1fb;
+ --bar-fg:#08499a;--step-h:4px;--logo:110px;--r-sheet:30px;--r-toast:18px;--ph:#b2c0d2;
+ --splash-bg:linear-gradient(160deg,#eaf2ff 0%,#f3f7ff 50%,#fbfdff 100%)}
+body{background:
+ radial-gradient(60% 40% at 15% 0%,#e3edff 0%,transparent 60%),
+ radial-gradient(55% 38% at 90% 12%,#efeaff 0%,transparent 58%),
+ radial-gradient(60% 40% at 50% 100%,#e7f4ff 0%,transparent 60%),#f7faff;background-attachment:fixed}
+.motif{position:absolute;inset:0;background:
+ radial-gradient(45% 30% at 20% 12%,rgba(90,140,220,.18),transparent 70%),
+ radial-gradient(45% 30% at 82% 22%,rgba(150,130,230,.16),transparent 70%)}
+.opts.cards .opt:first-child{background:linear-gradient(150deg,#2a72d0,#08499a)}
+.opts.cards .opt:first-child .opt-t b{color:#fff}
+.opts.cards .opt:first-child .opt-t small{color:rgba(228,240,255,.85)}
+.opts.cards .opt:first-child .opt-ic{background:rgba(255,255,255,.18);color:#fff}
+.opt{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s}
+.opt:active{transform:scale(.985)}
+.opt-ic{background:#f2f7fe;color:#0a5cb8}
+.title{letter-spacing:-1.3px}
+.sp-inner h1{font-size:29px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-wrap" class="sheet-wrap" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet" id="sheet"></div></div>
+<script>window.V={"id": "m5", "logo": "../../assets/opt/logo-mark.png", "icons": "line", "stroke": 1.5, "typeLayout": "cards", "stageLayout": "grid", "stepStyle": "rail", "motif": "<div class='motif'></div>"};</script>
+<script src="../core2.js"></script>
+</body>
+</html>
