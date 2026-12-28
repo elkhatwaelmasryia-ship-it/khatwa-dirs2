@@ -238,6 +238,24 @@ function lineRow(it, i, kind){
     '</span>' +
   '</div>';
 }
+function cartRow(it, i){
+  const s = (DB.store || []).filter(x => x.id === it.id)[0] || {};
+  const qty = it.qty || 1;
+  return '<div class="citem">' +
+    '<span class="citem-img">' + art(s.art || 'book') + '</span>' +
+    '<div class="citem-body">' +
+      '<b class="citem-t">' + (s.title || '') + '</b>' +
+      '<span class="citem-meta">' + (it.size ? 'مقاس ' + it.size + ' · ' : '') + (s.kind || 'منتج') + '</span>' +
+      '<div class="citem-foot">' +
+        '<div class="qty"><button data-act="cartQty" data-v="' + i + '|1" aria-label="أكتر">+</button>' +
+          '<span class="num">' + qty + '</span>' +
+          '<button data-act="cartQty" data-v="' + i + '|-1" aria-label="أقل">−</button></div>' +
+        '<b class="num citem-price">' + ((s.price || 0) * qty).toLocaleString('en-US') + ' <span>ج.م</span></b>' +
+      '</div>' +
+    '</div>' +
+    '<button class="citem-x" data-act="dropItem" data-v="cart|' + i + '" aria-label="شيل من السلة">' + icon('trash', 14) + '</button>' +
+  '</div>';
+}
 V.cart = function(){
   const items = S.cartItems || [];
   if(!items.length){
@@ -245,18 +263,28 @@ V.cart = function(){
       '<b>السلة فاضية</b><p class="small muted">اختار من المتجر وابدأ</p>' +
       '<button class="btn primary" data-go="store" style="margin-top:12px">روح المتجر</button></div></div>';
   }
-  const total = items.reduce(function(sum, x){
-    const s = DB.store.filter(y => y.id === x.id)[0];
-    return sum + (s ? s.price * (x.qty || 1) : 0);
-  }, 0);
+  const sub = cartSubtotal(items), ship = cartShip(sub), total = sub + ship;
+  const count = items.reduce((a, x) => a + (x.qty || 1), 0);
   return '<div class="screen">' +
-    '<div class="stack">' + items.map((x, i) => lineRow(x, i, 'cart')).join('') + '</div>' +
-    '<div class="card" style="padding:13px;margin-top:14px">' +
-      '<div class="kv"><span>عدد المنتجات</span><b>' + items.length + '</b></div>' +
-      '<div class="kv" style="margin-top:6px"><span>الشحن</span><b>مجاني</b></div>' +
-      '<div class="kv" style="margin-top:6px"><span>الإجمالي</span><b>' + money(total) + '</b></div>' +
+    '<div class="cart-top"><b>' + count + ' منتج في السلة</b>' +
+      (ship ? '<span class="tiny">فاضل <b class="num">' + (750 - sub).toLocaleString('en-US') + '</b> ج.م وتوصيلك مجاني</span>'
+            : '<span class="tiny free-ship">' + icon('check', 12) + ' التوصيل مجاني</span>') +
     '</div>' +
-    '<button class="btn primary block" style="margin-top:14px" data-act="checkoutCart">إتمام الشراء</button>' +
+    '<div class="stack">' + items.map((x, i) => cartRow(x, i)).join('') + '</div>' +
+    '<div class="invoice">' +
+      '<div class="inv-h"><b>ملخص الطلب</b><span class="tiny">' + count + ' قطعة</span></div>' +
+      items.map(x => {
+        const s = DB.store.filter(y => y.id === x.id)[0] || {};
+        return '<div class="inv-row"><span class="grow">' + (s.title || '') + ' <span class="inv-x">× ' + (x.qty || 1) + '</span></span>' +
+          '<b class="num">' + ((s.price || 0) * (x.qty || 1)).toLocaleString('en-US') + '</b></div>';
+      }).join('') +
+      '<div class="inv-sep"></div>' +
+      '<div class="inv-row"><span class="grow">قيمة المنتجات</span><b class="num">' + sub.toLocaleString('en-US') + '</b></div>' +
+      '<div class="inv-row"><span class="grow">التوصيل</span><b class="' + (ship ? 'num' : 'inv-free') + '">' + (ship ? ship.toLocaleString('en-US') : 'مجاني') + '</b></div>' +
+      '<div class="inv-sep"></div>' +
+      '<div class="inv-row inv-total"><span class="grow">الإجمالي النهائي</span><b class="num">' + total.toLocaleString('en-US') + ' <span>ج.م</span></b></div>' +
+    '</div>' +
+    '<button class="btn primary block" style="margin-top:14px" data-act="checkoutCart">إتمام الشراء · <span class="num">' + total.toLocaleString('en-US') + '</span> ج.م</button>' +
   '</div>';
 };
 V.reserved = function(){
