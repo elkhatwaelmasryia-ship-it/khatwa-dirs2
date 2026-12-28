@@ -1,6 +1,15 @@
 /* المحرّك — التوجيه، الهيدر، البار السفلي، الشيتات، الأحداث */
 /* رقم واتساب الدعم (خطوة سبورت) — بيتبدل من السطر ده بس */
 const SUPPORT_WA = '';
+const SUPPORT_TEL = '+201031854086';
+const SUP_FROM = 9, SUP_TO = 21; /* ساعات الخط الساخن بتوقيت مصر */
+function cairoHour(){
+  try{
+    const h = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(new Date());
+    return parseInt(h, 10) % 24;
+  }catch(e){ return new Date().getHours(); }
+}
+function supCallOpen(){ const h = cairoHour(); return h >= SUP_FROM && h < SUP_TO; }
 const S = {
   route: 'home', args: [], theme: 'light',
   enrolled: { phys3: true }, done: {}, cart: 0, cartItems: [], reserved: [], notes: {}, promo: 0, promoCode: '',
@@ -22,6 +31,7 @@ const S = {
   secClosed: {},
   savedItems: ['chem3','bio3','py','ar3'],
   downloads: ['phys3:3','phys3:5','chem3:1'],
+  steps: 248, stepsDay: null, stepsVids: {}, rewardCourse: '',
   fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
@@ -49,6 +59,10 @@ function load(){
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
       if(d.downloads) S.downloads = d.downloads;
+      if(typeof d.steps === 'number') S.steps = d.steps;
+      if(d.stepsDay) S.stepsDay = d.stepsDay;
+      if(d.stepsVids) S.stepsVids = d.stepsVids;
+      if(d.rewardCourse) S.rewardCourse = d.rewardCourse;
       if(d.acct) S.acct = Object.assign(S.acct, d.acct);
       if(d.fs) S.fs = d.fs;
       if(d.rad) S.rad = d.rad;
@@ -67,6 +81,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems, downloads: S.downloads,
+      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
@@ -97,6 +112,7 @@ const HDR = {
   store:    { title: 'المتجر', back: true },
   saved:    { title: 'الكورسات المحفوظة' },
   downloads:{ title: 'الفيديوهات المحمّلة' },
+  steps:    { title: 'خطواتك' },
   settings: { title: 'إعدادات الحساب' },
   support:  { title: 'الدعم الفني', back: true },
   assistant:{ title: 'مساعد خطوة', ai: true, back: true }
@@ -109,7 +125,7 @@ const TABS = [
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 
-const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','wallet','appearance','progress','notifications','store','saved','downloads','cart','reserved','settings','support','assistant'];
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','wallet','appearance','progress','notifications','store','saved','downloads','steps','cart','reserved','settings','support','assistant'];
 
 function parseRoute(){
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -133,6 +149,61 @@ function dlMb(l){
   return Math.round((m * 1.75 + 11) * 10) / 10;
 }
 function isDownloaded(k){ return (S.downloads || []).indexOf(k) > -1; }
+const STEPS_GOAL = 365;
+const RING_LEN = 2 * Math.PI * 52;
+function dayKey(){
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function stepsSync(){
+  if(!S.stepsDay || S.stepsDay.d !== dayKey()) S.stepsDay = { d: dayKey(), min: 0, got: false };
+}
+function stepsPct(){ return Math.min(100, (S.steps / STEPS_GOAL) * 100); }
+function syncStepsUI(){
+  const n = document.getElementById('steps-num');
+  if(n) n.textContent = S.steps.toLocaleString('en-US');
+  const bar = document.getElementById('steps-bar');
+  if(bar) bar.style.width = stepsPct().toFixed(1) + '%';
+  const fg = document.getElementById('steps-ring-fg');
+  if(fg) fg.style.strokeDashoffset = (RING_LEN * (1 - Math.min(1, S.steps / STEPS_GOAL))).toFixed(1);
+  const left = document.getElementById('steps-left');
+  if(left) left.textContent = S.steps >= STEPS_GOAL ? 'وصلت! اختار كورسك المجاني' : 'فاضل ' + Math.max(0, STEPS_GOAL - S.steps) + ' خطوة وتقدر تختار كورس مجاني';
+  const cnt = document.getElementById('steps-count');
+  if(cnt) cnt.textContent = S.steps.toLocaleString('en-US') + ' / 365';
+  const day = document.getElementById('steps-day');
+  if(day){ day.innerHTML = stepsDayHtml(); day.classList.toggle('on', !!(S.stepsDay && S.stepsDay.got)); }
+}
+function stepsDayHtml(){
+  const got = S.stepsDay && S.stepsDay.got;
+  const min = S.stepsDay ? S.stepsDay.min : 0;
+  if(got) return icon('check', 14) + '<span>فتحت المنصة النهاردة ✓ — خدت خطوتين النهاردة</span>';
+  return icon('clock', 14) + '<span>فاضل ' + Math.max(0, 15 - min) + ' دقيقة على المنصة النهاردة وتاخد <b>+2 خطوة</b></span>';
+}
+function celebrate(n, why){
+  if(document.documentElement.getAttribute('data-reduce')) return;
+  const el = document.createElement('div');
+  el.className = 'cheer';
+  let dots = '';
+  for(let i = 0; i < 16; i++) dots += '<i style="--a:' + Math.round(i * 22.5) + 'deg;--dl:' + (i % 4) * 40 + 'ms"></i>';
+  el.innerHTML = '<div class="cheer-core"><b>+' + n + ' خطوة</b><span>' + (why || '') + '</span></div>' + dots;
+  document.body.appendChild(el);
+  setTimeout(function(){ el.classList.add('out'); }, 1250);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1800);
+}
+function addSteps(n, why){
+  S.steps += n;
+  save();
+  celebrate(n, why);
+  syncStepsUI();
+  if(S.route === 'steps') render();
+}
+function stepsTick(){
+  stepsSync();
+  if(S.stepsDay.got || S.stepsDay.min >= 15) return;
+  S.stepsDay.min += 1;
+  if(S.stepsDay.min >= 15){ S.stepsDay.got = true; addSteps(2, 'فتحت المنصة ١٥ دقيقة'); }
+  else { save(); syncStepsUI(); }
+}
 function courseProgress(c){
   const ls = flatLessons(c);
   const done = ls.filter(l => l.done || isDone(c.id, l.n)).length;
@@ -141,7 +212,7 @@ function courseProgress(c){
 function money(n){ return '<span class="num">' + n.toLocaleString('en-US') + '</span> ج.م'; }
 
 /* ---------- Header (اتشال بالكامل — مفيش بار علوي) ---------- */
-const NEED_BACK = ['course','lesson','quiz','teacher','progress','store','cart','reserved','support','assistant','games'];
+const NEED_BACK = ['course','lesson','quiz','teacher','store','cart','reserved','support','assistant','games'];
 function renderHeader(){ /* لا يوجد هيدر */ }
 
 /* ---------- Tab bar ---------- */
@@ -502,7 +573,15 @@ const ACT = {
       '<div class="sup-chips">' + T.map((t, i) =>
         '<button class="chip' + (S.supType === i ? ' on' : '') + '" data-act="supType" data-v="' + i + '">' + t + '</button>').join('') + '</div>' +
       '<textarea class="input sup-ta" id="sup-msg" placeholder="اكتب مشكلتك بالتفصيل...">' + (S.supMsg || '') + '</textarea>' +
-      '<button class="btn primary block" style="margin-top:12px" data-act="supSend">إرسال الرسالة</button>');
+      '<button class="btn primary block" style="margin-top:12px" data-act="supSend">إرسال الرسالة</button>' +
+      '<div class="sup-call">' +
+        '<div class="sup-call-t">التواصل هاتفيًا مع الدعم</div>' +
+        (supCallOpen()
+          ? '<a class="btn call block" href="tel:+201031854086">' + icon('headset', 18) + '<span>اتصل بينا</span></a>' +
+            '<div class="sup-call-num" dir="ltr">0103 185 4086</div>'
+          : '<span class="btn call block off" aria-disabled="true">' + icon('headset', 18) + '<span>اتصل بينا</span></span>' +
+            '<div class="sup-call-h">متاح من ٩ ص لـ٩ م</div>') +
+      '</div>');
   },
   supType(v){
     const el = document.getElementById('sup-msg');
@@ -732,9 +811,11 @@ const ACT = {
 
   /* الدرس والكويز */
   complete(cid, n){
-    S.done[lessonKey(cid, n)] = !S.done[lessonKey(cid, n)];
+    const k = lessonKey(cid, n);
+    S.done[k] = !S.done[k];
+    if(S.done[k] && !S.stepsVids[k]){ S.stepsVids[k] = 1; S.steps += 2; celebrate(2, 'خلّصت فيديو كامل'); }
     save(); render();
-    toast(S.done[lessonKey(cid, n)] ? 'تم تسجيل الدرس كمكتمل' : 'تم إلغاء الإكمال');
+    toast(S.done[k] ? 'تم تسجيل الدرس كمكتمل' : 'تم إلغاء الإكمال');
   },
   quizPick(i){ S.quiz.picked = Number(i); render(); },
   quizSubmit(){ if(S.quiz.picked === null){ toast('اختر إجابة الأول'); return; } S.quiz.submitted = true; render(); },
@@ -825,6 +906,15 @@ const ACT = {
     const i = S.downloads.indexOf(v);
     if(i > -1) S.downloads.splice(i, 1);
     save(); render(); toast('اتمسح التحميل');
+  },
+  claimReward(cid){
+    if(S.steps < STEPS_GOAL){ toast('لسه فاضل ' + (STEPS_GOAL - S.steps) + ' خطوة'); return; }
+    if(S.rewardCourse){ toast('انت خدت كورسك المجاني بالفعل'); return; }
+    S.rewardCourse = cid;
+    S.enrolled[cid] = true;
+    save(); render();
+    toast('مبروك! الكورس اتفعّل مجانًا');
+    go('course/' + cid);
   },
   readAll(){ S.notifRead = true; DB.notifications.forEach(function(n){ n.unread = false; }); save(); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
   supportSend(){
@@ -948,8 +1038,10 @@ window.addEventListener('hashchange', render);
 function boot(){
   load();
   S.msgs = DB.chat.map(m => Object.assign({}, m));
+  stepsSync();
   if(!location.hash) location.hash = '#/home';
   render();
+  setInterval(stepsTick, 60000);
 }
 
 /* ---------- سلايدر المنتجات: تحديث النقط + التنقل ---------- */
