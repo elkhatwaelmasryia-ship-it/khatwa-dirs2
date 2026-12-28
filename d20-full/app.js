@@ -135,7 +135,11 @@ function parseRoute(){
   const parts = h.split('/').filter(Boolean);
   return { name: parts[0] || 'home', args: parts.slice(1) };
 }
-function go(path){ location.hash = '#/' + path; }
+function go(path){
+  const sh = document.getElementById('sheet');
+  if(sh && String(sh.className).indexOf('open') >= 0) closeSheet();
+  location.hash = '#/' + path;
+}
 
 function courseById(id){ return DB.courses.filter(c => c.id === id)[0]; }
 function isEnrolled(c){ return !!(c.enrolled || S.enrolled[c.id]); }
