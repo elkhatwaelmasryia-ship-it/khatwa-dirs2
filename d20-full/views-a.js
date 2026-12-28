@@ -455,6 +455,11 @@ function storeSlider(list){
          '<div class="sdots">' + dots + '</div>';
 }
 
+/* شبكة المنتجات: عمودين والصفحة بتسكرول رأسي (لصفحة المتجر) */
+function storeGrid(list){
+  return '<div class="sgrid">' + list.map(storeCard).join('') + '</div>';
+}
+
 /* أيقونات السوشيال في الفوتر — بتتفعّل أول ما اللينكات تتحط في SOCIAL */
 function socRow(){
   const items = [['fb','facebook','فيسبوك'],['ig','instagram','إنستجرام'],['tt','tiktok','تيك توك'],['wa','whatsapp','واتساب']];

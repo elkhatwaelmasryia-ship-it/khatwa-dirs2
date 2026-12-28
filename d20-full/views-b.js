@@ -429,7 +429,7 @@ V.store = function(){
       '<button class="store-chip" data-go="reserved">' + icon('bookmark', 15) + '<span>المحجوزات</span>' + (resN ? '<i class="chip-n">' + resN + '</i>' : '') + '</button>' +
     '</div>' +
     '<div class="sec">' +
-      storeSlider(DB.store) +
+      storeGrid(DB.store) +
     '</div>' +
   '</div>';
 };
