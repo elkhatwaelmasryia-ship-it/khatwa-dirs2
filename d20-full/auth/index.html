@@ -2,17 +2,81 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08499a">
-<title>الخطوة أكاديمي — الدخول</title>
-<link rel="stylesheet" href="style.a2.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f2f6fb">
+<title>الخطوة أكاديمي — اتجاهات مسار الدخول</title>
+<style>
+@font-face{font-family:'Plex Ar';src:url('../plex-arabic-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Plex Ar';src:url('../plex-arabic-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Plex L';src:url('../plex-latin-600.woff2') format('woff2');font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Plex Ar',system-ui,sans-serif;font-weight:500;color:#0b1420;background:#f2f6fb;letter-spacing:-.2px}
+.page{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.head img{width:46px;height:46px;object-fit:contain}
+h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.8px}
+.sub{margin:10px 0 26px;font-size:13px;line-height:1.8;color:#6b7d93}
+.grid{display:grid;gap:14px}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px 18px 16px;
+  box-shadow:0 14px 30px -24px rgba(11,20,32,.45);border:1px solid #e8eef6;transition:transform .16s,box-shadow .16s}
+.card:hover{transform:translateY(-2px);box-shadow:0 20px 36px -24px rgba(11,20,32,.5)}
+.row{display:flex;align-items:center;gap:12px}
+.num{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-family:'Plex L';font-size:15px;font-weight:600;
+  background:linear-gradient(160deg,#1567c8,#08499a);color:#fff;flex:0 0 auto}
+.card b{display:block;font-size:16px;font-weight:700}
+.card small{display:block;font-size:11.5px;color:#8b9aad;margin-top:3px}
+.card p{margin:12px 0 0;font-size:12px;line-height:1.8;color:#5d6f85}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:10px;color:#08499a;background:#eaf2fc;border-radius:7px;padding:4px 8px}
+.go{margin-top:14px;font-size:12px;font-weight:700;color:#08499a;display:flex;align-items:center;gap:6px}
+.go svg{width:15px;height:15px}
+.old{margin-top:26px;font-size:11.5px;color:#8b9aad;text-align:center}
+.old a{color:#5d6f85}
+</style>
 </head>
 <body>
-<div id="app"></div>
-<div id="sheet-wrap" class="sheet-wrap" aria-hidden="true">
-  <div class="sheet-bg" data-close></div>
-  <div class="sheet" id="sheet"></div>
+<div class="page">
+  <div class="head">
+    <img src="../assets/opt/logo-mark.png" alt="">
+    <div>
+      <h1>مسار الدخول — ٥ اتجاهات</h1>
+      <div style="font-size:10.5px;letter-spacing:1.6px;color:#8b9aad;font-family:'Plex L'">AL KHATWA ACADEMY · AUTH DIRECTIONS</div>
+    </div>
+  </div>
+  <p class="sub">كل اتجاه مسار كامل: سبلاش ← تسجيل دخول ← إنشاء حساب ← نوع الحساب ← المرحلة ← الخلاص. دوس على أي اتجاه عشان تجربه كامل.</p>
+  <div class="grid">
+    <a class="card" href="v1/">
+      <div class="row"><span class="num">١</span><span><b>سينمائي</b><small>Cinematic</small></span></div>
+      <p>خلفية ليلية بأضواء متحركة ونجوم، لوجو كبير عائم، وأزرار زجاجية داكنة. إحساس فخم وهادئ.</p>
+      <div class="tags"><span class="tag">داكن</span><span class="tag">حركة دخول</span><span class="tag">تباين عالي</span></div>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v2/">
+      <div class="row"><span class="num">٢</span><span><b>مينيمال أبيض</b><small>Minimal</small></span></div>
+      <p>أبيض نظيف، مساحات واسعة، خطوط رفيعة وحقول بخط سفلي. اختيارات على شكل قائمة وشرائح.</p>
+      <div class="tags"><span class="tag">أبيض</span><span class="tag">خطوط ١px</span><span class="tag">هادي</span></div>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v3/">
+      <div class="row"><span class="num">٣</span><span><b>زجاج</b><small>Glass</small></span></div>
+      <p>كروت بلور شفافة على خلفية فيها رسومات أكاديمية باهتة (كتب، ذرة، معادلات، قبعة تخرج).</p>
+      <div class="tags"><span class="tag">glassmorphism</span><span class="tag">رسم أكاديمي</span><span class="tag">blur</span></div>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v4/">
+      <div class="row"><span class="num">٤</span><span><b>بينتو</b><small>Bento</small></span></div>
+      <p>بلوكات ملوّنة كبيرة بأيقونات ممتلئة، اختيار الطالب في بلوك عريض فوق، وكل حقل في تايل مستقل.</p>
+      <div class="tags"><span class="tag">بلوكات</span><span class="tag">أيقونات ممتلئة</span><span class="tag">شبابي</span></div>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v5/">
+      <div class="row"><span class="num">٥</span><span><b>ستيبر</b><small>Stepper</small></span></div>
+      <p>شريط خطوات أزرق فوق كل شاشة (بياناتك ← نوع الحساب ← مرحلتك) ومراحل على شكل صفوف مرقّمة.</p>
+      <div class="tags"><span class="tag">خطوات واضحة</span><span class="tag">نماذج</span><span class="tag">منظّم</span></div>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+  </div>
+  <p class="old">النسخة الأولى اللي اتعملت قبل الاتجاهات: <a href="index_old.html">افتحها</a></p>
 </div>
-<script src="app.a2.js"></script>
 </body>
 </html>
