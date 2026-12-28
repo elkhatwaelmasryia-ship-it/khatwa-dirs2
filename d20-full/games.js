@@ -244,8 +244,9 @@
     var head = '<div class="screen tight kg-scr">' +
       pageHead('ic-medal.png', 'ألعاب دراسية', 'تعلّم وانت بتلعب') +
       '<div class="kg-tracks">' + TRACKS.map(function(x){
+        var cn = GAMES.filter(function(g){ return (g.track || 'nurse') === x.id; }).length;
         return '<button class="kg-track' + (x.id===t?' on':'') + '" data-kg="track" data-v="' + x.id + '">' + x.n +
-          (x.live ? '' : ' <i>قريبًا</i>') + '</button>';
+          (cn ? ' <i class="num">' + ar(cn) + (cn === 1 ? ' لعبة' : ' ألعاب') + '</i>' : ' <i>قريبًا</i>') + '</button>';
       }).join('') + '</div>';
 
     var list = GAMES.filter(function(g){ return (g.track || 'nurse') === t; });
