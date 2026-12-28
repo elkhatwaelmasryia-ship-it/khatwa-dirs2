@@ -1981,3 +1981,7 @@ body.dark .lesson .lprog{background:rgba(255,255,255,.1)}
 body.dark .tabbar,[data-theme="dark"] .tabbar{background:linear-gradient(180deg, rgba(30,38,50,.96), rgba(24,31,42,.92));border-color:rgba(255,255,255,.10)}
 body.dark .tab,[data-theme="dark"] .tab{color:#aeb8c6}
 body.dark .tab.on,[data-theme="dark"] .tab.on{color:#eaf3ff;background:linear-gradient(180deg, rgba(var(--accent-rgb),.34), rgba(var(--accent-rgb),.18))}
+
+/* سعر النقاط في كارت الكورس = نفس مكان السعر */
+.lockcard .lock-price{margin:7px 0 9px;justify-content:flex-start}
+.lockcard .lock-price b{font-size:calc(19px * var(--fs));font-weight:800;letter-spacing:-.6px}
