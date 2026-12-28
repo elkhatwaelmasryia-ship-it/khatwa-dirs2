@@ -431,11 +431,10 @@ function wireCourseTabs(){
   panes.addEventListener('pointercancel', end);
 }
 
-let mineFromHome = false, mineScroll = 0;
+let mineFromHome = false, mineScroll = 0, pendingCard = null, keepScrollTo = null;
 function renderKeep(){
-  const sy = window.scrollY;
+  keepScrollTo = window.scrollY;
   render();
-  requestAnimationFrame(function(){ window.scrollTo(0, sy); });
 }
 function cartSubtotal(items){
   return (items || []).reduce(function(sum, x){
@@ -458,8 +457,14 @@ function render(){
   }
   document.getElementById('main').innerHTML = view;
   document.documentElement.setAttribute('data-theme', S.theme);
-  window.scrollTo(0, 0);
-  lastScroll = 0;
+  if(keepScrollTo !== null){
+    window.scrollTo(0, keepScrollTo);
+    lastScroll = keepScrollTo;
+    keepScrollTo = null;
+  } else {
+    window.scrollTo(0, 0);
+    lastScroll = 0;
+  }
   const tb = document.getElementById('tabbar');
   if(tb) tb.classList.remove('hide');
   S.fabHide = false;
@@ -557,9 +562,14 @@ function paySheet(opts, keepPromo){
 
 /* ---------- أنيميشن: المنتج بيطير للعربة ---------- */
 function flyToCart(cardEl, kind){
-  const target = document.querySelector('.home-head .icon-btn[data-act="openCart"]') ||
-                 document.querySelector('[data-act="openCart"]');
-  if(!cardEl || !target || !cardEl.animate){ renderKeep(); return; }
+  let target = document.querySelector('.home-head .icon-btn[data-act="openCart"]') ||
+               document.querySelector('[data-act="openCart"]') ||
+               document.querySelector('.store-bar [data-go="cart"]') ||
+               document.querySelector('.cart-btn');
+  if(!cardEl || !cardEl.animate){ renderKeep(); return; }
+  const fallback = { left: 22, top: 18, width: 34, height: 34 };
+  if(!target){ target = document.createElement('span'); target.className = 'fly-target-fallback'; target.style.cssText = 'position:fixed;left:22px;top:18px;width:34px;height:34px;pointer-events:none;opacity:0'; document.body.appendChild(target); }
+  if(!target.getBoundingClientRect().width){ renderKeep(); return; }
   const from = cardEl.getBoundingClientRect();
   const to = target.getBoundingClientRect();
   const ghost = document.createElement('div');
@@ -1042,6 +1052,7 @@ const ACT = {
       '<button class="btn block cart-choice" style="margin-top:10px" data-go="reserved">' + icon('bookmark', 18) + ' المحجوزات (' + (S.reserved || []).length + ')</button>');
   },
   sizeCheck(v, el){
+    pendingCard = el && el.closest ? el.closest('.scard') : null;
     const parts = String(v || '').split('|');
     const id = parts[0], mode = parts[1] || 'cart';
     const it = (DB.store || []).filter(x => x.id === id)[0];
@@ -1058,7 +1069,7 @@ const ACT = {
     const id = parts[0], size = parts[1] || '', mode = parts[2] || 'cart';
     const it = (DB.store || []).filter(x => x.id === id)[0];
     if(!it) return;
-    const fly = el && el.closest ? el.closest('.scard') : null;
+    const fly = (el && el.closest ? el.closest('.scard') : null) || pendingCard;
     closeSheet();
     if(mode === 'reserve'){
       S.reserved = (S.reserved || []).concat([{ id: id, size: size }]);
