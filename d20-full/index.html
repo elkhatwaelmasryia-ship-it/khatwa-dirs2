@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="logo-mark.png">
 <link rel="apple-touch-icon" href="logo.png">
 <link rel="stylesheet" href="style.zl.css">
+<style>html{background:#eef1f6}body{opacity:0}body.zready{opacity:1;transition:opacity .15s ease}</style>
 </head>
 <body>
 <div id="app">
@@ -24,6 +25,10 @@
 <script src="app.zl.js"></script>
 <script src="views-a.zl.js"></script>
 <script src="views-b.zl.js"></script>
+<script>(function(){function r(){document.body.classList.add("zready")}
+var l=document.querySelector('link[rel=stylesheet]');
+if(l&&l.sheet){r()}else if(l){l.addEventListener("load",r);l.addEventListener("error",r)}else{r()}
+setTimeout(r,2500)})();</script>
 <script>boot();</script>
 </body>
 </html>
