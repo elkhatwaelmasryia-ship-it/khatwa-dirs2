@@ -1890,3 +1890,33 @@ body.dark .cstar,body.dark .rv-stars{color:rgba(255,255,255,.2)}
 .lhead{position:relative}
 .lnext{position:absolute;inset-inline-start:0;top:11px;display:inline-flex;align-items:center;gap:3px;border:0;font-family:inherit;font-size:calc(11px * var(--fs));font-weight:700;color:var(--accent-ink);background:var(--grad-soft);box-shadow:var(--in-sm);border-radius:calc(999px);padding:6px 9px 6px 7px}
 .lnext svg{opacity:.85}
+
+/* ---------- السلة بشكل أمازون/نون ---------- */
+.cart-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 12px}
+.cart-top b{font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--ink)}
+.cart-top .tiny{color:var(--ink-3);font-weight:600}
+.cart-top .free-ship{display:inline-flex;align-items:center;gap:4px;color:#2f8f5b;font-weight:700}
+.citem{position:relative;display:flex;gap:11px;padding:12px;background:var(--grad);border-radius:calc(16px * var(--rad));box-shadow:var(--out-sm);margin-bottom:10px}
+.citem-img{flex:0 0 auto;width:82px;height:82px;border-radius:calc(13px * var(--rad));overflow:hidden;box-shadow:var(--in-sm)}
+.citem-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-inline-end:26px}
+.citem-t{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink);line-height:1.5;display:block}
+.citem-meta{font-size:calc(10.8px * var(--fs));font-weight:600;color:var(--ink-3)}
+.citem-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.qty{display:inline-flex;align-items:center;gap:0;border-radius:calc(999px);background:var(--grad-soft);box-shadow:var(--in-sm);overflow:hidden}
+.qty button{width:30px;height:30px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);line-height:1}
+.qty span{min-width:22px;text-align:center;font-size:calc(12.5px * var(--fs));font-weight:700;color:var(--ink)}
+.citem-price{font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--ink)}
+.citem-price span{font-size:calc(10.5px * var(--fs));font-weight:600;color:var(--ink-3)}
+.citem-x{position:absolute;top:9px;inset-inline-end:9px;width:26px;height:26px;border:0;border-radius:calc(9px * var(--rad));display:grid;place-items:center;background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--ink-3)}
+.invoice{margin-top:6px;background:var(--grad);border-radius:calc(16px * var(--rad));box-shadow:var(--out-sm);padding:14px}
+.inv-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.inv-h b{font-size:calc(13px * var(--fs));font-weight:700;color:var(--ink)}
+.inv-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:calc(12.2px * var(--fs));font-weight:600;color:var(--ink-2);margin-bottom:7px}
+.inv-row b{font-weight:700;color:var(--ink)}
+.inv-x{color:var(--ink-3);font-weight:700}
+.inv-free{color:#2f8f5b !important;font-weight:700}
+.inv-sep{height:1px;background:var(--line);margin:9px 0}
+.inv-total{font-size:calc(13.5px * var(--fs));font-weight:700;color:var(--ink);margin:0}
+.inv-total b{font-size:calc(16px * var(--fs))}
+.inv-total b span{font-size:calc(11px * var(--fs));font-weight:600;color:var(--ink-3)}
+body.dark .citem,body.dark .invoice{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
