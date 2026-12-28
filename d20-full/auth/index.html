@@ -11,26 +11,25 @@
 @font-face{font-family:'Plex L';src:url('../plex-latin-600.woff2') format('woff2');font-weight:600;font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Plex Ar',system-ui,sans-serif;font-weight:500;color:#0b1420;background:#f2f6fb;letter-spacing:-.2px}
-.page{max-width:760px;margin:0 auto;padding:34px 20px 60px}
-.head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.page{max-width:820px;margin:0 auto;padding:32px 20px 60px}
+.head{display:flex;align-items:center;gap:12px}
 .head img{width:46px;height:46px;object-fit:contain}
-h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.8px}
-.sub{margin:10px 0 26px;font-size:13px;line-height:1.8;color:#6b7d93}
-.grid{display:grid;gap:14px}
-.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:20px;padding:18px 18px 16px;
-  box-shadow:0 14px 30px -24px rgba(11,20,32,.45);border:1px solid #e8eef6;transition:transform .16s,box-shadow .16s}
+h1{margin:0;font-size:22px;font-weight:700;letter-spacing:-.8px}
+.sub{margin:12px 0 24px;font-size:13px;line-height:1.8;color:#6b7d93}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:18px;padding:16px;
+  box-shadow:0 14px 30px -26px rgba(11,20,32,.5);border:1px solid #e8eef6;transition:transform .16s,box-shadow .16s}
 .card:hover{transform:translateY(-2px);box-shadow:0 20px 36px -24px rgba(11,20,32,.5)}
-.row{display:flex;align-items:center;gap:12px}
-.num{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-family:'Plex L';font-size:15px;font-weight:600;
+.row{display:flex;align-items:center;gap:11px}
+.num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-family:'Plex L';font-size:13px;font-weight:600;
   background:linear-gradient(160deg,#1567c8,#08499a);color:#fff;flex:0 0 auto}
-.card b{display:block;font-size:16px;font-weight:700}
-.card small{display:block;font-size:11.5px;color:#8b9aad;margin-top:3px}
-.card p{margin:12px 0 0;font-size:12px;line-height:1.8;color:#5d6f85}
-.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-.tag{font-size:10px;color:#08499a;background:#eaf2fc;border-radius:7px;padding:4px 8px}
-.go{margin-top:14px;font-size:12px;font-weight:700;color:#08499a;display:flex;align-items:center;gap:6px}
-.go svg{width:15px;height:15px}
-.old{margin-top:26px;font-size:11.5px;color:#8b9aad;text-align:center}
+.card b{display:block;font-size:15px;font-weight:700}
+.card small{display:block;font-family:'Plex L';font-size:10px;letter-spacing:1.2px;color:#93a3b8;text-transform:uppercase;margin-top:2px}
+.card p{margin:10px 0 0;font-size:11.5px;line-height:1.8;color:#5d6f85}
+.go{margin-top:10px;font-size:11.5px;font-weight:700;color:#08499a;display:flex;align-items:center;gap:5px}
+.go svg{width:14px;height:14px}
+.old{margin-top:24px;font-size:11.5px;color:#8b9aad;text-align:center}
 .old a{color:#5d6f85}
 </style>
 </head>
@@ -39,40 +38,95 @@ h1{margin:0;font-size:23px;font-weight:700;letter-spacing:-.8px}
   <div class="head">
     <img src="../assets/opt/logo-mark.png" alt="">
     <div>
-      <h1>مسار الدخول — ٥ اتجاهات</h1>
-      <div style="font-size:10.5px;letter-spacing:1.6px;color:#8b9aad;font-family:'Plex L'">AL KHATWA ACADEMY · AUTH DIRECTIONS</div>
+      <h1>مسار الدخول — ١٧ اتجاه</h1>
+      <div style="font-size:10px;letter-spacing:1.8px;color:#8b9aad;font-family:'Plex L'">AL KHATWA ACADEMY · AUTH DIRECTIONS</div>
     </div>
   </div>
-  <p class="sub">كل اتجاه مسار كامل: سبلاش ← تسجيل دخول ← إنشاء حساب ← نوع الحساب ← المرحلة ← الخلاص. دوس على أي اتجاه عشان تجربه كامل.</p>
+  <p class="sub">كل اتجاه مسار كامل: سبلاش ← تسجيل دخول ← إنشاء حساب ← نوع الحساب ← المرحلة ← الخلاص. دوس على أي اتجاه تجربه كامل. الهوية واحدة (اللوجو، أزرق #08499a، IBM Plex Sans Arabic، RTL، 390px) والجرافيك والهيكل مختلف في كل واحد.</p>
   <div class="grid">
     <a class="card" href="v1/">
-      <div class="row"><span class="num">١</span><span><b>سينمائي</b><small>Cinematic</small></span></div>
-      <p>خلفية ليلية بأضواء متحركة ونجوم، لوجو كبير عائم، وأزرار زجاجية داكنة. إحساس فخم وهادئ.</p>
-      <div class="tags"><span class="tag">داكن</span><span class="tag">حركة دخول</span><span class="tag">تباين عالي</span></div>
+      <div class="row"><span class="num">1</span><span><b>سينمائي</b><small>Cinematic</small></span></div>
+      <p>خلفية ليلية بأضواء متحركة ونجوم، لوجو كبير عائم، كروت زجاجية داكنة.</p>
       <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
     </a>
     <a class="card" href="v2/">
-      <div class="row"><span class="num">٢</span><span><b>مينيمال أبيض</b><small>Minimal</small></span></div>
-      <p>أبيض نظيف، مساحات واسعة، خطوط رفيعة وحقول بخط سفلي. اختيارات على شكل قائمة وشرائح.</p>
-      <div class="tags"><span class="tag">أبيض</span><span class="tag">خطوط ١px</span><span class="tag">هادي</span></div>
+      <div class="row"><span class="num">2</span><span><b>مينيمال</b><small>Minimal</small></span></div>
+      <p>أبيض، مساحات واسعة، خطوط رفيعة وحقول بخط سفلي، قائمة وشرائح.</p>
       <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
     </a>
     <a class="card" href="v3/">
-      <div class="row"><span class="num">٣</span><span><b>زجاج</b><small>Glass</small></span></div>
-      <p>كروت بلور شفافة على خلفية فيها رسومات أكاديمية باهتة (كتب، ذرة، معادلات، قبعة تخرج).</p>
-      <div class="tags"><span class="tag">glassmorphism</span><span class="tag">رسم أكاديمي</span><span class="tag">blur</span></div>
+      <div class="row"><span class="num">3</span><span><b>زجاج</b><small>Glass</small></span></div>
+      <p>كروت بلور شفافة على خلفية برسم أكاديمي باهت وبقع ضوء.</p>
       <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
     </a>
     <a class="card" href="v4/">
-      <div class="row"><span class="num">٤</span><span><b>بينتو</b><small>Bento</small></span></div>
-      <p>بلوكات ملوّنة كبيرة بأيقونات ممتلئة، اختيار الطالب في بلوك عريض فوق، وكل حقل في تايل مستقل.</p>
-      <div class="tags"><span class="tag">بلوكات</span><span class="tag">أيقونات ممتلئة</span><span class="tag">شبابي</span></div>
+      <div class="row"><span class="num">4</span><span><b>بينتو</b><small>Bento</small></span></div>
+      <p>بلوكات ملوّنة وأيقونات ممتلئة، كارت الطالب عريض فوق.</p>
       <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
     </a>
     <a class="card" href="v5/">
-      <div class="row"><span class="num">٥</span><span><b>ستيبر</b><small>Stepper</small></span></div>
-      <p>شريط خطوات أزرق فوق كل شاشة (بياناتك ← نوع الحساب ← مرحلتك) ومراحل على شكل صفوف مرقّمة.</p>
-      <div class="tags"><span class="tag">خطوات واضحة</span><span class="tag">نماذج</span><span class="tag">منظّم</span></div>
+      <div class="row"><span class="num">5</span><span><b>ستيبر</b><small>Stepper</small></span></div>
+      <p>شريط خطوات أزرق فوق كل شاشة بأرقام وعلامة صح.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v6/">
+      <div class="row"><span class="num">6</span><span><b>شبكة</b><small>Grid</small></span></div>
+      <p>خلفية شبكة رقيقة، زوايا حادة ٤px، أسود وأزرق، تايبوغرافي تحريري.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v7/">
+      <div class="row"><span class="num">7</span><span><b>ورقي</b><small>Paper</small></span></div>
+      <p>ورق كريمي بملمس مطبوع، ختم دائري، كروت بشكل تذاكر.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v8/">
+      <div class="row"><span class="num">8</span><span><b>نيون</b><small>Neon</small></span></div>
+      <p>أسود مزرق بحدود مضيئة زرقاء، خطوط رفيعة وتوهّج.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v9/">
+      <div class="row"><span class="num">9</span><span><b>كلاسيكي</b><small>Classic</small></span></div>
+      <p>شريط أزرق غامق فوق الشاشة، زوايا ٢px، إحساس رسمي أكاديمي.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v10/">
+      <div class="row"><span class="num">10</span><span><b>كبير</b><small>Big</small></span></div>
+      <p>خط ضخم وأزرار عالية، حقول وكروت كبيرة، وضوح من أول نظرة.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v11/">
+      <div class="row"><span class="num">11</span><span><b>دوّار</b><small>Radial</small></span></div>
+      <p>حلقات وأقواس، أزرار دائرية بالكامل، كروت النوع كبيرة.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v12/">
+      <div class="row"><span class="num">12</span><span><b>ميش</b><small>Mesh</small></span></div>
+      <p>تدرّجات ضوء بنفسجي/أزرق، كروت بينتو ناعمة، سبلاش زجاجي.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v13/">
+      <div class="row"><span class="num">13</span><span><b>خطوط</b><small>Line</small></span></div>
+      <p>كل حاجة خطوط متقطعة وأبيض، رسم يدوي خفيف في الخلفية.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v14/">
+      <div class="row"><span class="num">14</span><span><b>معدني</b><small>Steel</small></span></div>
+      <p>فحمي بلمعة معدنية، أزرق فاتح، أرقام خطوات دائرية.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v15/">
+      <div class="row"><span class="num">15</span><span><b>موجة</b><small>Wave</small></span></div>
+      <p>موجات SVG وأزرق فاتح، كروت ناعمة وشريط تقدم.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v16/">
+      <div class="row"><span class="num">16</span><span><b>تذاكر</b><small>Tickets</small></span></div>
+      <p>كروت بشكل تذاكر بخط متقطع وختم، بنّي دافئ مع كريمي.</p>
+      <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
+    </a>
+    <a class="card" href="v17/">
+      <div class="row"><span class="num">17</span><span><b>جريء</b><small>Bold</small></span></div>
+      <p>حدود ٢px وظل صلب أسود، تايبوغرافي ضخم وأيقونات ممتلئة.</p>
       <div class="go">افتح الاتجاه <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 6l-6 6 6 6"/></svg></div>
     </a>
   </div>
