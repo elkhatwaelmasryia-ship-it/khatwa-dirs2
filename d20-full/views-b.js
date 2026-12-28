@@ -348,7 +348,7 @@ function stepsNote(){
         '<b class="steps-note-t">' + (done ? 'مبروك! اختار كورسك المجاني' : 'فاضل لك ' + left + ' خطوة وتقدر تختار كورس مجاني') + '</b>' +
         '<p class="tiny">كل ١٥ دقيقة على المنصة أو فيديو كامل = <b>+2 خطوة</b></p>' +
       '</div>' +
-      '<span class="steps-badge"><b class="num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
+      '<span class="steps-badge"><b class="num" id="steps-note-num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
     '</div>' +
     '<div class="steps-bar"><i style="width:' + stepsPct().toFixed(1) + '%"></i></div>' +
   '</div>';
@@ -409,7 +409,7 @@ V.progress = function(){
       '<div class="stats">' +
         '<div class="stat"><div class="v num">' + u.hours + '</div><div class="k">ساعة مشاهدة</div></div>' +
         '<div class="stat"><div class="v num">14</div><div class="k">درس مكتمل</div></div>' +
-        '<div class="stat"><div class="v num">' + S.steps.toLocaleString('en-US') + '</div><div class="k">خطوة</div></div>' +
+        '<div class="stat"><div class="v num" id="steps-tile">' + S.steps.toLocaleString('en-US') + '</div><div class="k">خطوة</div></div>' +
       '</div>' +
     '</div>' +
 
