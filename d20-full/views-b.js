@@ -70,6 +70,53 @@ V.lesson = function(args){
 
   const dk = lessonKey(c.id, l.n);
   const pct = done ? 100 : 18;
+
+  /* كل تابات الدرس كسلايدر واحد (ضغط + سوايب) */
+  const order = ['files', 'quiz', 'ask', 'help'];
+  const ti = Math.max(0, order.indexOf(tab));
+  const pane = function(key){
+    let html = '';
+    if(key === 'files'){
+      html = ['ملخص الدرس — PDF|2.4 MB', 'ورقة مسائل الحركة الدورانية|1.1 MB', 'أسئلة الأعوام السابقة — PDF|1.7 MB'].map(f => {
+        const p = f.split('|');
+        return '<div class="file-row pdf" data-act="soon">' +
+          '<span class="pdf-ic">' + icon('doc', 17) + '</span>' +
+          '<span class="grow"><b>' + p[0] + '</b><span class="tiny">PDF · ' + p[1] + '</span></span>' +
+          '<span class="chev">' + icon('download', 16) + '</span></div>';
+      }).join('');
+    } else if(key === 'quiz'){
+      html = '<div class="card press" style="padding:14px">' +
+        '<div class="inline" style="justify-content:space-between"><b style="font-size:12.5px">كويز الدرس — 5 أسئلة</b><span class="tiny">7 دقايق</span></div>' +
+        '<p class="small muted" style="margin:7px 0 12px">5 أسئلة على ' + (l.title || c.subject) + '، ومراجعة كاملة بعد التسليم.</p>' +
+        '<button class="btn primary block sm" data-go="quiz/' + c.id + '">ابدأ الكويز</button></div>';
+    } else if(key === 'ask'){
+      const k = lessonKey(c.id, l.n);
+      if(!S.qna) S.qna = {};
+      if(!S.qna[k]) S.qna[k] = qaSeed(c, l);
+      html = '<div class="qa">' +
+        S.qna[k].map(it =>
+          '<div class="qa-item">' +
+            '<div class="qa-q"><p>' + it.q + '</p><span class="qa-ts">' + it.ts + '</span></div>' +
+            (it.a
+              ? '<div class="qa-a"><span class="qa-av">' + icon('user', 14) + '</span>' +
+                  '<div class="qa-a-body"><div class="qa-a-h"><b>' + c.teacher + '</b>' + vbadge() +
+                  '<span class="qa-ts">' + it.ats + '</span></div><p>' + it.a + '</p></div></div>'
+              : '<div class="qa-wait">' + icon('clock', 13) + ' في انتظار رد المدرّس</div>') +
+          '</div>').join('') +
+      '</div>' +
+      '<div class="card qa-compose">' +
+        '<div class="note-head"><span class="note-ic">' + icon('question', 15) + '</span><b>اسأل المدرّس</b></div>' +
+        '<textarea class="input note-ta" id="qa-input" placeholder="اكتب سؤالك على الدرس…"></textarea>' +
+        '<button class="btn primary block sm" style="margin-top:11px" data-act="askTeacher" data-v="' + c.id + ':' + l.n + '">ابعت السؤال</button>' +
+      '</div>';
+    } else {
+      html = '<div class="card press" style="padding:14px">' +
+        '<p class="small muted" style="margin:0 0 12px">عندك مشكلة في الدرس أو في الصوت؟ فريق الدعم معاك من ٩ ص لـ ٩ م.</p>' +
+        '<button class="btn block sm" data-go="support">تواصل مع الدعم</button></div>';
+    }
+    return html;
+  };
+
   return '<div class="screen tight">' +
     '<div class="player">' +
       '<button class="dl-mini' + (isDownloaded(dk) ? ' on' : '') + '" data-act="toggleDownload" data-v="' + dk + '" aria-label="تحميل الفيديو">' +
@@ -79,14 +126,17 @@ V.lesson = function(args){
     '</div>' +
 
     '<div class="lhead">' +
+      (next ? '<button class="lnext" data-go="lesson/' + c.id + '/' + next.n + '"><span>التالي</span>' + icon('chev', 13) + '</button>' : '') +
       '<b class="ltitle">' + l.title + '</b>' +
       '<div class="lteach"><span>' + c.teacher + '</span>' + vbadge() + '</div>' +
     '</div>' +
 
-    '<div class="chips" style="margin-top:16px">' +
+    '<div class="chips ltabs" style="margin-top:16px">' +
       tabs.map(t => '<button class="chip' + (tab === t[0] ? ' on' : '') + '" data-act="setTab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') +
     '</div>' +
-    '<div style="margin-top:4px">' + body + '</div>' +
+    '<div class="cpanes lpanes" id="lpanes" style="margin-top:6px"><div class="ltrack' + (ti ? ' p' + ti : '') + '" id="ltrack">' +
+      order.map((k, i) => '<div class="cpane" id="lpane-' + i + '">' + pane(k) + '</div>').join('') +
+    '</div></div>' +
   '</div>';
 };
 
