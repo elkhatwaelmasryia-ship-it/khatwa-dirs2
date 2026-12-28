@@ -519,7 +519,13 @@
       if(!el){ go('login'); return; }
       whiteReveal(el, 'type');
     },
-    type: function(v){ S.type = v; paintType(); },
+    type: function(v){
+      S.type = v;
+      if(document.getElementById('ty-w')){ paintType(); return; }
+      Array.prototype.forEach.call(document.querySelectorAll('.rtab'), function(b){
+        b.classList.toggle('on', b.getAttribute('data-v') === v);
+      });
+    },
     typeNext: function(){ go('login'); },
     typeGo: function(v){ S.type = v; go('signup'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
