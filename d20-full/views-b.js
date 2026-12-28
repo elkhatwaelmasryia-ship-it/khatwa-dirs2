@@ -184,8 +184,8 @@ V.quiz = function(args){
 /* ---------- الباقات ---------- */
 V.packages = function(){
   return '<div class="screen tight">' +
-    '<div class="sheet-top"><button class="icon-btn" data-go="home" aria-label="إغلاق">' + icon('close', 18) + '</button></div>' +
-    pageHead('ic-gift.png', 'قائمة الباقات', 'كل باقات السنة الدراسية في مكان واحد') +
+    pageHead('ic-gift.png', 'قائمة الباقات', 'كل باقات السنة الدراسية في مكان واحد',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     '<div class="pkg-stack">' + DB.packages.map(p => pkgCard(p)).join('') + '</div>' +
     '<div class="card press" style="padding:14px;margin-top:6px">' +
       '<div class="inline" style="gap:10px">' + icon('question', 18) + '<span class="small muted">الباقة بتفتح الكورسات كلها مرة واحدة، وبتفضل معاك لحد نهاية العام الدراسي.</span></div>' +
@@ -371,27 +371,17 @@ function stepsCard(){
   const left = Math.max(0, STEPS_GOAL - S.steps);
   const got = !!(S.stepsDay && S.stepsDay.got);
   return '<div class="card steps-hero">' +
-    '<div class="steps-top">' +
-      '<button class="steps-ring" data-go="steps" aria-label="صفحة خطواتك">' +
-        '<svg viewBox="0 0 120 120" aria-hidden="true">' +
-          '<circle class="rbg" cx="60" cy="60" r="52"></circle>' +
-          '<circle class="rfg" id="steps-ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:' + RING_LEN.toFixed(1) + ';stroke-dashoffset:' + (RING_LEN * (1 - Math.min(1, S.steps / STEPS_GOAL))).toFixed(1) + '"></circle>' +
-        '</svg>' +
-        '<span class="steps-in"><b class="num" id="steps-num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
-      '</button>' +
-      '<div class="grow">' +
-        '<div class="inline" style="justify-content:space-between"><b class="steps-t">خطواتك</b>' +
-          '<span class="tiny num" id="steps-count" dir="ltr">' + S.steps.toLocaleString('en-US') + ' / 365</span></div>' +
-        '<div class="steps-bar"><i id="steps-bar" style="width:' + stepsPct().toFixed(1) + '%"></i></div>' +
-        '<p class="tiny steps-left" id="steps-left">' + (done ? 'وصلت! اختار كورسك المجاني' : 'فاضل ' + left + ' خطوة وتقدر تختار كورس مجاني') + '</p>' +
-      '</div>' +
-    '</div>' +
-    '<div class="steps-day' + (got ? ' on' : '') + '" id="steps-day">' + stepsDayHtml() + '</div>' +
-    '<div class="steps-rules">' +
-      '<div class="srule">' + icon('clock', 14) + '<span>١٥ دقيقة على المنصة في اليوم = <b>+2 خطوة</b> — مرة واحدة كل يوم</span></div>' +
-      '<div class="srule">' + icon('play', 14) + '<span>فيديو كامل من أي كورس = <b>+2 خطوة</b> لكل فيديو</span></div>' +
-    '</div>' +
+    '<button class="steps-ring big" data-go="steps" aria-label="صفحة خطواتك">' +
+      '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+        '<circle class="rbg" cx="60" cy="60" r="52"></circle>' +
+        '<circle class="rfg" id="steps-ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:' + RING_LEN.toFixed(1) + ';stroke-dashoffset:' + (RING_LEN * (1 - Math.min(1, S.steps / STEPS_GOAL))).toFixed(1) + '"></circle>' +
+      '</svg>' +
+      '<span class="steps-in"><b class="num" id="steps-num">' + S.steps.toLocaleString('en-US') + '</b><span>من ٣٦٥ خطوة</span></span>' +
+    '</button>' +
+    '<p class="steps-line">كل ١٥ دقيقة على المنصة أو فيديو كامل = <b>خطوتين</b></p>' +
+    '<div class="steps-day slim' + (got ? ' on' : '') + '" id="steps-day">' + stepsDayHtml() + '</div>' +
     (done ? '<button class="btn primary block" data-go="steps" style="margin-top:12px">اختار كورسك المجاني</button>' : '') +
+    '<span class="tiny steps-left" id="steps-left">' + (done ? '' : 'فاضل لك ' + left + ' خطوة على الكورس المجاني') + '</span>' +
   '</div>';
 }
 function stepsNote(){
@@ -400,38 +390,43 @@ function stepsNote(){
   return '<div class="card steps-note">' +
     '<div class="steps-note-top">' +
       '<div class="grow">' +
-        '<b class="steps-note-t">' + (done ? 'مبروك! اختار كورسك المجاني' : 'فاضل لك ' + left + ' خطوة وتقدر تختار كورس مجاني') + '</b>' +
-        '<p class="tiny">كل ١٥ دقيقة على المنصة أو فيديو كامل = <b>+2 خطوة</b></p>' +
+        '<b class="steps-note-t">' + (done ? 'مبروك! اختار كورسك المجاني' : 'إزاي بتكسب نقاط؟') + '</b>' +
+        '<p class="tiny">كل ١٥ دقيقة على المنصة أو فيديو كامل = <b>+2 نقطة</b></p>' +
       '</div>' +
-      '<span class="steps-badge"><b class="num" id="steps-note-num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
+      '<span class="steps-badge"><b class="num" id="steps-note-num">' + S.steps.toLocaleString('en-US') + '</b><span>نقطة</span></span>' +
     '</div>' +
     '<div class="steps-bar"><i style="width:' + stepsPct().toFixed(1) + '%"></i></div>' +
   '</div>';
 }
 function lockCard(c, open){
-  const owned = isEnrolled(c) || S.rewardCourse === c.id;
-  const act = owned ? ' data-go="course/' + c.id + '"' : (open ? ' data-act="claimReward" data-v="' + c.id + '"' : '');
-  return '<div class="lockcard' + (owned ? ' owned' : '') + (open && !owned ? ' openable' : '') + '"' + act + '>' +
+  const left = Math.max(0, STEPS_GOAL - S.steps);
+  const act = open ? ' data-act="claimReward" data-v="' + c.id + '"' : '';
+  return '<div class="lockcard' + (open ? ' openable' : '') + '"' + act + '>' +
     '<div class="lockart">' + art(c.art) +
-      '<span class="lock-badge">' + (owned ? icon('check', 12) : icon('lock', 12)) + '</span>' +
+      '<span class="lock-badge">' + (open ? icon('check', 12) : icon('lock', 12)) + '</span>' +
+      '<span class="lock-pts"><b class="num">٣٦٥</b> نقطة</span>' +
     '</div>' +
     '<b class="lock-t">' + c.title.split('—')[0].trim() + '</b>' +
     '<div class="tiny lock-teacher">' + c.teacher + vbadge() + '</div>' +
-    '<div class="lock-cta">' + (owned ? 'مشترك' : (open ? 'اختار الكورس' : 'مقفول')) + '</div>' +
+    '<div class="lock-cta' + (open ? ' free' : '') + '">' + (open ? 'مجاني بالنقاط — افتحه' : 'فاضل لك ' + left + ' نقطة') + '</div>' +
   '</div>';
 }
 V.steps = function(){
   const done = S.steps >= STEPS_GOAL;
   const left = Math.max(0, STEPS_GOAL - S.steps);
+  const avail = DB.courses.filter(c => !isEnrolled(c) && S.rewardCourse !== c.id);
   return '<div class="screen tight">' +
     pageHead('ic-medal.png', 'خطواتك',
-      done ? 'مبروك! اختار كورسك المجاني' : 'فاضل ' + left + ' خطوة وتقدر تختار كورس مجاني',
+      done ? 'مبروك! اختار كورسك المجاني' : 'فاضل ' + left + ' نقطة وتقدر تفتح كورس مجاني',
       '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
     stepsNote() +
     '<div class="sec">' +
-      '<div class="sec-head"><h2>' + (done ? 'كورسات مفتوحة ليك' : 'كل كورسات المنصة') + '</h2>' +
-        '<span class="tiny">' + (done ? 'اختار واحد مجانًا' : 'بتفتح عند 365 خطوة') + '</span></div>' +
-      '<div class="grid2 hub-grid">' + DB.courses.map(function(c){ return lockCard(c, done); }).join('') + '</div>' +
+      '<div class="sec-head"><h2>' + (done ? 'كورسات متاحة ليك' : 'كورسات تقدر تفتحها') + '</h2>' +
+        '<span class="tiny">' + (done ? 'اختار واحد مجانًا' : 'كل كورس بـ ٣٦٥ نقطة') + '</span></div>' +
+      (avail.length
+        ? '<div class="grid2 hub-grid">' + avail.map(function(c){ return lockCard(c, done); }).join('') + '</div>'
+        : '<div class="empty"><span class="empty-ic">' + icon('check', 24) + '</span><b>انت مشترك في كل الكورسات</b>' +
+          '<p class="small muted">مفيش كورس فاضل تفتحه بالنقاط دلوقتي.</p></div>') +
     '</div>' +
   '</div>';
 };
