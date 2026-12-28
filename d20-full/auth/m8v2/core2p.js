@@ -1,0 +1,525 @@
+/* الخطوة أكاديمي — m8 «نبض» : مسار كامل بفتح متحرك للشعار، اختيار نوع بصفوف تتفتح، وبروجرس حي */
+(function(){
+  'use strict';
+  var V = window.V || {};
+  var LOGO = V.logo || '../../assets/opt/logo-mark.png';
+  var app = document.getElementById('app');
+  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup' };
+
+  var LINE = {
+    back:'<path d="M9 6l6 6-6 6"/>',
+    eye:'<path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/>',
+    eyeOff:'<path d="M4 4l16 16"/><path d="M9.9 5.1A9.6 9.6 0 0112 4.9c6 0 9.5 5.4 9.5 5.4a17 17 0 01-3.3 3.8"/><path d="M6.4 7.3A16.7 16.7 0 002.5 10.3s3.5 5.4 9.5 5.4a9 9 0 003.4-.7"/>',
+    user:'<circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 19.5c1.3-3.2 4-4.9 7.2-4.9s5.9 1.7 7.2 4.9"/>',
+    teacher:'<path d="M3 8.5L12 4l9 4.5-9 4.5-9-4.5z"/><path d="M7 11v4.2c0 1.6 2.2 2.8 5 2.8s5-1.2 5-2.8V11"/>',
+    parent:'<circle cx="8.6" cy="8.4" r="2.9"/><circle cx="16.4" cy="9.6" r="2.3"/><path d="M3.4 19c.9-2.8 2.9-4.3 5.2-4.3s4.3 1.5 5.2 4.3"/><path d="M14.6 19c.6-2 1.9-3.2 3.6-3.2s3 1.2 3.6 3.2"/>',
+    check:'<path d="M4.5 12.5l5 5 10-11"/>',
+    lock:'<rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.6a4 4 0 018 0V10"/>',
+    phone:'<rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M10.6 18.2h2.8"/>',
+    shield:'<path d="M12 3.2l7 2.8v5.4c0 4.2-2.9 7.6-7 9.4-4.1-1.8-7-5.2-7-9.4V6z"/><path d="M9 12l2.2 2.2L15.4 10"/>',
+    google:'<path fill="#4285F4" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34A853" stroke="none" d="M12 22c2.7 0 4.9-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 01-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#FBBC05" stroke="none" d="M6.4 14a6 6 0 010-3.8V7.6H3.1a10 10 0 000 8.9L6.4 14z"/><path fill="#EA4335" stroke="none" d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 003.1 7.6L6.4 10A5.9 5.9 0 0112 5.9z"/>',
+    apple:'<path fill="#0b1420" stroke="none" d="M16.1 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.4zM14.3 5.6c.6-.7 1-1.7.9-2.6-.9.1-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2z"/>'
+  };
+
+  function svg(p, size){
+    return '<svg width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (V.stroke||1.6) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  }
+  function solid(p, size){
+    return '<svg width="' + (size||20) + '" height="' + (size||20) + '" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+  }
+
+  var wrap = document.getElementById('sheet-wrap'), sheet = document.getElementById('sheet');
+  function openSheet(html){ sheet.innerHTML = '<div class="grab"></div>' + html; wrap.classList.add('open'); wrap.setAttribute('aria-hidden','false'); }
+  function closeSheet(){ wrap.classList.remove('open'); wrap.setAttribute('aria-hidden','true'); }
+  wrap.addEventListener('click', function(e){ if(e.target.hasAttribute('data-close')) closeSheet(); });
+  var toastEl;
+  function toast(msg){
+    if(!toastEl){ toastEl = document.createElement('div'); toastEl.className='toast'; document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
+  }
+
+  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
+  function route(){ return location.hash.replace('#/','') || 'splash'; }
+  function go(r){ location.hash = '#/' + r; }
+  window.addEventListener('hashchange', render);
+  var timers = [];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+
+  var VIEW = {};
+
+  function shell(inner){
+    return '<div class="screen">' + inner + '</div>';
+  }
+  function brand(){
+    return '<div class="brand"><img src="' + LOGO + '" alt=""><span class="brand-t"><b>الخطوة أكاديمي</b><small>Al Khatwa Academy</small></span></div>';
+  }
+  function backBtn(to){
+    return '<button class="back" data-go="' + to + '" aria-label="رجوع">' + svg(LINE.back, 18) + '</button>';
+  }
+  function steps(n){
+    var pct = [40, 72, 100][n] || 40;
+    return '<div class="pbar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="pnum">الخطوة ' + (n + 1) + ' من ٣</div>';
+  }
+  function roleTabs(){
+    var T = [['student','طالب'],['parent','ولي أمر'],['teacher','مدرس']];
+    return '<div class="rtabs">' + T.map(function(t){
+      return '<button class="rtab' + (S.type === t[0] ? ' on' : '') + '" data-act="type" data-v="' + t[0] + '">' + t[1] + '</button>';
+    }).join('') + '</div>';
+  }
+
+  VIEW.splash = function(){ return VIEW.load1(); };
+
+  VIEW.load1 = function(){
+    return '<div class="splash ld ldr ldr1">' +
+      '<img class="ld-free" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي">' +
+    '</div>';
+  };
+  VIEW.load2 = function(){
+    return '<div class="splash ld ldr ldr2">' +
+      '<div class="ld2-in">' +
+        '<img class="ld2-mark" src="' + LOGO + '" alt="">' +
+        '<b class="ld2-t">الخطوة أكاديمي</b>' +
+        '<span class="ld2-s">كل خطوة بتصنع مستقبلك</span>' +
+      '</div>' +
+      '<span class="ld2-bar"><i></i></span>' +
+    '</div>';
+  };
+  VIEW.load3 = function(){
+    return '<div class="splash ld ldr ldr3">' +
+      '<span class="ld3-glow"></span>' +
+      '<img class="ld3-logo" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي">' +
+    '</div>';
+  };
+
+  VIEW.home = function(){
+    return '<div class="splash s8">' +
+      '<img class="wm" src="' + LOGO + '" alt="">' +
+      '<span class="s8-sweep"></span>' +
+      '<div class="s8-top"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
+      '<div class="s8-body">' +
+        '<p class="s8-kicker">منصة تعليمية</p>' +
+        '<h1>كل خطوة<br>بتصنع مستقبلك</h1>' +
+      '</div>' +
+      '<div class="s8-foot">' +
+        '<button class="btn primary s8-cta" data-act="start">يلا نبدأ</button>' +
+        '<p class="foot">عندك حساب؟ <button class="link" data-go="login">سجّل دخول</button></p>' +
+      '</div>' +
+    '</div>';
+  };
+
+  VIEW.type = function(){
+    var C = [['student','طالب','اتذاكر واتعلم واتقدم خطوة بخطوة، وتقدر تتابع تقدمك.', LINE.user],
+             ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور والدرجات والتقارير.', LINE.parent],
+             ['teacher','مدرس','انشر كورساتك، حدّد مواعيدك، وابني جمهورك.', LINE.teacher]];
+    var i = 0; C.forEach(function(c, k){ if(c[0] === S.type) i = k; });
+    var cur = C[i];
+    return '<div class="screen typo">' +
+      '<div class="tbar">' + backBtn('home') +
+        '<div class="typo-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
+      '</div>' +
+      '<div class="typo-body swipe">' +
+        '<span class="typo-ic">' + svg(cur[3], 26) + '</span>' +
+        '<span class="typo-w">' + cur[1] + '</span>' +
+        '<span class="typo-line"></span>' +
+        '<p class="typo-desc">' + cur[2] + '</p>' +
+        '<div class="typo-nav"><b>&#8250;</b>' +
+          '<div class="typo-dots">' + C.map(function(c, k){ return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<b>&#8249;</b></div>' +
+        '<span class="typo-hint">اسحب لتغيير النوع</span>' +
+      '</div>' +
+      '<button class="btn primary sld-cta" data-act="typeNext">كمّل</button>' +
+    '</div>';
+  };
+
+
+  var TYPES = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك خطوة بخطوة.', LINE.user],
+               ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور والدرجات والتقارير أول بأول.', LINE.parent],
+               ['teacher','مدرس','انشر كورساتك، حدّد مواعيدك، وابني جمهورك على المنصة.', LINE.teacher]];
+  function tIdx(){ var i = 0; TYPES.forEach(function(c, k){ if(c[0] === S.type) i = k; }); return i; }
+  function tbar8(){
+    return '<div class="tbar">' + backBtn('home') +
+      '<div class="typo-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div></div>';
+  }
+  var BUST = '<circle cx="40" cy="26" r="16"/><path d="M40 44c-20 0-32 16-32 44v42h64v-42c0-28-12-44-32-44z"/>';
+  var SIL = {
+    student: BUST + '<rect x="55" y="62" width="19" height="30" rx="9"/>' +
+             '<path d="M53 52c3 8 3 16 3 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>',
+    parent: '<g transform="translate(20,0) scale(.82)">' + BUST + '</g>' +
+            '<g transform="translate(-2,52) scale(.56)">' + BUST + '</g>',
+    teacher: BUST + '<rect x="0" y="48" width="30" height="40" rx="5"/>' +
+             '<path d="M30 64l12 5" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>'
+  };
+  VIEW.type1 = function(){
+    var i = tIdx(), cur = TYPES[i];
+    return shell(
+      tbar8() +
+      '<h2 class="tv1-h">مين انت؟</h2>' +
+      '<p class="tv1-s">اختار وهنظبط تجربتك على مقاسك.</p>' +
+      '<div class="seg">' + TYPES.map(function(c){
+        return '<button class="' + (c[0] === S.type ? 'on' : '') + '" data-act="type" data-v="' + c[0] + '">' + c[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="prev">' +
+        '<span class="prev-ic">' + svg(cur[3], 52) + '</span>' +
+        '<b class="prev-t">' + cur[1] + '</b>' +
+        '<p class="prev-d">' + cur[2] + '</p>' +
+      '</div>' +
+      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+    );
+  };
+  VIEW.type2 = function(){
+    var i = tIdx(), cur = TYPES[i];
+    return shell(
+      tbar8() +
+      '<h2 class="tv1-h">مين انت؟</h2>' +
+      '<p class="tv1-s">دوس على اللي يشبهك.</p>' +
+      '<div class="scene">' +
+      '<div class="figs">' + TYPES.map(function(c){
+        return '<button class="fig' + (c[0] === S.type ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
+          '<svg width="74" height="118" viewBox="0 0 80 132" fill="currentColor" aria-hidden="true">' + SIL[c[0]] + '</svg>' +
+          '<b>' + c[1] + '</b></button>';
+      }).join('') + '</div>' +
+      '<p class="fig-d">' + cur[2] + '</p>' +
+      '</div>' +
+      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+    );
+  };
+  VIEW.type3 = function(){
+    return '<div class="screen tv3">' +
+      '<div class="tv3-bg">' + VIEW.home() + '</div>' +
+      '<span class="tv3-scrim"></span>' +
+      '<div class="sheet8">' +
+        '<span class="grab"></span>' +
+        '<h3>مين انت؟</h3>' +
+        '<p>اختار وهنكمّل على طول.</p>' +
+        TYPES.map(function(c){
+          return '<button class="srow" data-act="typeGo" data-v="' + c[0] + '">' +
+            '<i>' + svg(c[3], 22) + '</i><span>' + c[1] + '</span>' +
+            '<em>' + svg(LINE.back, 18) + '</em></button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  };
+
+  VIEW.signup = function(){
+    return shell(
+      backBtn('type') + steps(0) +
+      '<h2 class="title">إنشاء حساب</h2>' +
+      '<p class="sub">دقيقة واحدة وتكون جاهز تبدأ أول خطوة.</p>' +
+      roleTabs() +
+      '<div class="field"><label class="lbl">الاسم بالكامل</label>' +
+        '<div class="inp" id="f-name">' + svg(LINE.user, 17) + '<input id="name" type="text" placeholder="اسمك زي ما هو في المدرسة" value="' + S.name + '"></div>' +
+        '<div class="hint" id="h-name">اكتب اسمك (٣ حروف على الأقل)</div></div>' +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-phone2"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="phone2" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-phone2">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
+      '<div class="field"><label class="lbl">كلمة السر</label>' +
+        '<div class="inp" id="f-pass2">' + svg(LINE.lock, 17) + '<input id="pass2" type="password" placeholder="٦ حروف على الأقل" value="' + S.pass + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass2">كلمة السر ٦ حروف على الأقل</div></div>' +
+      '<div class="field"><label class="lbl">تأكيد كلمة السر</label>' +
+        '<div class="inp" id="f-pass3">' + svg(LINE.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass3">كلمتين السر مش متطابقين</div></div>' +
+      '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
+      '<button class="btn primary" data-act="signup">التالي</button>' +
+      '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
+    );
+  };
+
+  VIEW.login = function(){
+    return shell(
+      '<div class="head">' + brand() + '</div>' +
+      '<h2 class="title">نوّرت من تاني</h2>' +
+      '<p class="sub">ادخل بحسابك وكمّل من حيث وقفت.</p>' +
+      roleTabs() +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-phone"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="phone" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-phone">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
+      '<div class="field"><label class="lbl">كلمة السر</label>' +
+        '<div class="inp" id="f-pass">' + svg(LINE.lock, 17) + '<input id="pass" type="password" placeholder="كلمة السر" value="' + S.pass + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div>' +
+        '<div class="hint" id="h-pass">كلمة السر مطلوبة</div></div>' +
+      '<div class="row-end"><button class="link" data-act="forgot">نسيت كلمة السر؟</button></div>' +
+      '<button class="btn primary" data-act="login">سجّل الدخول</button>' +
+      '<div class="or"><i></i><span>أو</span><i></i></div>' +
+      '<div class="socials">' +
+        '<button class="btn social" data-act="social" data-v="جوجل">' + solid(LINE.google, 18) + '<span>جوجل</span></button>' +
+        '<button class="btn social" data-act="social" data-v="أبل">' + solid(LINE.apple, 18) + '<span>أبل</span></button>' +
+      '</div>' +
+      '<p class="foot">معندكش حساب؟ <button class="link" data-go="signup">إنشاء حساب جديد</button></p>'
+    );
+  };
+
+  function otpBoxes(){
+    return '<div class="otp" id="otp">' + [0,1,2,3].map(function(i){
+      return '<input id="o' + i + '" type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="رقم ' + (i+1) + '">';
+    }).join('') + '</div>';
+  }
+  function digits(v){ return String(v||'').replace(/\D/g,''); }
+  function maskedPhone(){
+    var d = digits(S.phone || '');
+    if(d.length < 11) return '\u2066+20 1XX XXX XXXX\u2069';
+    return '\u2066+20 ' + d.slice(1,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11) + '\u2069';
+  }
+  function startCountdown(){
+    var left = 45, el = document.getElementById('rt');
+    if(!el) return;
+    (function tick(){
+      if(!document.getElementById('rt')) return;
+      el.textContent = left > 0 ? '0:' + (left < 10 ? '0' + left : left) : 'دلوقتي';
+      if(left <= 0) return;
+      left--; timers.push(setTimeout(tick, 1000));
+    })();
+  }
+
+  VIEW.otp = function(){
+    return shell(
+      backBtn(S.flow === 'reset' ? 'forgot' : 'signup') + steps(1) +
+      '<h2 class="title">كود التحقق</h2>' +
+      '<p class="sub">بعتنالك ٤ أرقام على <b>' + maskedPhone() + '</b>. اكتبهم عشان نتأكد إن الرقم بتاعك.</p>' +
+      otpBoxes() +
+      '<div class="row-end"><button class="link" data-act="resend">مبعتش؟ ابعت تاني <span id="rt" class="cd">0:45</span></button></div>' +
+      '<button class="btn primary" data-act="verifyOtp">تأكيد الكود</button>' +
+      '<p class="foot">الرقم غلط؟ <button class="link" data-go="' + (S.flow === 'reset' ? 'forgot' : 'signup') + '">عدّل رقمك</button></p>'
+    );
+  };
+
+  VIEW.stage = function(){
+    var ST = [
+      ['معادلة','ثانوية عامة قديمة'], ['دبلوم معادلة','دبلوم + معادلة'],
+      ['معهد','معاهد فنية وصحية'], ['طالب الأكاديمية','داخل الأكاديمية'],
+      ['أزهري','الثانوية الأزهرية'], ['جامعي','كليات ومعاهد عليا'],
+      ['ثانوي','١ / ٢ / ٣ ثانوي'], ['إعدادي','١ / ٢ / ٣ إعدادي'],
+      ['ابتدائي','من ١ لـ ٦ ابتدائي'], ['خريج','بعد التخرج']
+    ];
+    return shell(
+      backBtn('otp') + steps(2) +
+      '<h2 class="title">مرحلتك الدراسية</h2>' +
+      '<p class="sub">على أساسها بنعرضلك الكورسات والمحاضرين المناسبين ليك.</p>' +
+      '<div class="stages grid">' + ST.map(function(s){
+        return '<button class="stg' + (S.stage === s[0] ? ' on' : '') + '" data-act="stage" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small></button>';
+      }).join('') + '</div>' +
+      '<button class="btn primary" data-act="stageNext">يلا نبدأ</button>'
+    );
+  };
+
+  VIEW.forgot = function(){
+    return shell(
+      backBtn('login') +
+      '<h2 class="title">نسيت كلمة السر؟</h2>' +
+      '<p class="sub">اكتب رقم موبايلك وهنبعتلك كود ترجّع بيه حسابك — من غير ما تعمل حساب جديد.</p>' +
+      '<div class="field"><label class="lbl">رقم الموبايل</label>' +
+        '<div class="inp" id="f-fp"><span class="pre">+20</span>' + svg(LINE.phone, 17) + '<input id="fp" type="tel" inputmode="numeric" placeholder="1X XXXX XXXX" value="' + S.phone + '"></div>' +
+        '<div class="hint" id="h-fp">اكتب رقم موبايل مصري صحيح (11 رقم)</div></div>' +
+      '<button class="btn primary" data-act="sendReset">ابعت الكود</button>' +
+      '<p class="foot">فاكرها؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
+    );
+  };
+
+  VIEW.done = function(){
+    return shell(
+      '<div class="done">' +
+        '<div class="done-ic">' + svg(LINE.check, 42) + '</div>' +
+        '<h2 class="title">أهلاً بيك يا ' + (S.name || 'صاحبنا').split(' ')[0] + '</h2>' +
+        '<p class="sub">حسابك جاهز' + (S.stage ? ' على ' + S.stage : '') + '. أول خطوة بتبتدي بدرس واحد.</p>' +
+        '<button class="btn primary" data-act="finish">ادخل على المنصة</button>' +
+        '<p class="foot">تقدر تعدّل بياناتك في أي وقت من «حسابي».</p>' +
+      '</div>'
+    );
+  };
+
+
+  /* ---- smart fields: floating labels + live validity + strength ---- */
+  function decorate(){
+    Array.prototype.forEach.call(document.querySelectorAll('.field'), function(f){
+      var lbl = f.querySelector('.lbl'), el = f.querySelector('.inp');
+      if(el && lbl && !el.querySelector('.flbl')){
+        var s = document.createElement('span'); s.className='flbl'; s.textContent = lbl.textContent; el.appendChild(s);
+      }
+      if(el && !el.querySelector('.ok')){
+        var k = document.createElement('span'); k.className='ok'; k.innerHTML = svg(LINE.check, 12); el.appendChild(k);
+      }
+      if(el) el.classList.toggle('haspre', !!el.querySelector('.pre'));
+      var inp = el && el.querySelector('input');
+      if(inp && inp.type === 'password' && !f.querySelector('.pw')){
+        var pw = document.createElement('div'); pw.className='pw'; pw.innerHTML='<i></i><i></i><i></i><i></i>'; f.appendChild(pw);
+      }
+      if(el) checkField(el);
+    });
+  }
+  function checkField(el){
+    var inp = el.querySelector('input'); if(!inp) return;
+    var id = inp.id, v = inp.value, ok = false;
+    el.classList.toggle('has', !!v);
+    if(id === 'name') ok = v.trim().length >= 3;
+    else if(/^(phone|phone2|fp)$/.test(id)) ok = validPhone(v);
+    else if(/^(pass|pass2)$/.test(id)) ok = v.length >= 6;
+    else if(id === 'pass3'){ var p1 = document.getElementById('pass2'); ok = !!v && !!p1 && v === p1.value; }
+    el.classList.toggle('good', ok);
+    if(inp.type === 'password'){
+      var pw = el.parentNode.querySelector('.pw');
+      if(pw) pw.classList.toggle('on', !!v);
+      if(pw){
+        var n = v.length >= 10 ? 4 : (v.length >= 8 ? 3 : (v.length >= 6 ? 2 : (v.length ? 1 : 0)));
+        Array.prototype.forEach.call(pw.children, function(b, i){ b.classList.toggle('on', i < n); });
+      }
+    }
+  }
+
+  function render(){
+    clearTimers();
+    var r = route();
+    if(ROUTES.indexOf(r) < 0) r = 'splash';
+    app.innerHTML = VIEW[r]();
+    document.body.setAttribute('data-screen', r);
+    if(r === 'splash'){ timers.push(setTimeout(function(){ go('home'); }, 2000)); }
+    decorate();
+    if(r === 'otp'){
+      startCountdown();
+      var first = document.getElementById('o0');
+      if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 150);
+    }
+  }
+
+  function whiteReveal(from, to){
+    var r = from.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var d = document.createElement('div');
+    d.className = 'reveal';
+    d.style.width = r.height + 'px'; d.style.height = r.height + 'px';
+    d.style.left = (cx - r.height / 2) + 'px'; d.style.top = (cy - r.height / 2) + 'px';
+    document.body.classList.add('reveal-on');
+    document.body.appendChild(d);
+    var dx = Math.max(cx, window.innerWidth - cx), dy = Math.max(cy, window.innerHeight - cy);
+    var sc = (2 * Math.sqrt(dx * dx + dy * dy)) / r.height + 0.08;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      d.style.transform = 'scale(' + sc + ')';
+    }); });
+    timers.push(setTimeout(function(){
+      go(to);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        d.style.opacity = '0';
+        setTimeout(function(){
+          if(d.parentNode) d.parentNode.removeChild(d);
+          document.body.classList.remove('reveal-on');
+        }, 260);
+      }); });
+    }, 760));
+  }
+
+  function mark(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle('bad', !!bad); }
+  function hint(id, show){ var el = document.getElementById(id); if(el) el.classList.toggle('show', !!show); }
+  function validPhone(v){ var d = digits(v); return d.length === 11 && d.charAt(0) === '1'; }
+
+  var ACT = {
+    togglePass: function(v){
+      var inp = document.getElementById(v); if(!inp) return;
+      var show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      var btn = document.querySelector('.eye[data-v="' + v + '"]');
+      if(btn){ btn.classList.toggle('on', show); btn.innerHTML = svg(show ? LINE.eyeOff : LINE.eye, 16); }
+    },
+    toggleTerms: function(){
+      S.terms = !S.terms;
+      var el = document.getElementById('terms'); if(el) el.classList.toggle('on', S.terms);
+    },
+    social: function(v){ toast('الدخول بحساب ' + v + ' هيتفعّل مع النسخة النهائية'); },
+    forgot: function(){ S.flow = 'reset'; go('forgot'); },
+    sendReset: function(){
+      var v = document.getElementById('fp');
+      if(!v || !validPhone(v.value)){ mark('f-fp', true); hint('h-fp', true); toast('اكتب رقم موبايل صحيح الأول'); return; }
+      S.phone = v.value; S.flow = 'reset'; go('otp');
+    },
+    resend: function(){ toast('بعتنالك كود جديد على ' + maskedPhone()); startCountdown(); },
+    verifyOtp: function(){
+      var code = '';
+      for(var i=0;i<4;i++){ var el = document.getElementById('o'+i); code += (el && el.value) || ''; }
+      if(code.length !== 4){ toast('اكتب الـ٤ أرقام'); return; }
+      S.code = code;
+      if(S.flow === 'reset'){ toast('الكود صح — تقدر تحط كلمة سر جديدة'); go('login'); return; }
+      go(S.type === 'student' ? 'stage' : 'done');
+    },
+    login: function(){
+      var ph = document.getElementById('phone'), ps = document.getElementById('pass');
+      var okP = validPhone(ph.value), okS = ps.value.length >= 6;
+      mark('f-phone', !okP); hint('h-phone', !okP);
+      mark('f-pass', !okS); hint('h-pass', !okS);
+      if(!okP || !okS){ toast('راجع البيانات اللي فوق'); return; }
+      S.phone = ph.value; S.pass = ps.value;
+      toast('أهلاً بيك يا ' + (S.name || 'أحمد').split(' ')[0]);
+      go('done');
+    },
+    signup: function(){
+      var n = document.getElementById('name'), ph = document.getElementById('phone2'),
+          p1 = document.getElementById('pass2'), p2 = document.getElementById('pass3');
+      var okN = n.value.trim().length >= 3, okP = validPhone(ph.value);
+      var okPass = p1.value.length >= 6;
+      var okMatch = !!p1.value && p1.value === p2.value;
+      mark('f-name', !okN); hint('h-name', !okN);
+      mark('f-phone2', !okP); hint('h-phone2', !okP);
+      mark('f-pass2', !okPass); hint('h-pass2', !okPass);
+      mark('f-pass3', !okMatch); hint('h-pass3', !okMatch && !!p2.value);
+      if(!okN || !okP || !okPass || !okMatch){ toast('كمّل البيانات الناقصة'); return; }
+      if(!S.terms){ toast('لازم توافق على الشروط والأحكام'); return; }
+      S.name = n.value.trim(); S.phone = ph.value; S.pass = p1.value;
+      S.flow = 'signup'; go('otp');
+    },
+    start: function(){
+      var el = document.querySelector('.s8-cta');
+      if(!el){ go('login'); return; }
+      whiteReveal(el, 'login');
+    },
+    type: function(v){ S.type = v; render(); },
+    typeNext: function(){ go('signup'); },
+    typeGo: function(v){ S.type = v; go('signup'); },
+    typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
+    stage: function(v){ S.stage = v; render(); },
+    stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
+    finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }
+  };
+
+  document.addEventListener('click', function(e){
+    var t = e.target.closest('[data-act],[data-go]');
+    if(!t) return;
+    if(t.hasAttribute('data-close')){ closeSheet(); return; }
+    if(t.hasAttribute('data-go')){ e.preventDefault(); go(t.getAttribute('data-go')); return; }
+    var act = t.getAttribute('data-act');
+    if(ACT[act]){ e.preventDefault(); ACT[act](t.getAttribute('data-v')); }
+  });
+  document.addEventListener('keydown', function(e){
+    var id = e.target.id || '';
+    if(/^o[0-3]$/.test(id) && e.key === 'Backspace' && !e.target.value){
+      var n = parseInt(id.slice(1), 10);
+      if(n > 0){ var pv = document.getElementById('o' + (n - 1)); if(pv){ pv.focus(); pv.value = ''; e.preventDefault(); } }
+    }
+  });
+  document.addEventListener('input', function(e){
+    var _f = e.target.closest ? e.target.closest('.inp') : null; if(_f) checkField(_f);
+    var id = e.target.id || '';
+    if(id === 'phone' || id === 'phone2' || id === 'fp'){ e.target.value = digits(e.target.value).slice(0,11); }
+    if(/^o[0-3]$/.test(id)){
+      e.target.value = digits(e.target.value).slice(0,1);
+      var n = parseInt(id.slice(1), 10);
+      if(e.target.value && n < 3){ var nx = document.getElementById('o' + (n + 1)); if(nx) nx.focus(); }
+    }
+    if(id === 'pass3'){
+      var p1 = document.getElementById('pass2');
+      var same = p1 && e.target.value && p1.value === e.target.value;
+      mark('f-pass3', !!e.target.value && !same); hint('h-pass3', !!e.target.value && !same);
+    }
+  });
+
+
+  var _sx = 0;
+  document.addEventListener('touchstart', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(s && e.touches[0]) _sx = e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(!s || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - _sx;
+    if(Math.abs(dx) > 40) ACT.typeStep(dx > 0 ? 1 : -1);
+  }, {passive:true});
+  render();
+})();
