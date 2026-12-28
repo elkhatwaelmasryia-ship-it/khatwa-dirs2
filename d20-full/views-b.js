@@ -1,6 +1,15 @@
 /* الشاشات — جزء ب: الدرس، الكويز، الباقات، المدرسين، صفحة المدرس، الحساب، تقدّمي، الإشعارات، المتجر، المحفوظات والمحفظة، الإعدادات، الدعم، مساعد خطوة */
 
 /* ---------- الدرس ---------- */
+function qaSeed(c, l){
+  return [
+    { q: 'مش فاهم الجزء العملي في «' + l.title + '» — ممكن مثال تاني على نفس الفكرة؟',
+      ts: 'امبارح ٩:١٤ م',
+      a: 'تمام، هرفع مثال محلول تاني على نفس الجزء وأربطه بمسائل الامتحان. راجع الفيديو من الدقيقة ٦ وبعدها جرّب المسألة اللي في المرفقات.',
+      ats: 'امبارح ١٠:٠٢ م' },
+    { q: 'في مسألة رقم ٣ في ورقة المسائل، ليه اتجاه العزم سالب؟', ts: 'النهاردة ١١:٤٠ ص', a: '', ats: '' }
+  ];
+}
 V.lesson = function(args){
   const c = courseById(args[0]) || DB.courses[0];
   const n = Number(args[1] || 1);
@@ -10,30 +19,42 @@ V.lesson = function(args){
   const next = all[idx + 1];
   const done = l.done || isDone(c.id, l.n);
   const tab = S.lessonTab || 'files';
-  const tabs = [['files', 'مرفقات'], ['quiz', 'كويز'], ['notes', 'ملاحظات'], ['rate', 'تقييم'], ['help', 'دعم']];
+  const tabs = [['files', 'مرفقات'], ['quiz', 'كويز'], ['ask', 'اسأل المدرّس'], ['help', 'دعم']];
 
   let body = '';
   if(tab === 'files'){
-    const dk = lessonKey(c.id, l.n);
-    body = '<div class="menu-row"><span class="ico">' + icon('video', 16) + '</span>' +
-        '<span class="grow"><b>فيديو الدرس — ' + l.title + '</b><span class="tiny">MP4 · ' + dlMb(l).toFixed(1) + ' ميجا</span></span>' +
-        '<button class="btn ghost sm" data-act="toggleDownload" data-v="' + dk + '">' +
-          (isDownloaded(dk) ? icon('check', 13) + ' محمّل' : 'تحميل') + '</button></div>' +
-      ['ملخص الدرس — PDF|2.4 MB', 'ورقة مسائل الحركة الدورانية|1.1 MB'].map(f => {
+    body = ['ملخص الدرس — PDF|2.4 MB', 'ورقة مسائل الحركة الدورانية|1.1 MB', 'أسئلة الأعوام السابقة — PDF|1.7 MB'].map(f => {
       const p = f.split('|');
-      return '<div class="menu-row" data-act="soon"><span class="ico">' + icon('download', 16) + '</span>' +
+      return '<div class="file-row pdf" data-act="soon">' +
+        '<span class="pdf-ic">' + icon('doc', 17) + '</span>' +
         '<span class="grow"><b>' + p[0] + '</b><span class="tiny">PDF · ' + p[1] + '</span></span>' +
-        '<span class="chev">' + icon('chev', 16) + '</span></div>';
+        '<span class="chev">' + icon('download', 16) + '</span></div>';
     }).join('');
   } else if(tab === 'quiz'){
     body = '<div class="card press" style="padding:14px">' +
       '<div class="inline" style="justify-content:space-between"><b style="font-size:12.5px">كويز الدرس — 5 أسئلة</b><span class="tiny">7 دقايق</span></div>' +
       '<p class="small muted" style="margin:7px 0 12px">5 أسئلة على الحركة الدورانية، ومراجعة كاملة بعد التسليم.</p>' +
       '<button class="btn primary block sm" data-go="quiz/' + c.id + '">ابدأ الكويز</button></div>';
-  } else if(tab === 'notes'){
-    body = '<div class="card press" style="padding:14px">' +
-      '<textarea class="input" data-note-input placeholder="اكتب ملاحظتك على الدرس هنا…">' + ((S.notes[lessonKey(c.id, l.n)] || '').replace(/</g, '&lt;')) + '</textarea>' +
-      '<button class="btn block sm" style="margin-top:10px" data-act="saveNote" data-v="' + c.id + ':' + l.n + '">احفظ الملاحظة</button></div>';
+  } else if(tab === 'ask'){
+    const k = lessonKey(c.id, l.n);
+    if(!S.qna) S.qna = {};
+    if(!S.qna[k]) S.qna[k] = qaSeed(c, l);
+    body = '<div class="qa">' +
+      S.qna[k].map((it, qi) =>
+        '<div class="qa-item">' +
+          '<div class="qa-q"><p>' + it.q + '</p><span class="qa-ts">' + it.ts + '</span></div>' +
+          (it.a
+            ? '<div class="qa-a"><span class="qa-av">' + icon('teacher', 14) + '</span>' +
+                '<div class="qa-a-body"><div class="qa-a-h"><b>' + c.teacher + '</b>' + vbadge() +
+                '<span class="qa-ts">' + it.ats + '</span></div><p>' + it.a + '</p></div></div>'
+            : '<div class="qa-wait">' + icon('clock', 13) + ' في انتظار رد المدرّس</div>') +
+        '</div>').join('') +
+    '</div>' +
+    '<div class="card qa-compose">' +
+      '<div class="note-head"><span class="note-ic">' + icon('question', 15) + '</span><b>اسأل المدرّس</b></div>' +
+      '<textarea class="input note-ta" id="qa-input" placeholder="اكتب سؤالك على الدرس…"></textarea>' +
+      '<button class="btn primary block sm" style="margin-top:11px" data-act="askTeacher" data-v="' + c.id + ':' + l.n + '">ابعت السؤال</button>' +
+    '</div>';
   } else if(tab === 'rate'){
     body = '<div class="card press center" style="padding:18px">' +
       '<p class="small muted" style="margin:0 0 10px">قيّم الدرس من 5 نجوم</p>' +
@@ -47,43 +68,25 @@ V.lesson = function(args){
       '<button class="btn block sm" data-go="support">تواصل مع الدعم</button></div>';
   }
 
+  const dk = lessonKey(c.id, l.n);
+  const pct = done ? 100 : 18;
   return '<div class="screen tight">' +
     '<div class="player">' +
-      '<span class="lbl">' + c.subject + ' · الدرس ' + l.n + '</span>' +
+      '<button class="dl-mini' + (isDownloaded(dk) ? ' on' : '') + '" data-act="toggleDownload" data-v="' + dk + '" aria-label="تحميل الفيديو">' +
+        icon(isDownloaded(dk) ? 'check' : 'download', 15) + '</button>' +
       '<button class="play" data-act="play" aria-label="تشغيل">' + icon('play', 24) + '</button>' +
-      '<div class="pl-bar"><span class="num">' + l.dur + '</span>' +
-        '<span class="bar"><i style="width:' + (done ? '100' : '18') + '%"></i></span>' +
-        '<span class="num">' + (done ? '31:20' : '00:00') + '</span></div>' +
+      '<div class="pl-bar"><span class="bar"><i id="pl-fill" style="width:' + pct + '%"></i></span></div>' +
     '</div>' +
 
-    '<div class="card" style="margin-top:14px;padding:14px">' +
-      '<b style="font-size:14px;display:block;line-height:1.5">' + l.title + '</b>' +
-      '<div class="meta" style="margin-top:5px">' + c.teacher + ' · ' + l.dur + ' · الدرس ' + l.n + ' من ' + c.lessons + '</div>' +
-      '<div class="inline" style="justify-content:space-between;margin-top:12px">' +
-        '<button class="btn sm' + (done ? '' : ' primary') + '" data-act="complete" data-v="' + c.id + ':' + l.n + '">' +
-          (done ? icon('check', 14) + ' مكتمل' : 'علّمه كمكتمل') + '</button>' +
-        (next ? '<button class="btn sm" data-go="lesson/' + c.id + '/' + next.n + '">الدرس التالي: ' + next.n + ' ' + icon('arrow', 14) + '</button>'
-              : '<span class="tiny">آخر درس في الكورس</span>') +
-      '</div>' +
+    '<div class="lhead">' +
+      '<b class="ltitle">' + l.title + '</b>' +
+      '<div class="lteach"><span>' + c.teacher + '</span>' + vbadge() + '</div>' +
     '</div>' +
 
-    '<div class="chips" style="margin-top:14px">' +
+    '<div class="chips" style="margin-top:16px">' +
       tabs.map(t => '<button class="chip' + (tab === t[0] ? ' on' : '') + '" data-act="setTab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') +
     '</div>' +
     '<div style="margin-top:4px">' + body + '</div>' +
-
-    '<div class="sec">' +
-      '<div class="sec-head"><h2>دروس الكورس</h2><span class="tiny">' + (idx + 1) + ' من ' + all.length + '</span></div>' +
-      all.slice(Math.max(0, idx - 2), idx + 3).map(x => {
-        const d2 = x.done || isDone(c.id, x.n);
-        return '<div class="lesson' + (d2 ? ' done' : '') + '" data-go="lesson/' + c.id + '/' + x.n + '"' +
-          (x.n === l.n ? ' style="box-shadow:var(--in-sm);background:var(--grad-press)"' : '') + '>' +
-          '<span class="n">' + (d2 ? icon('check', 13) : x.n) + '</span>' +
-          '<span class="grow"><b>' + x.title + '</b><span class="tiny">' + x.dur + '</span></span>' +
-          (x.n === l.n ? '<span class="badge acc">بيتشغل</span>' : '') +
-        '</div>';
-      }).join('') +
-    '</div>' +
   '</div>';
 };
 
