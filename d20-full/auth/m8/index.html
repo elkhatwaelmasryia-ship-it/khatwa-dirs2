@@ -274,6 +274,50 @@ body.reveal-on .screen{animation:none!important}
  color:transparent;flex:0 0 auto;transition:background .22s,border-color .22s,color .22s}
 .rq.on{color:#0e7a56}
 .rq.on i{background:#0e9f6e;border-color:#0e9f6e;color:#fff}
+/* ---- signup: كل حاجة تبان في شاشة واحدة من غير سكرول ---- */
+.su{padding-top:16px;padding-bottom:0}
+.su .back{width:36px;height:36px}
+.su .pnum{margin-bottom:8px}
+.su .title{margin:2px 0 5px;font-size:28px}
+.su .sub{margin-bottom:14px;font-size:12px;line-height:1.7}
+.su .rtabs{margin:0 0 14px}
+.su .rtab{height:38px}
+.su .field{margin-bottom:12px}
+.su .inp{height:60px}
+.su .inp input{padding-top:24px;padding-bottom:6px}
+.su .reqs{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;margin:13px 2px 0}
+.su .rq{font-size:11px;gap:6px;line-height:1.4}
+.su .rq i{width:16px;height:16px}
+.su .check{margin:14px 2px 0;font-size:10.5px;line-height:1.7}
+.su .check .box{width:17px;height:17px}
+.su-bot{position:sticky;bottom:0;z-index:4;margin-top:auto;padding-top:14px;
+ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#fbfdff}
+.su-bot::before{content:'';position:absolute;inset-inline:0;top:-20px;height:20px;pointer-events:none;
+ background:linear-gradient(180deg,rgba(251,253,255,0),#fbfdff)}
+.su-bot .btn{height:54px;width:100%}
+.su-bot .foot{margin:9px 0 0}
+/* موبايلات قصيرة (أقل من 700px ارتفاع) — نفس الشاشة برضه من غير سكرول */
+@media (max-height:700px){
+ .su{padding-top:12px}
+ .su .back{width:32px;height:32px}
+ .su .pbar{margin-bottom:6px}
+ .su .pnum{margin-bottom:4px;font-size:9px}
+ .su .title{font-size:24px;margin:0 0 3px}
+ .su .sub{margin-bottom:8px;font-size:11.5px;line-height:1.6}
+ .su .rtabs{margin:0 0 8px;padding:3px}
+ .su .rtab{height:32px;font-size:12px}
+ .su .field{margin-bottom:8px}
+ .su .inp{height:50px}
+ .su .inp input{padding-top:19px;padding-bottom:4px}
+ .su .inp .flbl{font-size:12px}
+ .su .reqs{gap:6px 10px;margin:8px 2px 0}
+ .su .rq{font-size:10.5px}
+ .su .rq i{width:15px;height:15px}
+ .su .check{margin:8px 2px 0;font-size:10px}
+ .su-bot{padding-top:8px;padding-bottom:8px}
+ .su-bot .btn{height:48px}
+ .su-bot .foot{margin:6px 0 0;font-size:11px}
+}
 /* ---- no red anywhere ---- */
 .inp.bad{border-color:#c3d3e6;background:#f5f8fd}
 .hint{color:#7b8ea6}
