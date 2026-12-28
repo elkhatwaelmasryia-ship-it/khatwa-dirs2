@@ -32,7 +32,7 @@ const S = {
   savedItems: ['chem3','bio3','py','ar3'],
   downloads: ['phys3:3','phys3:5','chem3:1'],
   steps: 248, stepsDay: null, stepsVids: {}, rewardCourse: '',
-  ctab: 0, copen: {},
+  ctab: 0, copen: {}, qna: null, crate: null,
   fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
@@ -74,6 +74,8 @@ function load(){
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
       if(d.copen && typeof d.copen === 'object') S.copen = d.copen;
+      if(d.qna && typeof d.qna === 'object') S.qna = d.qna;
+      if(d.crate && typeof d.crate === 'object') S.crate = d.crate;
     }
   }catch(e){}
 }
@@ -83,7 +85,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems, downloads: S.downloads,
-      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse, copen: S.copen,
+      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse, copen: S.copen, qna: S.qna, crate: S.crate,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
@@ -320,22 +322,32 @@ function applyCourseTab(){
   const panes = document.getElementById('cpanes');
   const track = document.getElementById('ctrack');
   if(!panes || !track) return;
-  const i = S.ctab ? 1 : 0;
+  const i = Math.min(2, Math.max(0, S.ctab || 0));
   track.classList.toggle('p1', i === 1);
+  track.classList.toggle('p2', i === 2);
   const tabs = document.querySelectorAll('.ctabs .ctab');
   for(let k = 0; k < tabs.length; k++) tabs[k].classList.toggle('on', k === i);
   const ink = document.querySelector('.ctab-ink');
-  if(ink) ink.classList.toggle('i1', i === 1);
+  if(ink){ ink.classList.toggle('i1', i === 1); ink.classList.toggle('i2', i === 2); }
   syncPaneH();
 }
-function wireCourseTabs(){
-  const panes = document.getElementById('cpanes');
-  const track = document.getElementById('ctrack');
+function syncLessonH(){
+  const panes = document.getElementById('lpanes');
+  if(!panes) return;
+  const order = ['files', 'quiz', 'ask', 'help'];
+  const i = Math.max(0, order.indexOf(S.lessonTab || 'files'));
+  const p = document.getElementById('lpane-' + i);
+  if(p && p.offsetHeight) panes.style.height = p.offsetHeight + 'px';
+}
+function wireLessonTabs(){
+  const panes = document.getElementById('lpanes');
+  const track = document.getElementById('ltrack');
   if(!panes || !track) return;
-  syncPaneH();
+  syncLessonH();
+  const order = ['files', 'quiz', 'ask', 'help'];
   let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = false, decided = false;
   const w = function(){ return panes.clientWidth || 1; };
-  const base = function(){ return S.ctab ? -w() : 0; };
+  const cur = function(){ return Math.max(0, order.indexOf(S.lessonTab || 'files')); };
   panes.addEventListener('pointerdown', function(e){
     drag = true; decided = false; x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0;
     track.style.transition = 'none';
@@ -349,7 +361,49 @@ function wireCourseTabs(){
       decided = true;
       if(Math.abs(dy) > Math.abs(dx)){ drag = false; track.style.transition = ''; track.style.transform = ''; return; }
     }
-    const lim = w();
+    const lim = (order.length - 1) * w();
+    let off = -cur() * w() + dx;
+    if(off > 0) off = off * 0.25;
+    if(off < -lim) off = -lim + (off + lim) * 0.25;
+    track.style.transform = 'translateX(' + off + 'px)';
+  });
+  const end = function(){
+    if(!drag) return;
+    drag = false;
+    track.style.transition = '';
+    track.style.transform = '';
+    if(Math.abs(dx) > Math.min(60, w() * 0.2)){
+      const to = Math.min(order.length - 1, Math.max(0, cur() + (dx < 0 ? 1 : -1)));
+      ACT.setTab(order[to]);
+    }
+    dx = 0;
+  };
+  panes.addEventListener('pointerup', end);
+  panes.addEventListener('pointercancel', end);
+}
+
+function wireCourseTabs(){
+  const panes = document.getElementById('cpanes');
+  const track = document.getElementById('ctrack');
+  if(!panes || !track) return;
+  syncPaneH();
+  let x0 = 0, y0 = 0, dx = 0, dy = 0, drag = false, decided = false;
+  const w = function(){ return panes.clientWidth || 1; };
+  const base = function(){ return -(Math.min(2, Math.max(0, S.ctab || 0))) * w(); };
+  panes.addEventListener('pointerdown', function(e){
+    drag = true; decided = false; x0 = e.clientX; y0 = e.clientY; dx = 0; dy = 0;
+    track.style.transition = 'none';
+    try{ panes.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  panes.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    dx = e.clientX - x0; dy = e.clientY - y0;
+    if(!decided){
+      if(Math.abs(dx) < 7 && Math.abs(dy) < 7) return;
+      decided = true;
+      if(Math.abs(dy) > Math.abs(dx)){ drag = false; track.style.transition = ''; track.style.transform = ''; return; }
+    }
+    const lim = 2 * w();
     let off = base() + dx;
     if(off > 0) off = off * 0.25;
     if(off < -lim) off = -lim + (off + lim) * 0.25;
@@ -360,7 +414,10 @@ function wireCourseTabs(){
     drag = false;
     track.style.transition = '';
     track.style.transform = '';
-    if(Math.abs(dx) > Math.min(64, w() * 0.2)) S.ctab = dx < 0 ? 1 : 0;
+    if(Math.abs(dx) > Math.min(64, w() * 0.2)){
+      const cur = Math.min(2, Math.max(0, S.ctab || 0));
+      S.ctab = Math.min(2, Math.max(0, cur + (dx < 0 ? 1 : -1)));
+    }
     dx = 0;
     applyCourseTab();
   };
@@ -388,6 +445,7 @@ function render(){
   if(tb) tb.classList.remove('hide');
   S.fabHide = false;
   if(route === 'course') wireCourseTabs();
+  if(route === 'lesson') wireLessonTabs();
   if(route === 'assistant') scrollChat();
 }
 function scrollChat(){
@@ -669,8 +727,19 @@ const ACT = {
   },
   /* ---- صفحة الكورس: تابّين + فصول ---- */
   courseTab(v){
-    S.ctab = parseInt(v, 10) ? 1 : 0;
+    S.ctab = Math.min(2, Math.max(0, parseInt(v, 10) || 0));
     applyCourseTab();
+  },
+  courseRate(v){
+    const str = String(v), i = str.indexOf(':');
+    const cid = str.slice(0, i), val = parseInt(str.slice(i + 1), 10) || 0;
+    if(!S.crate) S.crate = {};
+    S.crate[cid] = val; save();
+    const btns = document.querySelectorAll('.crate-stars .cstar');
+    for(let k = 0; k < btns.length; k++) btns[k].classList.toggle('on', k < val);
+    const note = document.getElementById('crate-note');
+    if(note) note.textContent = 'شكراً — سجّلنا تقييمك ' + val + ' من 5';
+    toast('شكراً على تقييمك');
   },
   chapTog(v){
     const k = String(v);
@@ -813,7 +882,18 @@ const ACT = {
   exTeacher(v){ S.exTeacher = (S.exTeacher === v ? '' : v); render(); },
   exYear(v){ S.exYear = (S.exYear === v ? '' : v); render(); },
   exOpen(){ S.exOpen = !S.exOpen; render(); },
-  setTab(v){ S.lessonTab = v; render(); },
+  setTab(v){
+    S.lessonTab = v;
+    const order = ['files', 'quiz', 'ask', 'help'];
+    const i = Math.max(0, order.indexOf(v));
+    const track = document.getElementById('ltrack');
+    if(track) track.className = 'ltrack' + (i ? ' p' + i : '');
+    const chips = document.querySelectorAll('.ltabs .chip');
+    for(let k = 0; k < chips.length; k++) chips[k].classList.toggle('on', k === i);
+    syncLessonH();
+    setTimeout(syncLessonH, 120);
+    setTimeout(syncLessonH, 380);
+  },
 
   /* إنشاء حساب */
   pickStage(v){ S.signup.stage = v; S.signup.step = 2; render(); },
@@ -902,11 +982,39 @@ const ACT = {
   quizPick(i){ S.quiz.picked = Number(i); render(); },
   quizSubmit(){ if(S.quiz.picked === null){ toast('اختر إجابة الأول'); return; } S.quiz.submitted = true; render(); },
   quizReset(){ S.quiz = { picked: null, submitted: false }; render(); },
-  play(){ toast('الفيديو بيشتغل على المنصة — ده نموذج تصميم'); },
+  play(){
+    const fill = document.getElementById('pl-fill');
+    if(!fill || fill.getAttribute('data-playing') === '1') return;
+    fill.setAttribute('data-playing', '1');
+    fill.style.transition = 'width 7s linear';
+    fill.style.width = '100%';
+    setTimeout(function(){
+      const r = parseRoute();
+      if(r.name !== 'lesson') return;
+      const k = lessonKey(r.args[0], r.args[1]);
+      if(S.done[k]) return;
+      S.done[k] = true;
+      if(!S.stepsVids[k]){ S.stepsVids[k] = 1; S.steps += 2; celebrate(2, 'خلّصت فيديو كامل'); }
+      save(); render();
+      toast('خلصت الفيديو — +2 خطوة');
+    }, 7200);
+  },
   rate(v){ S.rate = Number(v); render(); toast('سجّلنا تقييمك ' + v + ' من 5'); },
   saveNote(cid, n){
     const el = document.querySelector('[data-note-input]');
     if(el){ S.notes[lessonKey(cid, n)] = el.value; save(); toast('تم حفظ الملاحظة'); }
+  },
+  askTeacher(cid, n){
+    const el = document.getElementById('qa-input');
+    const q = el ? String(el.value || '').trim() : '';
+    if(!q){ toast('اكتب سؤالك الأول'); return; }
+    const k = lessonKey(cid, n);
+    if(!S.qna) S.qna = {};
+    if(!S.qna[k]) S.qna[k] = [];
+    S.qna[k].push({ q: q, ts: 'دلوقتي', a: '', ats: '' });
+    save(); render();
+    setTimeout(function(){ window.scrollTo(0, document.body.scrollHeight); }, 60);
+    toast('وصل سؤالك للمدرّس — هيرد عليك هنا');
   },
 
   /* المتجر والحساب */
