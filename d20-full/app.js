@@ -168,6 +168,10 @@ function syncStepsUI(){
   if(fg) fg.style.strokeDashoffset = (RING_LEN * (1 - Math.min(1, S.steps / STEPS_GOAL))).toFixed(1);
   const left = document.getElementById('steps-left');
   if(left) left.textContent = S.steps >= STEPS_GOAL ? 'وصلت! اختار كورسك المجاني' : 'فاضل ' + Math.max(0, STEPS_GOAL - S.steps) + ' خطوة وتقدر تختار كورس مجاني';
+  const tile = document.getElementById('steps-tile');
+  if(tile) tile.textContent = S.steps.toLocaleString('en-US');
+  const nn = document.getElementById('steps-note-num');
+  if(nn) nn.textContent = S.steps.toLocaleString('en-US');
   const cnt = document.getElementById('steps-count');
   if(cnt) cnt.textContent = S.steps.toLocaleString('en-US') + ' / 365';
   const day = document.getElementById('steps-day');
