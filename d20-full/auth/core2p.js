@@ -41,7 +41,28 @@
 
   var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
-  function go(r){ location.hash = '#/' + r; }
+  /* replace مش push: المسار كله بياخد خطوة واحدة في الهيستوري، فالرجوع من المنصة
+     ميرجعش على شاشة الكود ولا أي شاشة تانية من مسار الدخول */
+  function go(r){
+    var h = '#/' + r;
+    if(history.replaceState){
+      try{ history.replaceState(null, '', h); }catch(e){ location.hash = h; return; }
+      render();
+    } else location.hash = h;
+  }
+  var PLATFORM_URL = '../../index.html';
+  function enterPlatform(){
+    try{
+      localStorage.setItem('khatwa.session', JSON.stringify({
+        name: S.name, phone: S.phone, type: S.type, stage: S.stage, at: Date.now()
+      }));
+    }catch(e){}
+    var q = ['from=auth'];
+    if(S.type) q.push('t=' + encodeURIComponent(S.type));
+    if(S.stage) q.push('s=' + encodeURIComponent(S.stage));
+    /* replace: الرجوع من المنصة ميرجعش على مسار الدخول */
+    location.replace(PLATFORM_URL + '?' + q.join('&') + '#/home');
+  }
   window.addEventListener('hashchange', render);
   var timers = [];
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
@@ -300,13 +321,13 @@
 
   VIEW.otp = function(){
     return shell(
-      backBtn(S.flow === 'reset' ? 'forgot' : 'signup') + steps(1) +
+      backBtn(S.flow === 'reset' ? 'forgot' : (S.flow === 'login' ? 'login' : 'signup')) + steps(1) +
       '<h2 class="title">كود التحقق</h2>' +
       '<p class="sub">بعتنالك ٤ أرقام على <b>' + maskedPhone() + '</b>. اكتبهم عشان نتأكد إن الرقم بتاعك.</p>' +
       otpBoxes() +
       '<div class="row-end"><button class="link" data-act="resend">مبعتش؟ ابعت تاني <span id="rt" class="cd">0:45</span></button></div>' +
       '<button class="btn primary" data-act="verifyOtp">تأكيد الكود</button>' +
-      '<p class="foot">الرقم غلط؟ <button class="link" data-go="' + (S.flow === 'reset' ? 'forgot' : 'signup') + '">عدّل رقمك</button></p>'
+      '<p class="foot">الرقم غلط؟ <button class="link" data-go="' + (S.flow === 'reset' ? 'forgot' : (S.flow === 'login' ? 'login' : 'signup')) + '">عدّل رقمك</button></p>'
     );
   };
 
@@ -520,7 +541,9 @@
       if(code.length !== 4){ toast('اكتب الـ٤ أرقام'); return; }
       S.code = code;
       if(S.flow === 'reset'){ toast('الكود صح — تقدر تحط كلمة سر جديدة'); go('login'); return; }
-      go(S.type === 'student' ? 'stage' : 'done');
+      if(S.flow === 'login'){ enterPlatform(); return; }
+      if(S.type === 'student'){ go('stage'); return; }
+      enterPlatform();
     },
     login: function(){
       var ph = document.getElementById('phone'), ps = document.getElementById('pass');
@@ -529,8 +552,7 @@
       mark('f-pass', !okS); hint('h-pass', !okS);
       if(!okP || !okS){ toast('راجع البيانات اللي فوق'); return; }
       S.phone = ph.value; S.pass = ps.value;
-      toast('أهلاً بيك يا ' + (S.name || 'أحمد').split(' ')[0]);
-      go('done');
+      S.flow = 'login'; go('otp');
     },
     signup: function(){
       var n = document.getElementById('name'), ph = document.getElementById('phone2'),
@@ -570,8 +592,8 @@
     typeGo: function(v){ S.type = v; go('signup'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
-    stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
-    finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }
+    stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } enterPlatform(); },
+    finish: function(){ enterPlatform(); }
   };
 
   document.addEventListener('click', function(e){
