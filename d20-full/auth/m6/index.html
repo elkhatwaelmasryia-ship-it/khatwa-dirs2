@@ -14,10 +14,13 @@
  --bar-fg:#08499a;--step-h:4px;--logo:104px;--r-sheet:26px;--r-toast:14px;--inp-bg:#fff;--ph:#b4c0cf;--pad:20px 18px 28px}
 body{background:linear-gradient(180deg,#f2f7fd 0%,#f8fafd 30%,#fbfcfe 100%);background-attachment:fixed}
 .motif{position:absolute;inset:0;background:radial-gradient(50% 32% at 50% 6%,rgba(8,73,154,.07),transparent 70%)}
-.steps.seg{background:#edf1f8;border-radius:999px;padding:3px;gap:3px}
-.steps.seg i{height:5px;border-radius:999px;background:transparent}
-.steps.seg i.on{background:#08499a}
-.steps.seg i.done{background:#bcd3ee}
+.steps.seg{gap:5px;background:none;padding:0;margin-bottom:18px}
+.steps.seg i{height:32px;border-radius:12px;background:#eef2f9;border:1px solid #e7edf7}
+.steps.seg i b{display:block;font-family:'Plex L';font-size:11px;font-weight:600;color:#9aa9bb}
+.steps.seg i.done{background:#e4edfa;border-color:#d8e6f8}
+.steps.seg i.done b{color:#08499a}
+.steps.seg i.on{background:#08499a;border-color:#08499a;box-shadow:0 10px 20px -14px rgba(8,73,154,.7)}
+.steps.seg i.on b{color:#fff}
 .title{letter-spacing:-1.1px}
 .sub{font-size:12.5px}
 .opts{gap:8px}
