@@ -404,10 +404,10 @@ function lockCard(c, open){
   return '<div class="lockcard' + (open ? ' openable' : '') + '"' + act + '>' +
     '<div class="lockart">' + art(c.art) +
       '<span class="lock-badge">' + (open ? icon('check', 12) : icon('lock', 12)) + '</span>' +
-      '<span class="lock-pts"><b class="num">٣٦٥</b> نقطة</span>' +
     '</div>' +
     '<b class="lock-t">' + c.title.split('—')[0].trim() + '</b>' +
     '<div class="tiny lock-teacher">' + c.teacher + vbadge() + '</div>' +
+    '<div class="lock-price pcard-price"><b class="num' + (open ? ' is-free' : '') + '">٣٦٥</b><span class="pcard-unit">نقطة</span></div>' +
     '<div class="lock-cta' + (open ? ' free' : '') + '">' + (open ? 'مجاني بالنقاط — افتحه' : 'فاضل لك ' + left + ' نقطة') + '</div>' +
   '</div>';
 }
