@@ -633,7 +633,28 @@ V.course = function(args){
   const c = courseById(args[0]) || DB.courses[0];
   const en = isEnrolled(c);
   const prog = courseProgress(c);
-  const tab = S.ctab ? 1 : 0;
+  const tab = Math.min(2, Math.max(0, S.ctab || 0));
+  const myRate = (S.crate || {})[c.id] || 0;
+  const REVIEWS = [
+    ['منى ع.', 5, 'شرح مرتب جدًا والمسائل اللي في المرفقات هي اللي جابتلي الدرجة في الامتحان.'],
+    ['محمود س.', 5, 'أحسن حاجة إن كل فصل ليه ملخص PDF — راجعته قبل الامتحان في يوم.'],
+    ['سارة ح.', 4, 'المحتوى ممتاز، بس كنت عايزة فيديوهات أقصر شوية في الفصل التاني.']
+  ];
+  const ratePane =
+    '<div class="crate">' +
+      '<div class="crate-top"><div><b class="crate-n num" dir="ltr">' + c.rating + '</b>' +
+        '<span class="tiny">من 5 · <span class="num">' + c.votes + '</span> تقييم</span></div>' +
+        starsHtml(c.rating) + '</div>' +
+      '<div class="crate-mine"><span class="tiny">قيّم الكورس</span>' +
+        '<div class="crate-stars">' + [1,2,3,4,5].map(i =>
+          '<button class="cstar' + (myRate >= i ? ' on' : '') + '" data-act="courseRate" data-v="' + c.id + ':' + i + '" aria-label="' + i + ' نجوم">' + starSvg() + '</button>').join('') + '</div>' +
+        '<span class="crate-note tiny" id="crate-note">' + (myRate ? 'شكراً — سجّلنا تقييمك ' + myRate + ' من 5' : 'لسه مقيّمتش') + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rv-list">' + REVIEWS.map(r =>
+      '<div class="rv"><div class="rv-h"><b>' + r[0] + '</b>' +
+        '<span class="rv-stars">' + [1,2,3,4,5].map(i => '<span class="' + (i <= r[1] ? 'on' : '') + '">' + starSvg() + '</span>').join('') + '</span></div>' +
+        '<p>' + r[2] + '</p></div>').join('') + '</div>';
   const open = S.copen || {};
   const totalDone = c.chapters.reduce((a, ch) => a + ch.lessons.filter(l => l.done || isDone(c.id, l.n)).length, 0);
 
@@ -711,19 +732,21 @@ V.course = function(args){
       '</div>' +
     '</div>' +
 
-    '<div class="ctabs" role="tablist">' +
-      '<span class="ctab-ink' + (tab ? ' i1' : '') + '"></span>' +
-      '<button class="ctab' + (tab ? '' : ' on') + '" role="tab" data-act="courseTab" data-v="0">المحتوى</button>' +
-      '<button class="ctab' + (tab ? ' on' : '') + '" role="tab" data-act="courseTab" data-v="1">عن الكورس</button>' +
+    '<div class="ctabs three" role="tablist">' +
+      '<span class="ctab-ink' + (tab === 1 ? ' i1' : tab === 2 ? ' i2' : '') + '"></span>' +
+      '<button class="ctab' + (tab === 0 ? ' on' : '') + '" role="tab" data-act="courseTab" data-v="0">المحتوى</button>' +
+      '<button class="ctab' + (tab === 1 ? ' on' : '') + '" role="tab" data-act="courseTab" data-v="1">عن الكورس</button>' +
+      '<button class="ctab' + (tab === 2 ? ' on' : '') + '" role="tab" data-act="courseTab" data-v="2">تقييم</button>' +
     '</div>' +
 
-    '<div class="cpanes" id="cpanes"><div class="ctrack' + (tab ? ' p1' : '') + '" id="ctrack">' +
+    '<div class="cpanes" id="cpanes"><div class="ctrack' + (tab === 1 ? ' p1' : tab === 2 ? ' p2' : '') + '" id="ctrack">' +
       '<div class="cpane" id="cpane-0">' +
         '<div class="ctab-head"><span class="tiny">' + c.chapters.length + ' فصول · ' + c.lessons + ' درس</span>' +
           (en ? '<span class="tiny"><span class="num" dir="ltr">' + totalDone + ' / ' + c.lessons + '</span> مكتمل</span>' : '') +
         '</div>' + contentPane +
       '</div>' +
       '<div class="cpane" id="cpane-1">' + aboutPane + '</div>' +
+      '<div class="cpane" id="cpane-2">' + ratePane + '</div>' +
     '</div></div>' +
 
     '<div class="sec course-end">' + enrollCard + '</div>' +
