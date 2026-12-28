@@ -246,6 +246,7 @@ function cartRow(it, i){
     '<div class="citem-body">' +
       '<b class="citem-t">' + (s.title || '') + '</b>' +
       '<span class="citem-meta">' + (it.size ? 'مقاس ' + it.size + ' · ' : '') + (s.kind || 'منتج') + '</span>' +
+      (s.sizes ? '<button class="size-change" data-act="changeSize" data-v="' + i + '">تغيير المقاس</button>' : '') +
       '<div class="citem-foot">' +
         '<div class="qty"><button data-act="cartQty" data-v="' + i + '|1" aria-label="أكتر">+</button>' +
           '<span class="num">' + qty + '</span>' +
