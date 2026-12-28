@@ -1817,3 +1817,66 @@ body.dark .chap,body.dark .about-card,body.dark .info-list{background:linear-gra
 .sub-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
 .sub-foot .tiny{color:var(--ink-3);font-weight:600}
 .btn.sm{padding:8px 14px;font-size:calc(12px * var(--fs));border-radius:calc(12px * var(--rad))}
+
+/* ---------- شاشة الدرس المبسّطة ---------- */
+.player .dl-mini{position:absolute;top:10px;inset-inline-start:10px;z-index:4;width:32px;height:32px;border:0;border-radius:calc(11px * var(--rad));display:grid;place-items:center;background:rgba(10,30,55,.42);backdrop-filter:blur(6px);color:#eaf2fa;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.player .dl-mini.on{background:rgba(255,255,255,.9);color:#0a3f7d}
+.lhead{text-align:center;padding:14px 8px 0}
+.ltitle{display:block;font-size:calc(15.5px * var(--fs));font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.2px}
+.lteach{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font-size:calc(10.5px * var(--fs));font-weight:600;color:var(--ink-3)}
+.lteach .vbadge{transform:scale(.82);transform-origin:center}
+.note-card{padding:14px}
+.note-head{display:flex;align-items:center;gap:8px;margin-bottom:11px;font-size:calc(12.5px * var(--fs));color:var(--ink)}
+.note-ic{width:26px;height:26px;border-radius:calc(9px * var(--rad));display:grid;place-items:center;color:var(--accent);background:var(--grad-soft);box-shadow:var(--in-sm)}
+.note-ta{width:100%;box-sizing:border-box;height:132px;padding:13px 14px;line-height:1.75;font-size:calc(13px * var(--fs));border:0;outline:none;resize:none;background:var(--grad-soft);box-shadow:var(--in);border-radius:calc(14px * var(--rad));color:var(--ink);font-family:inherit;display:block}
+.file-row{display:flex;align-items:center;gap:11px;padding:13px 14px;background:var(--grad);border-radius:calc(15px * var(--rad));box-shadow:var(--out-sm);margin-bottom:9px}
+.file-row .grow{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.file-row b{font-size:calc(12.8px * var(--fs));font-weight:700;color:var(--ink)}
+.file-row .tiny{color:var(--ink-3);font-weight:600}
+.pdf-ic{flex:0 0 auto;width:34px;height:34px;border-radius:calc(11px * var(--rad));display:grid;place-items:center;background:linear-gradient(180deg,rgba(233,86,86,.16),rgba(233,86,86,.07));color:#d9534f;box-shadow:var(--in-sm)}
+.file-row .chev{color:var(--ink-3)}
+body.dark .file-row{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+body.dark .pdf-ic{background:linear-gradient(180deg,rgba(233,86,86,.24),rgba(233,86,86,.1))}
+
+/* ---------- اسأل المدرّس (خيط أسئلة وردود) ---------- */
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa-item{background:var(--grad);border-radius:calc(16px * var(--rad));box-shadow:var(--out-sm);padding:12px 13px}
+.qa-q{background:var(--grad-soft);box-shadow:var(--in-sm);border-radius:calc(13px * var(--rad)) calc(4px * var(--rad)) calc(13px * var(--rad)) calc(13px * var(--rad));padding:10px 12px}
+.qa-q p{margin:0;font-size:calc(12.6px * var(--fs));font-weight:600;line-height:1.75;color:var(--ink)}
+.qa-ts{display:block;margin-top:5px;font-size:calc(9.8px * var(--fs));font-weight:600;color:var(--ink-3)}
+.qa-a{display:flex;gap:9px;margin-top:11px}
+.qa-av{flex:0 0 auto;width:28px;height:28px;border-radius:calc(10px * var(--rad));display:grid;place-items:center;background:var(--grad-accent);color:#f4f9ff;box-shadow:var(--out-sm)}
+.qa-a-body{flex:1;min-width:0;border-radius:calc(4px * var(--rad)) calc(13px * var(--rad)) calc(13px * var(--rad)) calc(13px * var(--rad));padding:9px 12px;background:rgba(var(--accent-rgb),.07)}
+.qa-a-h{display:flex;align-items:center;gap:4px;font-size:calc(11.5px * var(--fs));color:var(--ink);margin-bottom:3px}
+.qa-a-h b{font-weight:700}
+.qa-a-h .qa-ts{margin:0 0 0 auto}
+.qa-a-body p{margin:0;font-size:calc(12.4px * var(--fs));line-height:1.8;color:var(--ink-2);font-weight:600}
+.qa-wait{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 10px;border-radius:calc(999px);font-size:calc(10.6px * var(--fs));font-weight:700;color:var(--ink-3);background:var(--grad-soft);box-shadow:var(--in-sm)}
+.qa-compose{padding:14px;margin-top:12px}
+body.dark .qa-item{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+body.dark .qa-a-body{background:rgba(var(--accent-rgb),.14)}
+
+/* ---------- تاب التقييم في صفحة الكورس ---------- */
+.ctabs.three .ctab-ink{width:calc(33.333% - 3px)}
+.ctab-ink.i2{transform:translateX(-200%)}
+.ctrack.p2{transform:translateX(-200%)}
+.crate{background:var(--grad);border-radius:calc(16px * var(--rad));box-shadow:var(--out-sm);padding:15px}
+.crate-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.crate-n{font-size:calc(26px * var(--fs));font-weight:700;letter-spacing:-1px;color:var(--ink);margin-inline-end:5px}
+.crate-mine{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.crate-stars{display:flex;gap:3px}
+.cstar{border:0;background:transparent;padding:2px;line-height:0;color:rgba(18,28,42,.18)}
+.cstar svg{width:22px;height:22px}
+.cstar.on{color:#f6b73c}
+.crate-note{color:var(--ink-3);font-weight:700}
+.rv-list{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+.rv{background:var(--grad);border-radius:calc(15px * var(--rad));box-shadow:var(--out-sm);padding:12px 13px}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.rv-h b{font-size:calc(12.3px * var(--fs));font-weight:700;color:var(--ink)}
+.rv-stars{display:flex;gap:2px;color:rgba(18,28,42,.18)}
+.rv-stars svg{width:11px;height:11px}
+.rv-stars .on{color:#f6b73c}
+.rv p{margin:0;font-size:calc(12.2px * var(--fs));line-height:1.8;color:var(--ink-2);font-weight:600}
+body.dark .crate,body.dark .rv{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
+body.dark .crate-mine{border-top-color:rgba(255,255,255,.08)}
+body.dark .cstar,body.dark .rv-stars{color:rgba(255,255,255,.2)}
