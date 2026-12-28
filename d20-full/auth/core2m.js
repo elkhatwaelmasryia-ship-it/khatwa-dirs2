@@ -100,19 +100,19 @@
     var C = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك', LINE.user],
              ['parent','ولي أمر','تابع مستوى ابنك بوضوح أول بأول', LINE.parent],
              ['teacher','مدرس','انشر كورساتك وابني جمهورك', LINE.teacher]];
-    var cur = C.filter(function(c){ return c[0] === S.type; })[0] || C[0];
     return shell(
-      backBtn('home') + steps(0) +
+      '<div class="tbar">' + backBtn('home') + brand() + '</div>' +
       '<h2 class="title">مين انت؟</h2>' +
-      '<p class="sub">اختار طريقك وهنظبط تجربتك على مقاسك.</p>' +
-      '<div class="circs">' + C.map(function(c){
-        return '<button class="circ' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
-          '<span class="c-ic">' + svg(c[3], 26) + '</span>' +
-          '<span class="c-t">' + c[1] + '</span>' +
+      '<p class="sub">اختار وهنكمّل على طول.</p>' +
+      '<div class="tlist">' + C.map(function(c){
+        return '<button class="trow' + (S.type === c[0] ? ' on' : '') + '" data-act="typeGo" data-v="' + c[0] + '">' +
+          '<span class="ti">' + svg(c[3], 24) + '</span>' +
+          '<span class="tt"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
+          '<span class="tc">' + svg(LINE.back, 18) + '</span>' +
         '</button>';
-      }).join('') + '</div>' +
-      '<p class="c-desc">' + cur[2] + '.</p>' +
-      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+      }).join('') +
+      '<p class="t-hint">دوس على اختيارك وهنكمّل على طول.</p>' +
+      '</div>'
     );
   };
 
@@ -316,6 +316,8 @@
     },
     type: function(v){ S.type = v; render(); },
     typeNext: function(){ go('signup'); },
+    typeGo: function(v){ S.type = v; go('signup'); },
+    typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
     stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
     finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }

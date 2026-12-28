@@ -90,23 +90,25 @@
   };
 
   VIEW.type = function(){
-    var C = [['student','طالب','اتذاكر واتعلم واتقدم', LINE.user],
-             ['parent','ولي أمر','تابع مستوى ابنك بوضوح', LINE.parent],
+    var C = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك', LINE.user],
+             ['parent','ولي أمر','تابع مستوى ابنك بوضوح أول بأول', LINE.parent],
              ['teacher','مدرس','انشر كورساتك وابني جمهورك', LINE.teacher]];
-    return shell(
-      backBtn('home') + steps(0) +
-      '<h2 class="title">اختار طريقك</h2>' +
-      '<p class="sub">تلات طرق — دوس على اللي يشبهك.</p>' +
-      '<div class="cols">' + C.map(function(c){
-        var on = S.type === c[0];
-        return '<button class="col' + (on ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
-          '<span class="col-ic">' + svg(c[3], 22) + '</span>' +
-          '<span class="col-t">' + c[1] + '</span>' +
-          (on ? '<span class="col-d">' + c[2] + '</span>' : '') +
-        '</button>';
-      }).join('') + '</div>' +
-      '<button class="btn primary" data-act="typeNext">كمّل</button>'
-    );
+    var i = 0; C.forEach(function(c, k){ if(c[0] === S.type) i = k; });
+    var cur = C[i];
+    return '<div class="screen sld sld-' + i + '">' +
+      '<span class="sld-glow"></span>' +
+      '<div class="tbar">' + backBtn('home') +
+        '<div class="sld-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
+      '</div>' +
+      '<div class="sld-body swipe">' +
+        '<span class="sld-ic">' + svg(cur[3], 48) + '</span>' +
+        '<b class="sld-name">' + cur[1] + '</b>' +
+        '<p class="sld-desc">' + cur[2] + '</p>' +
+        '<div class="sld-dots">' + C.map(function(c, k){ return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<span class="sld-swipe">اسحب يمين أو شمال تغيّر النوع</span>' +
+      '</div>' +
+      '<button class="btn primary sld-cta" data-act="typeNext">كمّل</button>' +
+    '</div>';
   };
 
   VIEW.signup = function(){
@@ -359,6 +361,8 @@
     },
     type: function(v){ S.type = v; render(); },
     typeNext: function(){ go('signup'); },
+    typeGo: function(v){ S.type = v; go('signup'); },
+    typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
     stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
     finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }
@@ -395,5 +399,15 @@
     }
   });
 
+
+  var _sx = 0;
+  document.addEventListener('touchstart', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(s && e.touches[0]) _sx = e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(!s || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - _sx;
+    if(Math.abs(dx) > 40) ACT.typeStep(dx > 0 ? 1 : -1);
+  }, {passive:true});
   render();
 })();

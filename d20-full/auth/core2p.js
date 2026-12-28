@@ -95,23 +95,24 @@
     var C = [['student','طالب','اتذاكر واتعلم واتقدم خطوة بخطوة، وتقدر تتابع تقدمك.', LINE.user],
              ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور والدرجات والتقارير.', LINE.parent],
              ['teacher','مدرس','انشر كورساتك، حدّد مواعيدك، وابني جمهورك.', LINE.teacher]];
-    var cur = C.filter(function(c){ return c[0] === S.type; })[0] || C[0];
-    var rest = C.filter(function(c){ return c[0] !== cur[0]; });
-    return shell(
-      backBtn('home') +
-      '<p class="kicker">مين انت؟</p>' +
-      '<h2 class="title big">اختار طريقك</h2>' +
-      '<div class="hero-pick">' +
-        '<span class="hp-ic">' + svg(cur[3], 44) + '</span>' +
-        '<b>' + cur[1] + '</b>' +
-        '<small>' + cur[2] + '</small>' +
-        '<span class="hp-hint">اسحب يمين وشمال تغيّر</span>' +
+    var i = 0; C.forEach(function(c, k){ if(c[0] === S.type) i = k; });
+    var cur = C[i];
+    return '<div class="screen typo">' +
+      '<div class="tbar">' + backBtn('home') +
+        '<div class="typo-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
       '</div>' +
-      '<div class="alt">' + rest.map(function(c){
-        return '<button class="alt-b" data-act="type" data-v="' + c[0] + '">' + svg(c[3], 17) + c[1] + '</button>';
-      }).join('') + '</div>' +
-      '<button class="btn primary" data-act="typeNext">كمّل</button>'
-    );
+      '<div class="typo-body swipe">' +
+        '<span class="typo-ic">' + svg(cur[3], 26) + '</span>' +
+        '<span class="typo-w">' + cur[1] + '</span>' +
+        '<span class="typo-line"></span>' +
+        '<p class="typo-desc">' + cur[2] + '</p>' +
+        '<div class="typo-nav"><b>&#8250;</b>' +
+          '<div class="typo-dots">' + C.map(function(c, k){ return '<i class="' + (k === i ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<b>&#8249;</b></div>' +
+        '<span class="typo-hint">اسحب لتغيير النوع</span>' +
+      '</div>' +
+      '<button class="btn primary sld-cta" data-act="typeNext">كمّل</button>' +
+    '</div>';
   };
 
   VIEW.signup = function(){
@@ -354,6 +355,8 @@
     },
     type: function(v){ S.type = v; render(); },
     typeNext: function(){ go('signup'); },
+    typeGo: function(v){ S.type = v; go('signup'); },
+    typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
     stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } go('done'); },
     finish: function(){ toast('جاهز — هنا هيتم فتح المنصة'); }
@@ -390,5 +393,15 @@
     }
   });
 
+
+  var _sx = 0;
+  document.addEventListener('touchstart', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(s && e.touches[0]) _sx = e.touches[0].clientX;
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    var s = e.target.closest && e.target.closest('.swipe'); if(!s || !e.changedTouches[0]) return;
+    var dx = e.changedTouches[0].clientX - _sx;
+    if(Math.abs(dx) > 40) ACT.typeStep(dx > 0 ? 1 : -1);
+  }, {passive:true});
   render();
 })();
