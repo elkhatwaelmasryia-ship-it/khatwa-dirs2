@@ -162,8 +162,8 @@
   function digits(v){ return String(v||'').replace(/\D/g,''); }
   function maskedPhone(){
     var d = digits(S.phone || '');
-    if(d.length < 11) return '+20 1XX XXX XXXX';
-    return '+20 ' + d.slice(1,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11);
+    if(d.length < 11) return '\u2066+20 1XX XXX XXXX\u2069';
+    return '\u2066+20 ' + d.slice(1,4) + ' ' + d.slice(4,7) + ' ' + d.slice(7,11) + '\u2069';
   }
   function startCountdown(){
     var left = 45, el = document.getElementById('rt');
