@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   function go(r){ location.hash = '#/' + r; }
   window.addEventListener('hashchange', render);
@@ -69,15 +69,33 @@
     }).join('') + '</div>';
   }
 
-  VIEW.splash = function(){
-    return '<div class="splash ld ld8">' +
-      '<div class="ld-logo"><span class="ld-ring"></span><img class="lock" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي"></div>' +
+  VIEW.splash = function(){ return VIEW.load1(); };
+
+  VIEW.load1 = function(){
+    return '<div class="splash ld ldr ldr1">' +
+      '<img class="ld-free" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي">' +
+    '</div>';
+  };
+  VIEW.load2 = function(){
+    return '<div class="splash ld ldr ldr2">' +
+      '<div class="ld2-in">' +
+        '<img class="ld2-mark" src="' + LOGO + '" alt="">' +
+        '<b class="ld2-t">الخطوة أكاديمي</b>' +
+        '<span class="ld2-s">كل خطوة بتصنع مستقبلك</span>' +
+      '</div>' +
+      '<span class="ld2-bar"><i></i></span>' +
+    '</div>';
+  };
+  VIEW.load3 = function(){
+    return '<div class="splash ld ldr ldr3">' +
+      '<span class="ld3-glow"></span>' +
+      '<img class="ld3-logo" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي">' +
     '</div>';
   };
 
   VIEW.home = function(){
     return '<div class="splash s8">' +
-      '<img class="wm" src="../../assets/opt/logo.png" alt="">' +
+      '<img class="wm" src="' + LOGO + '" alt="">' +
       '<span class="s8-sweep"></span>' +
       '<div class="s8-top"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
       '<div class="s8-body">' +
@@ -85,7 +103,7 @@
         '<h1>كل خطوة<br>بتصنع مستقبلك</h1>' +
       '</div>' +
       '<div class="s8-foot">' +
-        '<button class="btn primary s8-cta" data-go="type">يلا نبدأ</button>' +
+        '<button class="btn primary s8-cta" data-act="start">يلا نبدأ</button>' +
         '<p class="foot">عندك حساب؟ <button class="link" data-go="login">سجّل دخول</button></p>' +
       '</div>' +
     '</div>';
@@ -365,6 +383,32 @@
     }
   }
 
+  function whiteReveal(from, to){
+    var r = from.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    var d = document.createElement('div');
+    d.className = 'reveal';
+    d.style.width = r.height + 'px'; d.style.height = r.height + 'px';
+    d.style.left = (cx - r.height / 2) + 'px'; d.style.top = (cy - r.height / 2) + 'px';
+    document.body.classList.add('reveal-on');
+    document.body.appendChild(d);
+    var dx = Math.max(cx, window.innerWidth - cx), dy = Math.max(cy, window.innerHeight - cy);
+    var sc = (2 * Math.sqrt(dx * dx + dy * dy)) / r.height + 0.08;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      d.style.transform = 'scale(' + sc + ')';
+    }); });
+    timers.push(setTimeout(function(){
+      go(to);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        d.style.opacity = '0';
+        setTimeout(function(){
+          if(d.parentNode) d.parentNode.removeChild(d);
+          document.body.classList.remove('reveal-on');
+        }, 260);
+      }); });
+    }, 760));
+  }
+
   function mark(id, bad){ var el = document.getElementById(id); if(el) el.classList.toggle('bad', !!bad); }
   function hint(id, show){ var el = document.getElementById(id); if(el) el.classList.toggle('show', !!show); }
   function validPhone(v){ var d = digits(v); return d.length === 11 && d.charAt(0) === '1'; }
@@ -421,6 +465,11 @@
       if(!S.terms){ toast('لازم توافق على الشروط والأحكام'); return; }
       S.name = n.value.trim(); S.phone = ph.value; S.pass = p1.value;
       S.flow = 'signup'; go('otp');
+    },
+    start: function(){
+      var el = document.querySelector('.s8-cta');
+      if(!el){ go('login'); return; }
+      whiteReveal(el, 'login');
     },
     type: function(v){ S.type = v; render(); },
     typeNext: function(){ go('signup'); },
