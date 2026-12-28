@@ -310,11 +310,85 @@ V.games = function(){
 };
 
 /* ---------- تقدّمي ---------- */
+/* ---------- خطواتك ---------- */
+function stepsCard(){
+  const done = S.steps >= STEPS_GOAL;
+  const left = Math.max(0, STEPS_GOAL - S.steps);
+  const got = !!(S.stepsDay && S.stepsDay.got);
+  return '<div class="card steps-hero">' +
+    '<div class="steps-top">' +
+      '<button class="steps-ring" data-go="steps" aria-label="صفحة خطواتك">' +
+        '<svg viewBox="0 0 120 120" aria-hidden="true">' +
+          '<circle class="rbg" cx="60" cy="60" r="52"></circle>' +
+          '<circle class="rfg" id="steps-ring-fg" cx="60" cy="60" r="52" style="stroke-dasharray:' + RING_LEN.toFixed(1) + ';stroke-dashoffset:' + (RING_LEN * (1 - Math.min(1, S.steps / STEPS_GOAL))).toFixed(1) + '"></circle>' +
+        '</svg>' +
+        '<span class="steps-in"><b class="num" id="steps-num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
+      '</button>' +
+      '<div class="grow">' +
+        '<div class="inline" style="justify-content:space-between"><b class="steps-t">خطواتك</b>' +
+          '<span class="tiny num" id="steps-count" dir="ltr">' + S.steps.toLocaleString('en-US') + ' / 365</span></div>' +
+        '<div class="steps-bar"><i id="steps-bar" style="width:' + stepsPct().toFixed(1) + '%"></i></div>' +
+        '<p class="tiny steps-left" id="steps-left">' + (done ? 'وصلت! اختار كورسك المجاني' : 'فاضل ' + left + ' خطوة وتقدر تختار كورس مجاني') + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="steps-day' + (got ? ' on' : '') + '" id="steps-day">' + stepsDayHtml() + '</div>' +
+    '<div class="steps-rules">' +
+      '<div class="srule">' + icon('clock', 14) + '<span>١٥ دقيقة على المنصة في اليوم = <b>+2 خطوة</b> — مرة واحدة كل يوم</span></div>' +
+      '<div class="srule">' + icon('play', 14) + '<span>فيديو كامل من أي كورس = <b>+2 خطوة</b> لكل فيديو</span></div>' +
+    '</div>' +
+    (done ? '<button class="btn primary block" data-go="steps" style="margin-top:12px">اختار كورسك المجاني</button>' : '') +
+  '</div>';
+}
+function stepsNote(){
+  const done = S.steps >= STEPS_GOAL;
+  const left = Math.max(0, STEPS_GOAL - S.steps);
+  return '<div class="card steps-note">' +
+    '<div class="steps-note-top">' +
+      '<div class="grow">' +
+        '<b class="steps-note-t">' + (done ? 'مبروك! اختار كورسك المجاني' : 'فاضل لك ' + left + ' خطوة وتقدر تختار كورس مجاني') + '</b>' +
+        '<p class="tiny">كل ١٥ دقيقة على المنصة أو فيديو كامل = <b>+2 خطوة</b></p>' +
+      '</div>' +
+      '<span class="steps-badge"><b class="num">' + S.steps.toLocaleString('en-US') + '</b><span>خطوة</span></span>' +
+    '</div>' +
+    '<div class="steps-bar"><i style="width:' + stepsPct().toFixed(1) + '%"></i></div>' +
+  '</div>';
+}
+function lockCard(c, open){
+  const owned = isEnrolled(c) || S.rewardCourse === c.id;
+  const act = owned ? ' data-go="course/' + c.id + '"' : (open ? ' data-act="claimReward" data-v="' + c.id + '"' : '');
+  return '<div class="lockcard' + (owned ? ' owned' : '') + (open && !owned ? ' openable' : '') + '"' + act + '>' +
+    '<div class="lockart">' + art(c.art) +
+      '<span class="lock-badge">' + (owned ? icon('check', 12) : icon('lock', 12)) + '</span>' +
+    '</div>' +
+    '<b class="lock-t">' + c.title.split('—')[0].trim() + '</b>' +
+    '<div class="tiny lock-teacher">' + c.teacher + vbadge() + '</div>' +
+    '<div class="lock-cta">' + (owned ? 'مشترك' : (open ? 'اختار الكورس' : 'مقفول')) + '</div>' +
+  '</div>';
+}
+V.steps = function(){
+  const done = S.steps >= STEPS_GOAL;
+  const left = Math.max(0, STEPS_GOAL - S.steps);
+  return '<div class="screen tight">' +
+    pageHead('ic-medal.png', 'خطواتك',
+      done ? 'مبروك! اختار كورسك المجاني' : 'فاضل ' + left + ' خطوة وتقدر تختار كورس مجاني',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
+    stepsNote() +
+    '<div class="sec">' +
+      '<div class="sec-head"><h2>' + (done ? 'كورسات مفتوحة ليك' : 'كل كورسات المنصة') + '</h2>' +
+        '<span class="tiny">' + (done ? 'اختار واحد مجانًا' : 'بتفتح عند 365 خطوة') + '</span></div>' +
+      '<div class="grid2 hub-grid">' + DB.courses.map(function(c){ return lockCard(c, done); }).join('') + '</div>' +
+    '</div>' +
+  '</div>';
+};
+
 V.progress = function(){
   const u = DB.user;
   const mine = DB.courses.filter(c => isEnrolled(c));
   const max = Math.max.apply(null, DB.week.map(w => w.v));
   return '<div class="screen tight">' +
+    pageHead('ic-medal.png', 'تقدّمي', 'شوف انت وصلت لفين وكمّلت قد إيه',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
+    stepsCard() +
     '<div class="card" style="padding:18px">' +
       '<div class="inline" style="gap:16px">' +
         '<div style="position:relative;width:104px;height:104px;border-radius:50%;background:conic-gradient(#3f6a90 0 ' + u.percent + '%, #dbe2ec ' + u.percent + '% 100%);box-shadow:var(--in);flex:0 0 auto">' +
@@ -335,7 +409,7 @@ V.progress = function(){
       '<div class="stats">' +
         '<div class="stat"><div class="v num">' + u.hours + '</div><div class="k">ساعة مشاهدة</div></div>' +
         '<div class="stat"><div class="v num">14</div><div class="k">درس مكتمل</div></div>' +
-        '<div class="stat"><div class="v num">' + u.steps.toLocaleString('en-US') + '</div><div class="k">خطوة</div></div>' +
+        '<div class="stat"><div class="v num">' + S.steps.toLocaleString('en-US') + '</div><div class="k">خطوة</div></div>' +
       '</div>' +
     '</div>' +
 
@@ -578,7 +652,7 @@ V.downloads = function(){
             art: it.c.art,
             rate: it.c.rating || '4.8',
             title: it.l.title,
-            sub: '<span class="pcard-teacher">' + it.c.teacher + '</span>',
+            sub: '<span class="pcard-teacher">' + it.c.teacher + '</span>' + vbadge(),
             meta: '<span class="pcard-chip">' + icon('download', 11) + ' ' + dlMb(it.l).toFixed(1) + ' ميجا</span>',
             priceHtml: '<span class="pcard-chip empty"></span>',
             cta: 'مسح التحميل', ctaClass: 'is-remove', ctaAct: 'removeDownload', ctaV: it.k,
