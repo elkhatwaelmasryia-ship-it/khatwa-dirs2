@@ -1880,3 +1880,13 @@ body.dark .qa-a-body{background:rgba(var(--accent-rgb),.14)}
 body.dark .crate,body.dark .rv{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))}
 body.dark .crate-mine{border-top-color:rgba(255,255,255,.08)}
 body.dark .cstar,body.dark .rv-stars{color:rgba(255,255,255,.2)}
+
+/* ---------- سلايدر تابات الدرس + زرار التالي ---------- */
+.ltrack{display:flex;direction:ltr;align-items:flex-start;transition:transform .32s var(--tap);will-change:transform}
+.ltrack.p1{transform:translateX(-100%)}
+.ltrack.p2{transform:translateX(-200%)}
+.ltrack.p3{transform:translateX(-300%)}
+.lpanes{overflow:hidden;transition:height .32s var(--tap);will-change:height;touch-action:pan-y}
+.lhead{position:relative}
+.lnext{position:absolute;inset-inline-start:0;top:11px;display:inline-flex;align-items:center;gap:3px;border:0;font-family:inherit;font-size:calc(11px * var(--fs));font-weight:700;color:var(--accent-ink);background:var(--grad-soft);box-shadow:var(--in-sm);border-radius:calc(999px);padding:6px 9px 6px 7px}
+.lnext svg{opacity:.85}
