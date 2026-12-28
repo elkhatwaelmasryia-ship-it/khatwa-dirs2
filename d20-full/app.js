@@ -431,6 +431,7 @@ function wireCourseTabs(){
   panes.addEventListener('pointercancel', end);
 }
 
+let mineFromHome = false, mineScroll = 0;
 function renderKeep(){
   const sy = window.scrollY;
   render();
@@ -1074,6 +1075,11 @@ const ACT = {
       toast('اتضاف «' + it.title + '» للعربة' + (size ? ' — مقاس ' + size : ''));
     }
   },
+  mineBack(){
+    mineFromHome = false;
+    go('home');
+    setTimeout(function(){ window.scrollTo(0, mineScroll); }, 140);
+  },
   cartQty(v){
     const parts = String(v || '').split('|');
     const idx = Number(parts[0]), d = Number(parts[1]);
@@ -1196,7 +1202,10 @@ document.addEventListener('click', function(e){
   if(t.hasAttribute('data-go')){
     const sh = document.getElementById('sheet');
     if(sh && sh.className.indexOf('open') >= 0) closeSheet();
-    go(t.getAttribute('data-go')); return;
+    const dest = t.getAttribute('data-go');
+    if(t.hasAttribute('data-mine')){ mineFromHome = true; mineScroll = window.scrollY; }
+    else if(t.className && String(t.className).indexOf('tab') > -1 && dest === 'mycourses'){ mineFromHome = false; }
+    go(dest); return;
   }
   const act = t.getAttribute('data-act');
   const fn = ACT[act];
