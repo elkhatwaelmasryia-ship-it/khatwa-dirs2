@@ -538,7 +538,7 @@ V.home = function(){
           '<div class="live-row">' + liveNow().map(liveTile).join('') + '</div>')
       : '') +
 
-    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-go="mycourses">كل كورساتي</button>',
+    secWrap('mycourses', 'كورساتي<span class="emj-slot"></span>', '<button data-mine="1" data-go="mycourses">كل كورساتي</button>',
       '<div class="hscroll">' + mine.concat(DB.courses.filter(c => isFreeCourse(c) && !isEnrolled(c))).concat(locked.filter(c => !isFreeCourse(c)).slice(0, 1)).map(myCard).join('') + '</div>', false
     ) +
 
@@ -589,7 +589,9 @@ V.mycourses = function(){
   const list = tab === 'done' ? doneList : mine;
 
   return '<div class="screen tight">' +
-    pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="teachers">اكتشف كورسات</button>', true) +
+    (mineFromHome
+      ? pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button class="phead-x" data-act="mineBack" aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true)
+      : pageHead('ic-doc.png', 'كورساتي', mine.length + ' كورس مشترك فيهم', '<button data-go="teachers">اكتشف كورسات</button>', true)) +
     '<div class="seg" style="margin-bottom:14px">' +
       [['all', 'الكل'], ['done', 'المكتمل']].map(t =>
         '<button class="' + (tab === t[0] ? 'on' : '') + '" data-act="myTab" data-v="' + t[0] + '">' + t[1] + '</button>'
