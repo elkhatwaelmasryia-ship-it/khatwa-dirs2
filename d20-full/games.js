@@ -10,7 +10,7 @@
   /* ---------- ستايل الوحدة ---------- */
   if(!document.getElementById('kg-css')){
     var lk = document.createElement('link');
-    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=1';
+    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=3';
     document.head.appendChild(lk);
   }
 
@@ -65,11 +65,11 @@
   var CASES = [
     { t:'حالة ١ — بعد عملية المرارة', m:'ست ٤٢ سنة · بعد العملية بساعتين · بتشتكي وجع بسيط ونايمة مرتاحة',
       v:[
-        { k:'pulse', n:'النبض', v:'78', u:'/دقيقة', a:'ok', r:'60–100' },
-        { k:'temp', n:'الحرارة', v:'37.0', u:'°م', a:'ok', r:'36–37.5' },
-        { k:'bp', n:'ضغط الدم', v:'118/76', u:'ملم زئبق', a:'ok', r:'انقباضي 90–120' },
-        { k:'rr', n:'التنفس', v:'16', u:'/دقيقة', a:'ok', r:'12–20' },
-        { k:'spo2', n:'تشبّع الأكسجين', v:'98', u:'%', a:'ok', r:'95–100' }
+        { k:'pulse', n:'النبض', v:'78', u:'/دقيقة', a:'ok', r:'من 60 لـ 100' },
+        { k:'temp', n:'الحرارة', v:'37.0', u:'°م', a:'ok', r:'من 36 لـ 37.5' },
+        { k:'bp', n:'ضغط الدم', v:'118/76', u:'ملم زئبق', a:'ok', r:'انقباضي من 90 لـ 120' },
+        { k:'rr', n:'التنفس', v:'16', u:'/دقيقة', a:'ok', r:'من 12 لـ 20' },
+        { k:'spo2', n:'تشبّع الأكسجين', v:'98', u:'%', a:'ok', r:'من 95 لـ 100' }
       ],
       q:'إيه تصرفك الصح مع الحالة دي؟',
       o:[
@@ -79,11 +79,11 @@
       ] },
     { t:'حالة ٢ — دخل الطوارئ بضيق نفس', m:'راجل ٥٥ سنة · عنده سكر · جايب عرق وسرعة نفس من ساعة',
       v:[
-        { k:'pulse', n:'النبض', v:'118', u:'/دقيقة', a:'hi', r:'60–100' },
-        { k:'temp', n:'الحرارة', v:'38.6', u:'°م', a:'hi', r:'36–37.5' },
-        { k:'bp', n:'ضغط الدم', v:'88/54', u:'ملم زئبق', a:'lo', r:'انقباضي 90–120' },
-        { k:'rr', n:'التنفس', v:'26', u:'/دقيقة', a:'hi', r:'12–20' },
-        { k:'spo2', n:'تشبّع الأكسجين', v:'91', u:'%', a:'lo', r:'95–100' }
+        { k:'pulse', n:'النبض', v:'118', u:'/دقيقة', a:'hi', r:'من 60 لـ 100' },
+        { k:'temp', n:'الحرارة', v:'38.6', u:'°م', a:'hi', r:'من 36 لـ 37.5' },
+        { k:'bp', n:'ضغط الدم', v:'88/54', u:'ملم زئبق', a:'lo', r:'انقباضي من 90 لـ 120' },
+        { k:'rr', n:'التنفس', v:'26', u:'/دقيقة', a:'hi', r:'من 12 لـ 20' },
+        { k:'spo2', n:'تشبّع الأكسجين', v:'91', u:'%', a:'lo', r:'من 95 لـ 100' }
       ],
       q:'أول تصرف صح إيه؟',
       o:[
@@ -125,9 +125,16 @@
   ];
 
   /* ---------- أدوات ---------- */
+  function kgClean(){
+    document.querySelectorAll('.kg-ghost').forEach(function(g){ g.remove(); });
+    document.querySelectorAll('.kg-dragging').forEach(function(g){ g.classList.remove('kg-dragging'); });
+    document.querySelectorAll('.kg-bin.over, .kg-zone.over').forEach(function(g){ g.classList.remove('over'); });
+    DG = null;
+  }
   function paint(html){
     var m = document.getElementById('main');
     if(!m) return;
+    kgClean();
     m.innerHTML = html;
     window.scrollTo(0, 0);
   }
@@ -137,10 +144,15 @@
       '<path d="M34 60 h22 l7-18 9 34 8-24 6 12 h16 l8-14 8 26 7-18 6 10 h18 l9-22 8 32 7-20 6 10 h74" fill="none" stroke="#7ef0bd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".92"/>' +
       '<circle cx="272" cy="34" r="4" fill="#7ef0bd" opacity=".9"/></svg>';
     if(kind === 'glove') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
-      '<circle cx="252" cy="30" r="30" fill="rgba(255,255,255,.10)"/>' +
-      '<path d="M120 78 V42 a9 9 0 0 1 18 0 v26 M138 68 V34 a9 9 0 0 1 18 0 v34 M156 68 V40 a9 9 0 0 1 18 0 v30 M174 70 V48 a8 8 0 0 1 16 0 v22" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="6" stroke-linecap="round"/>' +
-      '<path d="M118 70 q30 26 74 4 l0 14 q-38 18 -74 -2 z" fill="rgba(255,255,255,.2)"/>' +
-      '<path d="M40 26 l14 0 M47 19 l0 14" stroke="rgba(126,240,189,.9)" stroke-width="3" stroke-linecap="round"/></svg>';
+      '<circle cx="92" cy="52" r="34" fill="rgba(255,255,255,.05)"/>' +
+      '<circle cx="232" cy="46" r="40" fill="rgba(255,255,255,.05)"/>' +
+      '<rect x="104" y="34" width="66" height="44" rx="8" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.72)" stroke-width="2"/>' +
+      '<path d="M104 49h66M104 63h66M126 34v44M148 34v44" stroke="rgba(255,255,255,.32)" stroke-width="1.5"/>' +
+      '<rect x="188" y="46" width="26" height="34" rx="6" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.6)" stroke-width="2"/>' +
+      '<rect x="196" y="34" width="10" height="13" rx="3" fill="rgba(255,255,255,.5)"/>' +
+      '<circle cx="201" cy="88" r="3.2" fill="rgba(126,240,189,.95)"/>' +
+      '<circle cx="201" cy="97" r="2.2" fill="rgba(126,240,189,.6)"/>' +
+      '<path d="M232 30l12 0M238 24l0 12" stroke="rgba(126,240,189,.85)" stroke-width="2.6" stroke-linecap="round"/></svg>';
     return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
       '<rect x="96" y="42" width="104" height="26" rx="6" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.8)" stroke-width="2"/>' +
       '<path d="M110 42v26 M126 42v26 M142 42v26 M158 42v26 M174 42v26" stroke="rgba(255,255,255,.45)" stroke-width="1.6"/>' +
@@ -172,8 +184,9 @@
 
   /* ---------- مركز الألعاب ---------- */
   function hub(){
+    document.body.classList.remove('kg-playing');
     var t = KG.track;
-    var head = '<div class="screen tight">' +
+    var head = '<div class="screen tight kg-scr">' +
       pageHead('ic-medal.png', 'ألعاب دراسية', 'تعلّم وانت بتلعب') +
       '<div class="kg-tracks">' + TRACKS.map(function(x){
         return '<button class="kg-track' + (x.id===t?' on':'') + '" data-kg="track" data-v="' + x.id + '">' + x.n +
@@ -225,7 +238,7 @@
     if(prog){
       for(var i=0;i<prog[1];i++) dots += '<i class="' + (i<prog[0]?'on':'') + '"></i>';
     }
-    return '<div class="screen tight">' +
+    return '<div class="screen tight kg-scr">' +
       '<div class="kg-top">' +
         '<button class="kg-back" data-kg="hub" aria-label="رجوع">' + icon('arrowR', 17) + '</button>' +
         '<span class="kg-topt"><b>' + g.n + '</b><span>' + g.s + '</span></span>' +
@@ -238,6 +251,7 @@
   /* ---------- اللعبة ١ ---------- */
   function startVitals(){
     KG.id = 'vitals';
+    document.body.classList.add('kg-playing');
     KG.st = { i:0, phase:'class', ans:{}, pick:null, reviewMap:{}, reviewDec:{} };
     KG.sel = null;
     paint(vitalsView());
@@ -263,10 +277,10 @@
           return '<button class="kg-vital' + (a?' assigned '+a:'') + (KG.sel===v.k?' sel':'') + '" data-kg="pick" data-v="' + v.k + '">' +
             '<span class="kg-vtag">' + (a ? BIN[a] : '') + '</span>' +
             '<span class="kg-vn">' + v.n + '</span>' +
-            '<span class="kg-vv">' + v.v + '<em>' + v.u + '</em></span>' +
+            '<span class="kg-vv"><bdi>' + v.v + '</bdi><em>' + v.u + '</em></span>' +
           '</button>';
         }).join('') + '</div>' +
-        '<div class="kg-bins">' + ['ok','hi','lo'].map(function(k){
+        '<div class="kg-bins' + (KG.sel ? ' await' : '') + '">' + ['ok','hi','lo'].map(function(k){
           return '<button class="kg-bin" data-kg="bin" data-v="' + k + '">' + BIN[k] + '</button>';
         }).join('') + '</div>';
       var done = assigned === c.v.length;
@@ -299,7 +313,7 @@
         var got = st.reviewMap[ci+':'+v.k], ok = got === v.a;
         rows += '<div class="kg-rv"><span class="kg-rv-i ' + (ok?'g':'b') + '">' + (ok?'✓':'✕') + '</span>' +
           '<span class="kg-rv-b"><b>' + c.t.split('—')[1].trim() + ' · ' + v.n + ' ' + v.v + ' ' + v.u + '</b>' +
-          '<span>' + (ok ? 'صح — ' + BIN[v.a] + ' (المعدل ' + v.r + ')' : 'الصح: <em>' + BIN[v.a] + '</em> — المعدل ' + v.r) + '</span></span></div>';
+          '<span>' + (ok ? 'صح — ' + BIN[v.a] + ' · المعدل ' + v.r : 'الصح: <em>' + BIN[v.a] + '</em> · المعدل ' + v.r) + '</span></span></div>';
       });
       var corr = c.o.map(function(o){ return o.ok?1:0; }).indexOf(1);
       var d = st.reviewDec[ci], dok = d === corr;
@@ -319,6 +333,7 @@
     for(var k=0;k<idx.length;k++) if(idx[k] !== k) sorted = false;
     if(sorted){ idx.push(idx.shift()); }
     KG.id = 'sterile';
+    document.body.classList.add('kg-playing');
     KG.st = { order:idx, checked:false };
     KG.sel = null;
     paint(sterileView());
@@ -353,6 +368,7 @@
   /* ---------- اللعبة ٣ ---------- */
   function startInject(){
     KG.id = 'inject';
+    document.body.classList.add('kg-playing');
     KG.st = { i:0, picks:{}, checked:false };
     KG.sel = null;
     paint(injectView());
@@ -539,7 +555,17 @@
     if(!t || t.classList.contains('kg-ghost')) return;
     if(KG.st && KG.st.checked) return;
     DG = { el:t, x0:e.clientX, y0:e.clientY, ghost:null, moved:false };
+    try{ t.setPointerCapture(e.pointerId); }catch(err){}
   });
+  document.addEventListener('pointercancel', kgClean);
+  window.addEventListener('hashchange', kgClean);
+  window.addEventListener('pagehide', kgClean);
+  window.addEventListener('beforeunload', kgClean);
+  document.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('[data-go],[data-back],[data-kg="hub"]')) kgClean();
+  }, true);
+  window.addEventListener('blur', kgClean);
+  document.addEventListener('visibilitychange', function(){ if(document.hidden) kgClean(); });
   document.addEventListener('pointermove', function(e){
     if(!DG) return;
     var dx = e.clientX - DG.x0, dy = e.clientY - DG.y0;
