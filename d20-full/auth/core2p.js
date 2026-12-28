@@ -216,7 +216,7 @@
   };
 
   VIEW.signup = function(){
-    return shell(
+    return '<div class="screen su">' +
       backBtn('type') + steps(0) +
       '<h2 class="title">إنشاء حساب</h2>' +
       '<p class="sub">دقيقة واحدة وتكون جاهز تبدأ أول خطوة.</p>' +
@@ -230,19 +230,21 @@
       '<div class="field"><label class="lbl">كلمة السر</label>' +
         '<div class="inp" id="f-pass2">' + svg(LINE.lock, 17) + '<input id="pass2" type="password" placeholder="٦ حروف على الأقل" value="' + S.pass + '">' +
         '<button class="eye" data-act="togglePass" data-v="pass2" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div></div>' +
+      '<div class="field"><label class="lbl">تأكيد كلمة السر</label>' +
+        '<div class="inp" id="f-pass3">' + svg(LINE.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
+        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div></div>' +
       '<div class="reqs" id="reqs">' +
         '<span class="rq" id="rq-len"><i>' + svg(LINE.check, 10) + '</i>٦ حروف على الأقل</span>' +
         '<span class="rq" id="rq-num"><i>' + svg(LINE.check, 10) + '</i>فيها رقم</span>' +
         '<span class="rq" id="rq-mix"><i>' + svg(LINE.check, 10) + '</i>حرف كبير ورمز</span>' +
         '<span class="rq" id="rq-match"><i>' + svg(LINE.check, 10) + '</i>كلمتا السر متطابقتين</span>' +
       '</div>' +
-      '<div class="field"><label class="lbl">تأكيد كلمة السر</label>' +
-        '<div class="inp" id="f-pass3">' + svg(LINE.check, 17) + '<input id="pass3" type="password" placeholder="اكتبها تاني" value="' + S.pass2 + '">' +
-        '<button class="eye" data-act="togglePass" data-v="pass3" aria-label="إظهار كلمة السر">' + svg(LINE.eye, 16) + '</button></div></div>' +
       '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
-      '<button class="btn primary" data-act="signup">التالي</button>' +
-      '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>'
-    );
+      '<div class="su-bot">' +
+        '<button class="btn primary" data-act="signup">التالي</button>' +
+        '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>' +
+      '</div>' +
+    '</div>';
   };
 
   VIEW.login = function(){
