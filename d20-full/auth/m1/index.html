@@ -23,8 +23,35 @@ body{background:radial-gradient(120% 70% at 50% -10%,#eef5ff 0%,#fbfcff 55%,#fff
 .primary:active{transform:scale(.985)}
 .opt-ic{background:#f2f7fd;color:#08499a}
 .sp-inner h1{font-size:30px;letter-spacing:-1.2px}
+/* splash with CTA */
+.sp-tag{margin:6px 0 0;font-size:13px;color:#7d90a8;animation:fade .9s .15s ease both}
+.sp-cta{width:auto;min-width:190px;padding:0 30px;margin-top:26px;animation:fade .9s .25s ease both}
+.sp-inner .foot{animation:fade .9s .35s ease both}
+.sp-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:10px;color:#93a3b8;animation:fade .9s .45s ease both}
+.sp-note svg{opacity:.8}
+/* role tabs (signup + login) */
+.rtabs{display:flex;gap:4px;padding:4px;background:#eef3fa;border-radius:999px;margin:2px 0 16px}
+.rtab{flex:1;height:40px;border:0;border-radius:999px;background:none;font-family:inherit;font-size:12.5px;font-weight:700;
+ color:#7d8fa6;cursor:pointer;transition:background .22s,color .22s,box-shadow .22s}
+.rtab.on{background:#fff;color:#08499a;box-shadow:0 8px 18px -12px rgba(8,73,154,.5)}
+/* big role cards */
+.roles{display:flex;flex-direction:column;gap:11px;margin:6px 0 4px}
+.role{position:relative;display:flex;align-items:center;gap:13px;padding:17px 16px;border-radius:24px;background:#fff;
+ border:1px solid #eef2f8;box-shadow:0 22px 40px -36px rgba(8,73,154,.55);font-family:inherit;text-align:right;cursor:pointer;
+ color:#0b1420;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+.role:active{transform:scale(.985)}
+.role-av{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:#f2f7fd;color:#08499a;flex:0 0 auto;
+ transition:background .22s,color .22s,box-shadow .22s}
+.role-t{flex:1;min-width:0}
+.role-t b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.3px}
+.role-t small{display:block;font-size:11px;color:#8a98ab;margin-top:3px}
+.role-tick{width:22px;height:22px;border-radius:50%;border:1px solid #e7edf5;display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.role.on{border-color:#08499a;box-shadow:0 0 0 3px rgba(8,73,154,.1),0 26px 44px -34px rgba(8,73,154,.7)}
+.role.on .role-av{background:#08499a;color:#fff;box-shadow:0 0 0 7px rgba(8,73,154,.09)}
+.role.on .role-tick{background:#08499a;border-color:#08499a}
+/* otp */
 .otp{display:flex;gap:9px;margin:4px 0 12px;direction:ltr}
-.otp input{flex:1;min-width:0;height:66px;border-radius:20px;border:1px solid var(--line);background:#fff;text-align:center;
+.otp input{flex:1;min-width:0;height:66px;border-radius:20px;border:1px solid #eef2f8;background:#fff;text-align:center;
  font-family:'Plex L';font-size:25px;font-weight:600;color:#0b1420;outline:none;box-shadow:0 20px 36px -34px rgba(8,73,154,.55);
  transition:border-color .2s,box-shadow .2s}
 .otp input:focus{border-color:#08499a;box-shadow:0 0 0 3px rgba(8,73,154,.12)}
