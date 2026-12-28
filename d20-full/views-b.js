@@ -93,22 +93,24 @@ V.lesson = function(args){
       const k = lessonKey(c.id, l.n);
       if(!S.qna) S.qna = {};
       if(!S.qna[k]) S.qna[k] = qaSeed(c, l);
-      html = '<div class="qa">' +
-        S.qna[k].map(it =>
+      const threads = S.qna[k].slice().reverse();
+      html =
+        '<div class="card qa-compose">' +
+          '<div class="note-head"><span class="note-ic">' + icon('question', 15) + '</span><b>اكتب سؤالك للمدرّس</b></div>' +
+          '<textarea class="input note-ta" id="qa-input" placeholder="اكتب سؤالك على الدرس…"></textarea>' +
+          '<button class="btn primary block sm" style="margin-top:11px" data-act="askTeacher" data-v="' + c.id + ':' + l.n + '">ابعت السؤال</button>' +
+        '</div>' +
+        (threads.length ? '<div class="qa">' + threads.map(it =>
           '<div class="qa-item">' +
-            '<div class="qa-q"><p>' + it.q + '</p><span class="qa-ts">' + it.ts + '</span></div>' +
+            '<div class="qa-q"><div class="qa-q-h"><span class="qa-me">' + icon('user', 11) + ' سؤالك</span>' +
+              '<span class="qa-ts">' + it.ts + '</span></div><p>' + it.q + '</p></div>' +
             (it.a
               ? '<div class="qa-a"><span class="qa-av">' + icon('user', 14) + '</span>' +
                   '<div class="qa-a-body"><div class="qa-a-h"><b>' + c.teacher + '</b>' + vbadge() +
                   '<span class="qa-ts">' + it.ats + '</span></div><p>' + it.a + '</p></div></div>'
-              : '<div class="qa-wait">' + icon('clock', 13) + ' في انتظار رد المدرّس</div>') +
-          '</div>').join('') +
-      '</div>' +
-      '<div class="card qa-compose">' +
-        '<div class="note-head"><span class="note-ic">' + icon('question', 15) + '</span><b>اسأل المدرّس</b></div>' +
-        '<textarea class="input note-ta" id="qa-input" placeholder="اكتب سؤالك على الدرس…"></textarea>' +
-        '<button class="btn primary block sm" style="margin-top:11px" data-act="askTeacher" data-v="' + c.id + ':' + l.n + '">ابعت السؤال</button>' +
-      '</div>';
+              : '<div class="qa-wait">' + icon('clock', 14) + '<span>في انتظار رد المدرّس</span></div>') +
+          '</div>').join('') + '</div>'
+          : '<div class="qa-empty tiny">لسه مفيش أسئلة على الدرس ده — ابعت أول سؤال.</div>');
     } else {
       html = '<div class="card press" style="padding:14px">' +
         '<p class="small muted" style="margin:0 0 12px">عندك مشكلة في الدرس أو في الصوت؟ فريق الدعم معاك من ٩ ص لـ ٩ م.</p>' +
