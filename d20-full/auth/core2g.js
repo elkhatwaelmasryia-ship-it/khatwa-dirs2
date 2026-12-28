@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','type','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','home','type','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   function go(r){ location.hash = '#/' + r; }
   window.addEventListener('hashchange', render);
@@ -70,39 +70,40 @@
   }
 
   VIEW.splash = function(){
-    return '<div class="splash">' + (V.motif||'') +
-      '<div class="sp-inner">' +
-        '<div class="sp-logo"><span class="halo"></span><span class="halo h2"></span><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
-        '<h1>الخطوة أكاديمي</h1>' +
-        '<p class="sp-tag">كل خطوة بتبني مستقبلك</p>' +
-        '<button class="btn primary sp-cta" data-go="type">يلا نبدأ</button>' +
+    return '<div class="splash ld ld7">' + (V.motif||'') +
+      '<div class="ld-logo"><span class="ld-ring"></span><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
+    '</div>';
+  };
+
+  VIEW.home = function(){
+    return '<div class="splash s7">' + (V.motif||'') +
+      '<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>' +
+      '<div class="gp">' +
+        '<div class="gp-top"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي<small>AL KHATWA ACADEMY</small></span></div>' +
+        '<h1 class="gp-h">كل خطوة<br>بتصنع <em>مستقبلك</em></h1>' +
+        '<div class="gp-line"></div>' +
+        '<button class="btn primary gp-cta" data-go="type">يلا نبدأ</button>' +
         '<p class="foot">عندك حساب؟ <button class="link" data-go="login">سجّل دخول</button></p>' +
-        '<p class="sp-note">' + svg(LINE.shield, 14) + '<span>بياناتك محفوظة ومشفّرة — مش بنشارك رقمك مع حد.</span></p>' +
+        '<p class="sp-note">' + svg(LINE.shield, 14) + '<span>بياناتك محفوظة ومشفّرة.</span></p>' +
       '</div>' +
-      '<div class="sp-foot">Al Khatwa Academy</div>' +
     '</div>';
   };
 
   VIEW.type = function(){
-    var C = [
-      ['student','طالب','اتذاكر واتعلم واتقدم خطوة بخطوة مع محاضرين بتفهم مستواك.', LINE.user],
-      ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور، الدرجات، والتقدم أول بأول.', LINE.parent],
-      ['teacher','مدرس','انشر كورساتي وابني جمهورك على أكبر منصة تعليمية في مصر.', LINE.teacher]
-    ];
+    var C = [['student','طالب','اتذاكر واتعلم واتقدم', LINE.user],
+             ['parent','ولي أمر','تابع مستوى ابنك بوضوح', LINE.parent],
+             ['teacher','مدرس','انشر كورساتك وابني جمهورك', LINE.teacher]];
     return shell(
-      backBtn('splash') + steps(0) +
-      '<h2 class="title">أهلاً بيك! اختار طريقك معانا</h2>' +
-      '<p class="sub">اسحب واختار نوع حسابك عشان نظبط تجربتك من أول لحظة.</p>' +
-      '<div class="rail-vp"><div class="roles rail" id="rail">' + C.map(function(c){
-        return '<button class="role' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
-          '<span class="role-glow"></span>' +
-          '<span class="role-tick">' + (S.type === c[0] ? svg(LINE.check, 13) : '') + '</span>' +
-          '<span class="role-av">' + svg(c[3], 26) + '</span>' +
-          '<span class="role-t"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
+      backBtn('home') + steps(0) +
+      '<h2 class="title">اختار طريقك</h2>' +
+      '<p class="sub">تلات طرق — دوس على اللي يشبهك.</p>' +
+      '<div class="cols">' + C.map(function(c){
+        var on = S.type === c[0];
+        return '<button class="col' + (on ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
+          '<span class="col-ic">' + svg(c[3], 22) + '</span>' +
+          '<span class="col-t">' + c[1] + '</span>' +
+          (on ? '<span class="col-d">' + c[2] + '</span>' : '') +
         '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="rail-dots">' + C.map(function(c){
-        return '<i class="' + (S.type === c[0] ? 'on' : '') + '"></i>';
       }).join('') + '</div>' +
       '<button class="btn primary" data-act="typeNext">كمّل</button>'
     );
@@ -289,6 +290,7 @@
     if(ROUTES.indexOf(r) < 0) r = 'splash';
     app.innerHTML = VIEW[r]();
     document.body.setAttribute('data-screen', r);
+    if(r === 'splash'){ timers.push(setTimeout(function(){ go('home'); }, 2000)); }
     decorate();
     positionRail();
     if(r === 'otp'){

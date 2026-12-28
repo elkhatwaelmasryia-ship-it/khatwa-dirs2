@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','type','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','home','type','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   function go(r){ location.hash = '#/' + r; }
   window.addEventListener('hashchange', render);
@@ -70,36 +70,48 @@
   }
 
   VIEW.splash = function(){
-    return '<div class="splash">' + (V.motif||'') +
-      '<div class="sp-inner">' +
-        '<div class="sp-logo"><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
-        '<h1>الخطوة أكاديمي</h1>' +
-        '<p class="sp-tag">كل خطوة بتبني مستقبلك</p>' +
+    return '<div class="splash ld ld1">' + (V.motif||'') +
+      '<div class="ld-logo"><span class="ld-ring"></span><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
+    '</div>';
+  };
+
+  VIEW.home = function(){
+    return '<div class="splash s1">' + (V.motif||'') +
+      '<div class="s1-top">' + brand() + '</div>' +
+      '<div class="s1-arc"></div>' +
+      '<div class="s1-arc2"></div>' +
+      '<div class="s1-body">' +
+        '<h1 class="s1-h">كل خطوة<br><em>بتصنع مستقبلك</em></h1>' +
+        '<p class="s1-p">منصة الخطوة أكاديمي — كورسات ومحاضرين وطريق واضح لحد ما توصل.</p>' +
+      '</div>' +
+      '<div class="s1-chips">' +
+        '<span class="chip">' + svg(LINE.teacher, 14) + 'محاضرين</span>' +
+        '<span class="chip">' + svg(LINE.shield, 14) + 'بيانات آمنة</span>' +
+      '</div>' +
+      '<div class="s1-foot">' +
         '<button class="btn primary sp-cta" data-go="type">يلا نبدأ</button>' +
         '<p class="foot">عندك حساب؟ <button class="link" data-go="login">سجّل دخول</button></p>' +
-        '<p class="sp-note">' + svg(LINE.shield, 14) + '<span>بياناتك محفوظة ومشفّرة — مش بنشارك رقمك مع حد.</span></p>' +
       '</div>' +
       '<div class="sp-foot">Al Khatwa Academy</div>' +
     '</div>';
   };
 
   VIEW.type = function(){
-    var C = [
-      ['student','طالب','اتذاكر واتعلم واتقدم', LINE.user],
-      ['parent','ولي أمر','تابع مستوى ابنك بوضوح', LINE.parent],
-      ['teacher','مدرس','انشر كورساتي وابني جمهورك', LINE.teacher]
-    ];
+    var C = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك', LINE.user],
+             ['parent','ولي أمر','تابع مستوى ابنك بوضوح أول بأول', LINE.parent],
+             ['teacher','مدرس','انشر كورساتك وابني جمهورك', LINE.teacher]];
+    var cur = C.filter(function(c){ return c[0] === S.type; })[0] || C[0];
     return shell(
-      backBtn('splash') + steps(0) +
-      '<h2 class="title">أهلاً بيك! اختار طريقك معانا</h2>' +
-      '<p class="sub">اختار نوع حسابك عشان نظبط تجربتك من أول لحظة.</p>' +
-      '<div class="roles">' + C.map(function(c){
-        return '<button class="role' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
-          '<span class="role-av">' + svg(c[3], 26) + '</span>' +
-          '<span class="role-t"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
-          '<span class="role-tick">' + (S.type === c[0] ? svg(LINE.check, 13) : '') + '</span>' +
+      backBtn('home') + steps(0) +
+      '<h2 class="title">مين انت؟</h2>' +
+      '<p class="sub">اختار طريقك وهنظبط تجربتك على مقاسك.</p>' +
+      '<div class="circs">' + C.map(function(c){
+        return '<button class="circ' + (S.type === c[0] ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
+          '<span class="c-ic">' + svg(c[3], 26) + '</span>' +
+          '<span class="c-t">' + c[1] + '</span>' +
         '</button>';
       }).join('') + '</div>' +
+      '<p class="c-desc">' + cur[2] + '.</p>' +
       '<button class="btn primary" data-act="typeNext">كمّل</button>'
     );
   };
