@@ -36,17 +36,19 @@
   var PS = { step:0, slots:['','',''], sel:'', closed:false, checked:false, R:6, fixed:false };
 
   var COMP = {
-    bat:  { n:'بطارية', svg:'<svg viewBox="0 0 24 16"><rect x="1" y="4" width="17" height="8" rx="2" fill="#e6edf7" stroke="#9fb3cd"/><rect x="19" y="6" width="3" height="4" rx="1" fill="#9fb3cd"/><path d="M6 6v4M11 5v6" stroke="#4a6b91" stroke-width="1.6" stroke-linecap="round"/></svg>' },
-    sw:   { n:'مفتاح', svg:'<svg viewBox="0 0 24 16"><circle cx="5" cy="11" r="2.2" fill="#e6edf7" stroke="#9fb3cd"/><circle cx="19" cy="11" r="2.2" fill="#e6edf7" stroke="#9fb3cd"/><path d="M5 11 L18 4" stroke="#4a6b91" stroke-width="2" stroke-linecap="round"/></svg>' },
-    bulb: { n:'لمبة', svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.4" fill="#fff6d8" stroke="#c9a23a" stroke-width="1.6"/><path d="M10 10h4M12 8v4" stroke="#c9a23a" stroke-width="1.4"/><path d="M9.5 17h5M10 20h4" stroke="#9fb3cd" stroke-width="1.8" stroke-linecap="round"/></svg>' }
+    bat:  { n:'بطارية', svg:'<svg width="24" height="16" viewBox="0 0 24 16"><rect x="1" y="4" width="17" height="8" rx="2" fill="#e6edf7" stroke="#9fb3cd"/><rect x="19" y="6" width="3" height="4" rx="1" fill="#9fb3cd"/><path d="M6 6v4M11 5v6" stroke="#4a6b91" stroke-width="1.6" stroke-linecap="round"/></svg>' },
+    sw:   { n:'مفتاح', svg:'<svg width="24" height="16" viewBox="0 0 24 16"><circle cx="5" cy="11" r="2.2" fill="#e6edf7" stroke="#9fb3cd"/><circle cx="19" cy="11" r="2.2" fill="#e6edf7" stroke="#9fb3cd"/><path d="M5 11 L18 4" stroke="#4a6b91" stroke-width="2" stroke-linecap="round"/></svg>' },
+    bulb: { n:'لمبة', svg:'<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6.4" fill="#fff6d8" stroke="#c9a23a" stroke-width="1.6"/><path d="M10 10h4M12 8v4" stroke="#c9a23a" stroke-width="1.4"/><path d="M9.5 17h5M10 20h4" stroke="#9fb3cd" stroke-width="1.8" stroke-linecap="round"/></svg>' }
   };
   var SLOT_OK = ['bat', 'sw', 'bulb'];
 
-  function physSVG(){
-    var lit = PS.checked && PS.slots.join(',') === SLOT_OK.join(',') && PS.closed;
+  function physSVG(live){
+    var lit = live || (PS.checked && PS.slots.join(',') === SLOT_OK.join(',') && PS.closed);
+    var I = 6 / PS.R;
+    var br = lit ? Math.max(.18, Math.min(1, I / 4)) : 0;   /* السطوع بيتناسب مع التيار */
     var s = '<svg class="k3-circ" viewBox="0 0 320 190" aria-hidden="true">';
-    s += '<rect x="34" y="52" width="252" height="104" rx="12" fill="none" stroke="' + (lit ? '#d9a521' : '#8fa6c0') + '" stroke-width="3"/>';
-    if(lit) s += '<circle cx="160" cy="152" r="34" fill="#f7d774" opacity=".28"/>';
+    s += '<rect x="34" y="52" width="252" height="104" rx="12" fill="none" stroke="' + (lit ? '#d9a521' : '#8fa6c0') + '" stroke-width="' + (lit ? (2 + br * 2.6).toFixed(1) : '3') + '" opacity="' + (lit ? (0.55 + br * 0.45).toFixed(2) : '1') + '"/>';
+    if(lit) s += '<circle cx="160" cy="152" r="' + (18 + br * 30).toFixed(0) + '" fill="#f7d774" opacity="' + (0.10 + br * 0.35).toFixed(2) + '"/>';
     var pos = [[62, 34], [190, 34], [128, 138]];
     pos.forEach(function(p, i){
       var k = PS.slots[i];
@@ -56,7 +58,7 @@
         (k ? '<g transform="translate(' + (p[0] + 22) + ',' + (p[1] + 9) + ') scale(1)">' + COMP[k].svg + '</g>' : '<text x="' + (p[0] + 34) + '" y="' + (p[1] + 22) + '" text-anchor="middle" font-size="12" fill="#93a7bd">مكان فاضي</text>') +
       '</g>';
     });
-    if(lit) s += '<text x="160" y="182" text-anchor="middle" font-size="10" fill="#a8821c">الدايرة مقفولة والتيار ماشي — اللمبة نوّرت</text>';
+    if(lit) s += '<text x="160" y="182" text-anchor="middle" font-size="10" fill="#a8821c">' + (I < 0.8 ? 'اللمبة باهتة — التيار ضعيف' : (I < 1.6 ? 'اللمبة نورها متوسط' : 'اللمبة نوّرت جامد — التيار قوي')) + '</text>';
     return s + '</svg>';
   }
 
@@ -84,6 +86,7 @@
     var I = 6 / PS.R;
     var target = Math.abs(PS.R - 3) < 0.001;
     var inner2 = hint('الجهد ٦ فولت. عايزين التيار يطلع ٢ أمبير. استخدم قانون أوم: التيار = الجهد ÷ المقاومة.') +
+      '<div class="k3-stage">' + physSVG(true) + '</div>' +
       '<div class="k3-ohm">' +
         '<div class="k3-ohm-row"><span>الجهد (ج)</span><b class="num">6</b><span>فولت</span></div>' +
         '<div class="k3-ohm-row"><span>المقاومة (م)</span>' +
@@ -172,6 +175,21 @@
     return s2;
   }
 
+  function phOf(u){
+    var v = u / 2;                       /* مل */
+    if(u >= END_U + 1) return 11.6 + Math.min(0.8, (u - END_U - 1) * 0.02);
+    if(u === END_U) return 7;
+    if(u === END_U - 1) return 4.6;
+    return 1.3 + Math.min(0.9, v * 0.02);
+  }
+  function phBar(u){
+    var ph = phOf(u);
+    var pct = Math.max(2, Math.min(98, ph / 14 * 100));
+    var col = ph < 5 ? '#d9694a' : (ph < 8 ? '#5aa06f' : '#3f7fbf');
+    return '<div class="k3-ph"><span>pH</span><b class="num" style="color:' + col + '">' + ph.toFixed(1) + '</b>' +
+      '<span class="k3-phbar"><i style="width:' + pct.toFixed(0) + '%;background:' + col + '"></i></span>' +
+      '<em>' + (ph < 5 ? 'حمضي' : (ph < 8 ? 'متعادل' : 'قاعدي')) + '</em></div>';
+  }
   function chemView(){
     /* ١ — تجهيز */
     if(CH.step === 0){
@@ -190,7 +208,7 @@
       var ml = CH.u / 2;
       var inner2 = hint('أضف القاعدة نص مل كل مرة، واقف أول ما اللون الوردي الباهت يثبت — ده نقطة النهاية.') +
         '<div class="k3-stage">' + flaskSVG() + '</div>' +
-        '<div class="k3-read"><span>الحجم المضاف من القاعدة</span><b class="num">' + n2(ml) + '</b><span>مل</span></div>';
+        '<div class="k3-read"><span>الحجم المضاف من القاعدة</span><b class="num">' + n2(ml) + '</b><span>مل</span></div>' + phBar(CH.u);
       var foot2;
       if(!CH.stopped){
         foot2 = '<div class="k3-two"><button class="btn" data-k3="c-drop">أضف ٠٫٥ مل</button>' +
