@@ -23,12 +23,19 @@ body{background:radial-gradient(120% 70% at 50% -10%,#eef5ff 0%,#fbfcff 55%,#fff
 .primary:active{transform:scale(.985)}
 .opt-ic{background:#f2f7fd;color:#08499a}
 .sp-inner h1{font-size:30px;letter-spacing:-1.2px}
+.otp{display:flex;gap:9px;margin:4px 0 12px;direction:ltr}
+.otp input{flex:1;min-width:0;height:66px;border-radius:20px;border:1px solid var(--line);background:#fff;text-align:center;
+ font-family:'Plex L';font-size:25px;font-weight:600;color:#0b1420;outline:none;box-shadow:0 20px 36px -34px rgba(8,73,154,.55);
+ transition:border-color .2s,box-shadow .2s}
+.otp input:focus{border-color:#08499a;box-shadow:0 0 0 3px rgba(8,73,154,.12)}
+.cd{font-family:'Plex L';font-size:11px;color:#93a3b8;margin-inline-start:4px}
+.row-end .link{font-size:12px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="sheet-wrap" class="sheet-wrap" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet" id="sheet"></div></div>
 <script>window.V={"id": "m1", "logo": "../../assets/opt/logo-mark.png", "icons": "line", "stroke": 1.5, "typeLayout": "rows", "stageLayout": "grid", "stepStyle": "bar", "motif": "<div class='motif'></div>"};</script>
-<script src="../core2.js"></script>
+<script src="../core2m.js"></script>
 </body>
 </html>
