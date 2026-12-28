@@ -425,6 +425,18 @@ function wireCourseTabs(){
   panes.addEventListener('pointercancel', end);
 }
 
+function renderKeep(){
+  const sy = window.scrollY;
+  render();
+  requestAnimationFrame(function(){ window.scrollTo(0, sy); });
+}
+function cartSubtotal(items){
+  return (items || []).reduce(function(sum, x){
+    const it = DB.store.filter(y => y.id === x.id)[0];
+    return sum + (it ? it.price * (x.qty || 1) : 0);
+  }, 0);
+}
+function cartShip(sub){ return sub >= 750 ? 0 : 35; }
 function render(){
   const { name, args } = parseRoute();
   const route = ROUTES.indexOf(name) >= 0 ? name : 'home';
@@ -540,7 +552,7 @@ function paySheet(opts, keepPromo){
 function flyToCart(cardEl, kind){
   const target = document.querySelector('.home-head .icon-btn[data-act="openCart"]') ||
                  document.querySelector('[data-act="openCart"]');
-  if(!cardEl || !target || !cardEl.animate){ render(); return; }
+  if(!cardEl || !target || !cardEl.animate){ renderKeep(); return; }
   const from = cardEl.getBoundingClientRect();
   const to = target.getBoundingClientRect();
   const ghost = document.createElement('div');
@@ -565,7 +577,7 @@ function flyToCart(cardEl, kind){
     ghost.remove();
     cardEl.classList.remove('scard-out');
     target.classList.remove('bump');
-    render();
+    renderKeep();
   }, 640);
 }
 
@@ -1058,6 +1070,14 @@ const ACT = {
       toast('اتضاف «' + it.title + '» للعربة' + (size ? ' — مقاس ' + size : ''));
     }
   },
+  cartQty(v){
+    const parts = String(v || '').split('|');
+    const idx = Number(parts[0]), d = Number(parts[1]);
+    const it = (S.cartItems || [])[idx];
+    if(!it) return;
+    it.qty = Math.max(1, Math.min(9, (it.qty || 1) + d));
+    save(); renderKeep();
+  },
   dropItem(v){
     const parts = String(v || '').split('|');
     const kind = parts[0], idx = Number(parts[1]);
@@ -1068,15 +1088,13 @@ const ACT = {
   checkoutCart(){
     const items = S.cartItems || [];
     if(!items.length) return;
-    const total = items.reduce(function(sum, x){
-      const it = DB.store.filter(y => y.id === x.id)[0];
-      return sum + (it ? it.price * (x.qty || 1) : 0);
-    }, 0);
+    const sub = cartSubtotal(items), ship = cartShip(sub), total = sub + ship;
     paySheet({
       title: 'إتمام الشراء', sub: items.length + ' منتج من المتجر', id: 'cart', amount: total,
-      confirmAct: 'confirmCart', detailKind: '', 
+      confirmAct: 'confirmCart', detailKind: '',
       rows: '<div class="kv"><span>عدد المنتجات</span><b>' + items.length + '</b></div>' +
-            '<div class="kv"><span>الشحن</span><b>مجاني</b></div>' +
+            '<div class="kv"><span>قيمة المنتجات</span><b>' + money(sub) + '</b></div>' +
+            '<div class="kv"><span>الشحن</span><b>' + (ship ? money(ship) : 'مجاني') + '</b></div>' +
             '<div class="kv"><span>الإجمالي</span><b>' + money(total) + '</b></div>'
     });
   },
@@ -1171,7 +1189,11 @@ document.addEventListener('click', function(e){
   if(!t) return;
   if(t.hasAttribute('data-close-sheet')){ closeSheet(); return; }
   if(t.hasAttribute('data-back')){ history.length > 1 ? history.back() : go('home'); return; }
-  if(t.hasAttribute('data-go')){ go(t.getAttribute('data-go')); return; }
+  if(t.hasAttribute('data-go')){
+    const sh = document.getElementById('sheet');
+    if(sh && sh.className.indexOf('open') >= 0) closeSheet();
+    go(t.getAttribute('data-go')); return;
+  }
   const act = t.getAttribute('data-act');
   const fn = ACT[act];
   if(fn){
