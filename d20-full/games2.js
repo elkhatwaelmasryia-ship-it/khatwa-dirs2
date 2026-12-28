@@ -149,7 +149,7 @@
         return shell(SMAP, inner, foot, [0, 3]);
       }
       inner = '<div class="k2-read"><span>طول المسافة على الخريطة</span><b><span class="num">3.0</span> سم</b>' +
-        '<em>المقياس 1 : 25,000</em></div>' + inner +
+        '<em>المقياس ١ إلى ٢٥٠٠٠</em></div>' + inner +
         '<div class="k2-q">المسافة الحقيقية بين «أ» و«ب» كام؟</div>' +
         '<div class="kg-steps">' + [
           ['750 متر', true, '3 سم × 25,000 = 75,000 سم = 750 متر.'],

@@ -122,69 +122,127 @@
   /* ============================================================
      ٢) معايرة حمض وقاعدة — كيمياء
      ============================================================ */
-  var CHE = { id:'chem', track:'sec', n:'معايرة حمض وقاعدة', s:'نقطة النهاية · تركيز',
-    goal:'تضيف القاعدة على الحمض نقطة بنقطة لحد نقطة النهاية (أول تغيّر لون ثابت مع الدليل)، وتقرأ الحجم من السحّاحة، وتحسب تركيز الحمض من c₁V₁ = c₂V₂.',
-    ch:'كيمياء · المعايرة', mins:'٤ دقايق', lvl:'متوسط', art:'flask' };
-  var CH = { step:0, u:0, stopped:false, pick:'', checked:false };
+  var CHE = { id:'chem', track:'sec', n:'معايرة حمض وقاعدة', s:'تجهيز · نقطة النهاية · تركيز',
+    goal:'تجهّز أدوات المعايرة، تضيف القاعدة نقطة بنقطة لحد نقطة النهاية، تقرأ الحجم من أسفل تقوّس السحّاحة، وتحسب تركيز الحمض من c₁V₁ = c₂V₂.',
+    ch:'كيمياء · المعايرة', mins:'٥ دقايق', lvl:'متوسط', art:'flask' };
+  var CH = { step:0, setup:0, u:0, stopped:false, read:'', calc:'' };
   var END_U = 40;   /* 40 × 0.5 مل = 20 مل */
+  var SETUP = [
+    { t:'اسحب ٢٥ مل من الحمض بالبِبيت وحطهم في الفلاسكة', d:'البِبيت المِعياري بيدّي حجم ثابت ومضبوط — وده اللي بيخلّي الحساب في الآخر صح.' },
+    { t:'أضف ٢–٣ نقط من دليل الفينولفثالين', d:'الدليل عديم اللون في الوسط الحمضي، وبيبقى وردي في القاعدي — فبيقولك إمتى التفاعل خلص.' },
+    { t:'املأ السحّاحة بقاعدة تركيزها ٠٫١ مولر وصقّها', d:'السحّاحة بتتقرأ من أعلى لتحت (الصفر فوق)، والحجم اللي بتاخده = القراءة النهائية − الابتدائية.' }
+  ];
 
   function flaskSVG(){
     var ml = CH.u / 2;
-    var col = CH.u === 0 ? 'rgba(180,205,230,.35)' : (CH.u < END_U ? 'rgba(190,215,240,.45)' : (CH.u === END_U ? 'rgba(232,120,160,.55)' : 'rgba(200,40,110,.72)'));
+    var col = CH.u === 0 ? 'rgba(180,205,230,.35)'
+      : (CH.u < END_U - 1 ? 'rgba(190,215,240,.45)'
+      : (CH.u === END_U - 1 ? 'rgba(232,120,160,.28)'
+      : (CH.u === END_U ? 'rgba(232,120,160,.55)' : 'rgba(200,40,110,.72)')));
+    var flash = CH.u === END_U - 1 ? ' k3-flash' : '';
     var fill = Math.min(1, 0.18 + ml / 60);
-    var y = 118 - 54 * fill;
     return '<svg class="k3-flask" viewBox="0 0 240 200" aria-hidden="true">' +
       '<rect x="104" y="10" width="18" height="70" rx="4" fill="rgba(255,255,255,.6)" stroke="#9fb3cd"/>' +
       '<rect x="106" y="' + (12 + (CH.u / 60) * 60) + '" width="14" height="' + Math.max(2, 68 - (CH.u / 60) * 60) + '" rx="3" fill="#8fb6d8"/>' +
       '<path d="M113 80 v16" stroke="#8fb6d8" stroke-width="2"/>' +
-      '<path d="M90 106 h46 l20 50 a9 9 0 0 1 -8 12 h-70 a9 9 0 0 1 -8 -12 z" fill="' + col + '" stroke="#9fb3cd" stroke-width="1.6"/>' +
+      '<circle class="k3-drop' + (CH.u % 2 ? '' : ' alt') + '" cx="113" cy="98" r="3" fill="#8fb6d8"/>' +
+      '<path d="M90 106 h46 l20 50 a9 9 0 0 1 -8 12 h-70 a9 9 0 0 1 -8 -12 z" fill="' + col + '" stroke="#9fb3cd" stroke-width="1.6" class="' + flash + '"/>' +
       '<text x="196" y="26" font-size="9" fill="#8b9db2">سحّاحة</text>' +
       '<text x="120" y="182" text-anchor="middle" font-size="9" fill="#8b9db2">25 مل حمض + دليل</text>' +
     '</svg>';
   }
 
+  function buretteSVG(){
+    var s2 = '<svg class="k3-flask" viewBox="0 0 240 200" aria-hidden="true">';
+    s2 += '<rect x="104" y="14" width="22" height="150" rx="5" fill="rgba(255,255,255,.65)" stroke="#9fb3cd" stroke-width="1.6"/>';
+    /* سائل من فوق لحد 20 */
+    s2 += '<rect x="107" y="17" width="16" height="66" rx="3" fill="#8fb6d8"/>';
+    /* التقوّس */
+    s2 += '<path d="M107 83 q8 7 16 0" fill="#6fa3cc" stroke="#4f86b3" stroke-width="1.2"/>';
+    /* تدريجات */
+    for(var i=0;i<=8;i++){
+      var y = 17 + i * 16.5;
+      var lab = 18 + i;
+      s2 += '<path d="M126 ' + y + ' h' + (i % 2 === 0 ? 12 : 7) + '" stroke="#9fb3cd" stroke-width="1"/>';
+      if(i % 2 === 0) s2 += '<text x="142" y="' + (y + 3) + '" font-size="8" fill="#8b9db2">' + lab + '</text>';
+    }
+    s2 += '<path d="M113 164 v14" stroke="#8fb6d8" stroke-width="2"/>';
+    s2 += '<text x="60" y="196" font-size="8.5" fill="#8b9db2">اقرأ من أسفل التقوّس</text>';
+    s2 += '</svg>';
+    return s2;
+  }
+
   function chemView(){
+    /* ١ — تجهيز */
     if(CH.step === 0){
+      var inner = hint('قبل أي معايرة لازم تجهّز الأدوات بالترتيب. المس الخطوة اللي بعدها.') +
+        '<div class="kg-steps">' + SETUP.map(function(x, i){
+          var done = CH.setup > i, now = CH.setup === i;
+          return '<button class="kg-step' + (done ? ' ok' : (now ? ' sel' : '')) + '" data-k3="c-setup" data-v="' + i + '">' +
+            '<span class="kg-n">' + (done ? '✓' : ar(i + 1)) + '</span><span><b>' + x.t + '</b><br><span class="k3-sub">' + x.d + '</span></span></button>';
+        }).join('') + '</div>';
+      var foot = CH.setup >= SETUP.length ? '<button class="btn primary" data-k3="c-next">ابدأ المعايرة</button>'
+        : '<button class="btn primary disabled" disabled>كمّل التجهيز الأول</button>';
+      return shell(CHE, inner, '<div class="kg-foot">' + foot + '</div>', [0, 4]);
+    }
+    /* ٢ — إضافة القاعدة */
+    if(CH.step === 1){
       var ml = CH.u / 2;
-      var inner = hint('الدليل في الفلاسكة. أضف القاعدة نص مل كل مرة، واقف أول ما اللون الوردي الباهت يثبت — ده نقطة النهاية.') +
+      var inner2 = hint('أضف القاعدة نص مل كل مرة، واقف أول ما اللون الوردي الباهت يثبت — ده نقطة النهاية.') +
         '<div class="k3-stage">' + flaskSVG() + '</div>' +
         '<div class="k3-read"><span>الحجم المضاف من القاعدة</span><b class="num">' + n2(ml) + '</b><span>مل</span></div>';
-      var foot;
+      var foot2;
       if(!CH.stopped){
-        foot = '<div class="k3-two"><button class="btn" data-k3="c-drop">أضف ٠٫٥ مل</button>' +
+        foot2 = '<div class="k3-two"><button class="btn" data-k3="c-drop">أضف ٠٫٥ مل</button>' +
           '<button class="btn primary" data-k3="c-stop">قف — نقطة النهاية</button></div>';
       } else {
-        foot = '<button class="btn primary" data-k3="c-next">التالي: احسب التركيز</button>';
+        foot2 = '<button class="btn primary" data-k3="c-next">التالي: اقرأ السحّاحة</button>';
       }
-      return shell(CHE, inner, '<div class="kg-foot">' + foot + '</div>', [0, 2]);
+      return shell(CHE, inner2, '<div class="kg-foot">' + foot2 + '</div>', [1, 4]);
     }
+    /* ٣ — قراءة السحّاحة */
+    if(CH.step === 2){
+      var inner3 = hint('بص على السحّاحة: السائل واقف عند ٢٠ مل. اقرأ من أسفل التقوّس — إيه القراءة الصح؟') +
+        '<div class="k3-stage">' + buretteSVG() + '</div>' +
+        '<div class="kg-steps">' + [['20.00', true], ['20.50', false], ['19.50', false], ['2.00', false]].map(function(o, i){
+          return '<button class="kg-step' + (CH.read === String(i) ? ' sel' : '') + '" data-k3="c-read" data-v="' + i + '">' +
+            '<span class="kg-n">' + ar(i + 1) + '</span><span>القراءة <b class="num" dir="ltr">' + o[0] + '</b> مل</span></button>';
+        }).join('') + '</div>';
+      var foot3 = CH.read === '' ? '<button class="btn primary disabled" disabled>اختار القراءة</button>'
+        : '<button class="btn primary" data-k3="c-next">التالي: احسب التركيز</button>';
+      return shell(CHE, inner3, '<div class="kg-foot">' + foot3 + '</div>', [2, 4]);
+    }
+    /* ٤ — الحساب */
     var opts = [['0.08', true], ['0.125', false], ['0.05', false]];
-    var inner2 = hint('القاعدة تركيزها ٠٫١ مولر، وحجمها عند نقطة النهاية ٢٠ مل. الحمض حجمه ٢٥ مل. احسب تركيز الحمض.') +
+    var inner4 = hint('القاعدة تركيزها ٠٫١ مولر وحجمها ٢٠ مل، والحمض حجمه ٢٥ مل. احسب تركيز الحمض.') +
       '<div class="k3-eq">c₁ × V₁ = c₂ × V₂</div>' +
       '<div class="kg-steps">' + opts.map(function(o, i){
-        return '<button class="kg-step' + (CH.pick === String(i) ? ' sel' : '') + '" data-k3="c-opt" data-v="' + i + '">' +
+        return '<button class="kg-step' + (CH.calc === String(i) ? ' sel' : '') + '" data-k3="c-calc" data-v="' + i + '">' +
           '<span class="kg-n">' + ar(i + 1) + '</span><span>تركيز الحمض = <b class="num">' + o[0] + '</b> مولر</span></button>';
       }).join('') + '</div>';
-    var foot2 = CH.pick === '' ? '<button class="btn primary disabled" disabled>اختار إجابة</button>'
+    var foot4 = CH.calc === '' ? '<button class="btn primary disabled" disabled>اختار إجابة</button>'
       : '<button class="btn primary" data-k3="c-fin">شوف النتيجة</button>';
-    return shell(CHE, inner2, '<div class="kg-foot">' + foot2 + '</div>', [1, 2]);
+    return shell(CHE, inner4, '<div class="kg-foot">' + foot4 + '</div>', [3, 4]);
   }
 
   function chemStart(){
     A.startGame();
-    CH = { step:0, u:0, stopped:false, pick:'', checked:false };
+    CH = { step:0, setup:0, u:0, stopped:false, read:'', calc:'' };
     paint(chemView());
   }
   function chemFinish(){
     var d = Math.abs(CH.u - END_U);
-    var ptScore = d === 0 ? 50 : (d <= 1 ? 35 : (d <= 3 ? 20 : 5));
-    var right = CH.pick === '0';
-    var score = ptScore + (right ? 50 : 0);
+    var ptScore = d === 0 ? 40 : (d <= 1 ? 26 : (d <= 3 ? 14 : 4));
+    var readOk = CH.read === '0';
+    var calcOk = CH.calc === '0';
+    var score = ptScore + (readOk ? 15 : 0) + (calcOk ? 45 : 0);
     var ptTxt = d === 0 ? 'وقفت عند ٢٠ مل بالظبط — أول تغيّر لون باهت ثابت هو نقطة النهاية، وأي زيادة بعد كده تجاوز بيغلط الحساب.'
       : (CH.u < END_U ? 'وقفت قبل نقطة النهاية عند ' + n2(CH.u / 2) + ' مل — اللون لسه ما اتغيّرش، فالتفاعل ما كملش.'
         : 'كمّلت بعد نقطة النهاية لحد ' + n2(CH.u / 2) + ' مل — الزيادة دي بتخلّي الحجم المقروء أكبر من الحقيقي.');
-    var rows = rev(d === 0, 'نقطة النهاية', ptTxt) +
-      rev(right, 'حساب التركيز', eq('c₁V₁ = c₂V₂') + ' ⟶ ' + eq('0.1 × 20 = c × 25') + ' ⟶ ' + eq('c = 0.08 M') + ' — عدد مولات القاعدة عند نقطة النهاية بيساوي عدد مولات الحمض (تفاعل ١ إلى ١).');
+    var rows = rev(true, 'تجهيز الأدوات', 'البِبيت بياخد ٢٥ مل بالظبط، والدليل بيتحدد لونه بالفينولفثالين، والسحّاحة بتتملي بقاعدة معلومة التركيز — كده المجهول واحد بس.') +
+      rev(d === 0, 'نقطة النهاية', ptTxt) +
+      rev(readOk, 'قراءة السحّاحة', 'القراءة من أسفل التقوّس = 20.00 مل. الحجم المستهلك = القراءة النهائية − الابتدائية، ولازم تقرأ بعينك مش من الرقم اللي على الشاشة.') +
+      rev(calcOk, 'حساب التركيز', eq('c₁V₁ = c₂V₂') + ' ⟶ ' + eq('0.1 × 20 = c × 25') + ' ⟶ ' + eq('c = 0.08 M') + ' — عدد مولات القاعدة عند نقطة النهاية بيساوي عدد مولات الحمض (تفاعل ١ إلى ١).');
     paint(finish('chem', score, rows));
     A.refreshRing();
   }
@@ -360,18 +418,19 @@
     var R = ROUNDS[GS.step];
     var outs = ROWS.map(function(r){ return GS.gate ? gateOut(GS.gate, r[0], r[1]) : null; });
     var match = GS.gate && outs.every(function(o, i){ return o === R.out[i]; });
-    var inner = hint('بص على جدول الصدق ده، واختار البوابة اللي مخرجاتها تطابقه في الأربع حالات.') +
-      '<div class="k3-tt"><div class="k3-tt-h"><span>A</span><span>B</span><span>Y</span></div>' +
+    var inner = hint('دي مخرجات مطلوبة من الدايرة (عمود «المطلوب»). اختار البوابة اللي مخرجها يطابقها في الأربع حالات.') +
+      '<div class="k3-tt"><div class="k3-tt-h"><span>A</span><span>B</span><span>المطلوب</span><span>مخرج البوابة</span></div>' +
       ROWS.map(function(r, i){
         var o = outs[i];
         var cls = o === null ? '' : (o === R.out[i] ? ' g' : ' b');
         return '<div class="k3-tt-r"><span class="num">' + r[0] + '</span><span class="num">' + r[1] + '</span>' +
+          '<span class="num k3-req">' + R.out[i] + '</span>' +
           '<span class="num k3-y' + cls + '">' + (o === null ? '?' : o) + '</span></div>';
       }).join('') + '</div>' +
       '<div class="k3-gates">' + ['and', 'or', 'not', 'nand'].map(function(g){
         return '<button class="k3-gate' + (GS.gate === g ? ' on' : '') + '" data-k3="g-gate" data-v="' + g + '">' + g.toUpperCase() + '</button>';
       }).join('') + '</div>' +
-      '<div class="k3-note2">' + (GS.gate ? (match ? '✓ كل المخرجات طابقت الجدول' : 'لسه مخرج أو أكتر مش مطابق') : 'اختار بوابة عشان تشوف مخرجاتها') + '</div>';
+      '<div class="k3-note2">' + (GS.gate ? (match ? '✓ كل المخرجات طابقت المطلوب' : 'لسه مخرج أو أكتر مش مطابق') : 'اختار بوابة عشان تشوف مخرجها') + '</div>';
     var foot = match ? '<button class="btn primary" data-k3="g-ok">' + (GS.step === 0 ? 'كمّل للدور التاني' : 'شوف النتيجة') + '</button>'
       : '<button class="btn primary disabled" disabled>لسه مفيش تطابق</button>';
     return shell(GAT, inner, '<div class="kg-foot">' + foot + '</div>', [GS.step, 2]);
@@ -416,10 +475,12 @@
     }
     /* كيمياء */
     if(g === 'c'){
+      if(a === 'setup'){ if(+v === CH.setup && CH.setup < SETUP.length) CH.setup++; paint(chemView()); return; }
       if(a === 'drop'){ if(CH.u < 60) CH.u++; paint(chemView()); return; }
       if(a === 'stop'){ CH.stopped = true; paint(chemView()); return; }
-      if(a === 'next'){ CH.step = 1; paint(chemView()); return; }
-      if(a === 'opt'){ CH.pick = v; paint(chemView()); return; }
+      if(a === 'next'){ if(CH.step < 3){ CH.step++; paint(chemView()); } return; }
+      if(a === 'read'){ CH.read = v; paint(chemView()); return; }
+      if(a === 'calc'){ CH.calc = v; paint(chemView()); return; }
       if(a === 'fin'){ chemFinish(); return; }
     }
     /* أحياء */
