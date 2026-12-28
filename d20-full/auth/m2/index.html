@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef4fd">
+<title>الخطوة أكاديمي — M2 زجاج</title>
+<link rel="stylesheet" href="../base2.css">
+<style>
+:root{--accent:#08499a;--ink:#0b1c33;--muted:#7d90a8;--line:rgba(255,255,255,.7);--bg:#eef4fd;--card:rgba(255,255,255,.62);
+ --title-ink:#0a2540;--lbl:#6f86a1;--r-card:28px;--r-inp:22px;--r-cta:22px;--r-btn:18px;--r-soc:22px;--r-ic:18px;--r-box:8px;
+ --title:31px;--cta-h:58px;--inp-h:58px;--cta-bg:linear-gradient(180deg,#1461c4,#08499a);--cta-ink:#fff;
+ --cta-sh:0 20px 40px -22px rgba(8,73,154,.6),inset 0 1px 0 rgba(255,255,255,.35);
+ --sh-sm:0 18px 40px -30px rgba(10,37,64,.5);--bd:1px solid rgba(255,255,255,.75);
+ --bar-fg:#08499a;--step-h:4px;--logo:112px;--r-sheet:30px;--r-toast:18px;--inp-bg:rgba(255,255,255,.66);--ph:#a8b9cc;
+ --splash-bg:linear-gradient(165deg,#dfeaff 0%,#eef4fd 45%,#f7fbff 100%)}
+body{background:
+ radial-gradient(60% 42% at 18% 6%,#dbe9ff 0%,transparent 62%),
+ radial-gradient(55% 40% at 88% 18%,#e7e2ff 0%,transparent 60%),
+ radial-gradient(70% 45% at 50% 96%,#dff0ff 0%,transparent 62%),#f4f8ff;background-attachment:fixed}
+.motif{position:absolute;inset:0}
+.motif b{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);filter:blur(0.5px);box-shadow:0 20px 50px -24px rgba(10,37,64,.35)}
+.motif b:nth-child(1){width:190px;height:190px;top:10%;right:-40px}
+.motif b:nth-child(2){width:130px;height:130px;bottom:16%;left:-30px;background:rgba(255,255,255,.35)}
+.sp-inner{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);border-radius:36px;padding:36px 40px;backdrop-filter:blur(24px);box-shadow:0 40px 80px -50px rgba(10,37,64,.6),inset 0 1px 0 #fff}
+.screen{backdrop-filter:blur(0px)}
+.brand{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:7px 12px 7px 10px;backdrop-filter:blur(18px);box-shadow:0 12px 30px -24px rgba(10,37,64,.6)}
+.social,.inp,.stg,.opt{backdrop-filter:blur(20px)}
+.opts.cards .opt:first-child{background:linear-gradient(165deg,#1461c4,#08499a);border-color:transparent}
+.opts.cards .opt:first-child .opt-t b{color:#fff}
+.opts.cards .opt:first-child .opt-t small{color:rgba(226,238,255,.85)}
+.opts.cards .opt:first-child .opt-ic{background:rgba(255,255,255,.2);color:#fff}
+.opt{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s}
+.opt:active{transform:scale(.985)}
+.primary{transition:transform .24s cubic-bezier(.2,.8,.2,1)}
+.primary:active{transform:scale(.985)}
+.title{letter-spacing:-1.2px}
+.sp-inner h1{font-size:29px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-wrap" class="sheet-wrap" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet" id="sheet"></div></div>
+<script>window.V={"id": "m2", "logo": "../../assets/opt/logo-mark.png", "icons": "line", "stroke": 1.5, "typeLayout": "cards", "stageLayout": "grid", "stepStyle": "rail", "motif": "<div class='motif'><b></b><b></b></div>"};</script>
+<script src="../core2.js"></script>
+</body>
+</html>
