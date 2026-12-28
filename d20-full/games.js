@@ -10,7 +10,7 @@
   /* ---------- ستايل الوحدة ---------- */
   if(!document.getElementById('kg-css')){
     var lk = document.createElement('link');
-    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=9';
+    lk.id = 'kg-css'; lk.rel = 'stylesheet'; lk.href = 'games.css?v=10';
     document.head.appendChild(lk);
   }
 
@@ -162,6 +162,17 @@
       '<circle cx="252" cy="34" r="5" fill="rgba(126,240,189,.95)"/>' +
       '<circle cx="272" cy="76" r="5" fill="rgba(255,255,255,.75)"/>' +
       '<path d="M246,34 L268,76" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="4 4"/></svg>';
+    if(kind === 'pend') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path d="M40 22 h240" stroke="rgba(255,255,255,.45)" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M160 22 v46" stroke="rgba(255,255,255,.55)" stroke-width="1.8"/>' +
+      '<circle cx="160" cy="76" r="15" fill="rgba(126,240,189,.85)"/>' +
+      '<path d="M160 22 v-8" stroke="rgba(255,255,255,.3)" stroke-width="1.4"/>' +
+      '<path d="M112 22 v46" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>' +
+      '<circle cx="112" cy="76" r="10" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+      '<path d="M208 22 v34" stroke="rgba(255,255,255,.16)" stroke-width="1.4"/>' +
+      '<circle cx="208" cy="64" r="8" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+      '<path d="M92 96 q68 -22 136 0" fill="none" stroke="rgba(140,205,240,.5)" stroke-width="2" stroke-dasharray="4 5"/>' +
+      '<text x="160" y="14" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.55)">3D</text></svg>';
     if(kind === 'bulb') return '<svg viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">' +
       '<rect x="34" y="20" width="252" height="66" rx="12" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2.6"/>' +
       '<circle cx="160" cy="53" r="19" fill="rgba(255,214,110,.22)" stroke="rgba(255,214,110,.9)" stroke-width="2.4"/>' +
