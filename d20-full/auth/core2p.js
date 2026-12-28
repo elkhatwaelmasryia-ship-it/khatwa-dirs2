@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','home','type','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   function go(r){ location.hash = '#/' + r; }
   window.addEventListener('hashchange', render);
@@ -71,13 +71,13 @@
 
   VIEW.splash = function(){
     return '<div class="splash ld ld8">' +
-      '<div class="ld-logo"><span class="ld-ring"></span><img src="' + LOGO + '" alt="الخطوة أكاديمي"></div>' +
+      '<div class="ld-logo"><span class="ld-ring"></span><img class="lock" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي"></div>' +
     '</div>';
   };
 
   VIEW.home = function(){
     return '<div class="splash s8">' +
-      '<img class="wm" src="' + LOGO + '" alt="">' +
+      '<img class="wm" src="../../assets/opt/logo.png" alt="">' +
       '<span class="s8-sweep"></span>' +
       '<div class="s8-top"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div>' +
       '<div class="s8-body">' +
@@ -112,6 +112,75 @@
         '<span class="typo-hint">اسحب لتغيير النوع</span>' +
       '</div>' +
       '<button class="btn primary sld-cta" data-act="typeNext">كمّل</button>' +
+    '</div>';
+  };
+
+
+  var TYPES = [['student','طالب','اتذاكر واتعلم واتقدم مع محاضرين فاهمين مستواك خطوة بخطوة.', LINE.user],
+               ['parent','ولي أمر','تابع مستوى ابنك بوضوح: الحضور والدرجات والتقارير أول بأول.', LINE.parent],
+               ['teacher','مدرس','انشر كورساتك، حدّد مواعيدك، وابني جمهورك على المنصة.', LINE.teacher]];
+  function tIdx(){ var i = 0; TYPES.forEach(function(c, k){ if(c[0] === S.type) i = k; }); return i; }
+  function tbar8(){
+    return '<div class="tbar">' + backBtn('home') +
+      '<div class="typo-brand"><img src="' + LOGO + '" alt=""><span>الخطوة أكاديمي</span></div></div>';
+  }
+  var BUST = '<circle cx="40" cy="26" r="16"/><path d="M40 44c-20 0-32 16-32 44v42h64v-42c0-28-12-44-32-44z"/>';
+  var SIL = {
+    student: BUST + '<rect x="55" y="62" width="19" height="30" rx="9"/>' +
+             '<path d="M53 52c3 8 3 16 3 24" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>',
+    parent: '<g transform="translate(20,0) scale(.82)">' + BUST + '</g>' +
+            '<g transform="translate(-2,52) scale(.56)">' + BUST + '</g>',
+    teacher: BUST + '<rect x="0" y="48" width="30" height="40" rx="5"/>' +
+             '<path d="M30 64l12 5" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/>'
+  };
+  VIEW.type1 = function(){
+    var i = tIdx(), cur = TYPES[i];
+    return shell(
+      tbar8() +
+      '<h2 class="tv1-h">مين انت؟</h2>' +
+      '<p class="tv1-s">اختار وهنظبط تجربتك على مقاسك.</p>' +
+      '<div class="seg">' + TYPES.map(function(c){
+        return '<button class="' + (c[0] === S.type ? 'on' : '') + '" data-act="type" data-v="' + c[0] + '">' + c[1] + '</button>';
+      }).join('') + '</div>' +
+      '<div class="prev">' +
+        '<span class="prev-ic">' + svg(cur[3], 52) + '</span>' +
+        '<b class="prev-t">' + cur[1] + '</b>' +
+        '<p class="prev-d">' + cur[2] + '</p>' +
+      '</div>' +
+      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+    );
+  };
+  VIEW.type2 = function(){
+    var i = tIdx(), cur = TYPES[i];
+    return shell(
+      tbar8() +
+      '<h2 class="tv1-h">مين انت؟</h2>' +
+      '<p class="tv1-s">دوس على اللي يشبهك.</p>' +
+      '<div class="scene">' +
+      '<div class="figs">' + TYPES.map(function(c){
+        return '<button class="fig' + (c[0] === S.type ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '">' +
+          '<svg width="74" height="118" viewBox="0 0 80 132" fill="currentColor" aria-hidden="true">' + SIL[c[0]] + '</svg>' +
+          '<b>' + c[1] + '</b></button>';
+      }).join('') + '</div>' +
+      '<p class="fig-d">' + cur[2] + '</p>' +
+      '</div>' +
+      '<button class="btn primary" data-act="typeNext">كمّل</button>'
+    );
+  };
+  VIEW.type3 = function(){
+    return '<div class="screen tv3">' +
+      '<div class="tv3-bg">' + VIEW.home() + '</div>' +
+      '<span class="tv3-scrim"></span>' +
+      '<div class="sheet8">' +
+        '<span class="grab"></span>' +
+        '<h3>مين انت؟</h3>' +
+        '<p>اختار وهنكمّل على طول.</p>' +
+        TYPES.map(function(c){
+          return '<button class="srow" data-act="typeGo" data-v="' + c[0] + '">' +
+            '<i>' + svg(c[3], 22) + '</i><span>' + c[1] + '</span>' +
+            '<em>' + svg(LINE.back, 18) + '</em></button>';
+        }).join('') +
+      '</div>' +
     '</div>';
   };
 
