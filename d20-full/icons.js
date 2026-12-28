@@ -34,6 +34,7 @@ const ICONS = {
   arrow:'<path d="M20 12H4"/><path d="m10 6-6 6 6 6"/>',
   arrowR:'<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
   download:'<path d="M12 4v10"/><path d="m7.5 10.5 4.5 4 4.5-4"/><path d="M4.5 19.5h15"/>',
+  video:'<rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m10 9.5 5 2.5-5 2.5z"/>',
   moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
   wifi:'<path d="M4.5 9.5a11 11 0 0 1 15 0"/><path d="M7.5 13a7 7 0 0 1 9 0"/><circle cx="12" cy="17" r="1.3"/>',
   logout:'<path d="M14 5.5H6.5a1.5 1.5 0 0 0-1.5 1.5v10a1.5 1.5 0 0 0 1.5 1.5H14"/><path d="M17 12H9.5"/><path d="m14.5 8.5 3.5 3.5-3.5 3.5"/>',

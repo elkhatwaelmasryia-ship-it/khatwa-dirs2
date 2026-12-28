@@ -21,6 +21,7 @@ const S = {
   resumeHidden: false,
   secClosed: {},
   savedItems: ['chem3','bio3','py','ar3'],
+  downloads: ['phys3:3','phys3:5','chem3:1'],
   fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
@@ -47,6 +48,7 @@ function load(){
       if(d.prefs) S.prefs = Object.assign(S.prefs, d.prefs);
       if(d.role) S.role = d.role;
       if(d.savedItems) S.savedItems = d.savedItems;
+      if(d.downloads) S.downloads = d.downloads;
       if(d.acct) S.acct = Object.assign(S.acct, d.acct);
       if(d.fs) S.fs = d.fs;
       if(d.rad) S.rad = d.rad;
@@ -64,7 +66,7 @@ function save(){
     localStorage.setItem('khatwa_d20_full', JSON.stringify({
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
-      notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems,
+      notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems, downloads: S.downloads,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
@@ -94,6 +96,7 @@ const HDR = {
   notifications: { title: 'الإشعارات', back: true },
   store:    { title: 'المتجر', back: true },
   saved:    { title: 'الكورسات المحفوظة' },
+  downloads:{ title: 'الفيديوهات المحمّلة' },
   settings: { title: 'إعدادات الحساب' },
   support:  { title: 'الدعم الفني', back: true },
   assistant:{ title: 'مساعد خطوة', ai: true, back: true }
@@ -106,7 +109,7 @@ const TABS = [
   { r: 'account', label: 'حسابي', i: 'user' }
 ];
 
-const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','wallet','appearance','progress','notifications','store','saved','cart','reserved','settings','support','assistant'];
+const ROUTES = ['splash','login','role','signup','home','mycourses','courses','course','lesson','quiz','packages','teachers','teacher','account','games','wallet','appearance','progress','notifications','store','saved','downloads','cart','reserved','settings','support','assistant'];
 
 function parseRoute(){
   const h = (location.hash || '').replace(/^#\/?/, '');
@@ -124,6 +127,12 @@ function flatLessons(c){
   c.chapters.forEach(ch => ch.lessons.forEach(l => out.push(l)));
   return out;
 }
+function dlMb(l){
+  const p = (l.dur || '20:00').split(':');
+  const m = Number(p[0]) + Number(p[1] || 0) / 60;
+  return Math.round((m * 1.75 + 11) * 10) / 10;
+}
+function isDownloaded(k){ return (S.downloads || []).indexOf(k) > -1; }
 function courseProgress(c){
   const ls = flatLessons(c);
   const done = ls.filter(l => l.done || isDone(c.id, l.n)).length;
@@ -803,6 +812,19 @@ const ACT = {
   confirmCart(){
     S.cartItems = []; S.cart = 0; save(); closeSheet(); render();
     toast('تم الشراء — هيوصلك في ٢-٤ أيام');
+  },
+  toggleDownload(v){
+    if(!S.downloads) S.downloads = [];
+    const i = S.downloads.indexOf(v);
+    if(i > -1){ S.downloads.splice(i, 1); toast('اتمسح التحميل'); }
+    else { S.downloads.push(v); toast('اتحمّل — هتلاقيه في الفيديوهات المحمّلة'); }
+    save(); render();
+  },
+  removeDownload(v){
+    if(!S.downloads) S.downloads = [];
+    const i = S.downloads.indexOf(v);
+    if(i > -1) S.downloads.splice(i, 1);
+    save(); render(); toast('اتمسح التحميل');
   },
   readAll(){ S.notifRead = true; DB.notifications.forEach(function(n){ n.unread = false; }); save(); render(); toast('تم تعليم كل الإشعارات كمقروءة'); },
   supportSend(){

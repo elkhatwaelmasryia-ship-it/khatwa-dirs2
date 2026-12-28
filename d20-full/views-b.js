@@ -14,7 +14,12 @@ V.lesson = function(args){
 
   let body = '';
   if(tab === 'files'){
-    body = ['ملخص الدرس — PDF|2.4 MB', 'ورقة مسائل الحركة الدورانية|1.1 MB'].map(f => {
+    const dk = lessonKey(c.id, l.n);
+    body = '<div class="menu-row"><span class="ico">' + icon('video', 16) + '</span>' +
+        '<span class="grow"><b>فيديو الدرس — ' + l.title + '</b><span class="tiny">MP4 · ' + dlMb(l).toFixed(1) + ' ميجا</span></span>' +
+        '<button class="btn ghost sm" data-act="toggleDownload" data-v="' + dk + '">' +
+          (isDownloaded(dk) ? icon('check', 13) + ' محمّل' : 'تحميل') + '</button></div>' +
+      ['ملخص الدرس — PDF|2.4 MB', 'ورقة مسائل الحركة الدورانية|1.1 MB'].map(f => {
       const p = f.split('|');
       return '<div class="menu-row" data-act="soon"><span class="ico">' + icon('download', 16) + '</span>' +
         '<span class="grow"><b>' + p[0] + '</b><span class="tiny">PDF · ' + p[1] + '</span></span>' +
@@ -231,7 +236,8 @@ V.account = function(){
     ['الحساب', [
       { t:'ألعاب دراسية', s:'تحديات وكويزات سريعة', go:'games', img:'ic-medal.png' },
       { t:'المتجر', s:'ملخصات ومذكرات', go:'store', img:'ic-bag.png' },
-      { t:'الكورسات المحفوظة', s:S.savedItems.length + ' كورسات محفوظة', go:'saved', img:'ic-doc.png' }
+      { t:'الكورسات المحفوظة', s:S.savedItems.length + ' كورسات محفوظة', go:'saved', img:'ic-doc.png' },
+      { t:'الفيديوهات المحمّلة', s:(S.downloads || []).length + ' فيديو متاح أوفلاين', go:'downloads', img:'ic-video.png' }
     ]],
     ['الإعدادات', [
       { t:'إعدادات الحساب', s:'الاسم · الصف · المدرسة', go:'settings', i:'user' },
@@ -553,6 +559,39 @@ V.settings = function(){
 };
 
 /* ---------- الدعم الفني ---------- */
+/* ---------- الفيديوهات المحمّلة ---------- */
+V.downloads = function(){
+  const items = (S.downloads || []).map(function(k){
+    const p = k.split(':');
+    const c = courseById(p[0]);
+    const l = c ? flatLessons(c).filter(function(x){ return x.n === Number(p[1]); })[0] : null;
+    return (c && l) ? { c: c, l: l, k: k } : null;
+  }).filter(Boolean);
+  return '<div class="screen tight">' +
+    pageHead('ic-video.png', 'الفيديوهات المحمّلة',
+      items.length ? items.length + ' فيديو متاح أوفلاين' : 'اتفرج على دروسك من غير نت',
+      '<button class="phead-x" data-back aria-label="رجوع">' + icon('arrowR', 18) + '</button>', true) +
+    (items.length
+      ? '<div class="grid2 hub-grid">' + items.map(function(it){
+          return pcard({
+            pkg: true, sm: true,
+            art: it.c.art,
+            rate: it.c.rating || '4.8',
+            title: it.l.title,
+            sub: '<span class="pcard-teacher">' + it.c.teacher + '</span>',
+            meta: '<span class="pcard-chip">' + icon('download', 11) + ' ' + dlMb(it.l).toFixed(1) + ' ميجا</span>',
+            priceHtml: '<span class="pcard-chip empty"></span>',
+            cta: 'مسح التحميل', ctaClass: 'is-remove', ctaAct: 'removeDownload', ctaV: it.k,
+            go: 'lesson/' + it.c.id + '/' + it.l.n
+          });
+        }).join('') + '</div>'
+      : '<div class="empty"><span class="empty-ic">' + icon('download', 26) + '</span>' +
+        '<b>لا توجد فيديوهات محمّلة</b>' +
+        '<p class="small muted">نزّل أي درس من صفحة الكورس وهتلاقيه هنا جاهز من غير نت.</p>' +
+        '<button class="btn primary" data-go="mycourses" style="margin-top:12px">روح لكورساتي</button></div>') +
+  '</div>';
+};
+
 V.support = function(){
   return '<div class="screen tight">' +
     '<div class="card" style="padding:16px">' +
