@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f8ff">
+<title>الخطوة أكاديمي — M7 شفاف</title>
+<link rel="stylesheet" href="../base2.css">
+<style>
+:root{--accent:#08499a;--ink:#0a1c33;--muted:#7c90aa;--line:rgba(255,255,255,.8);--bg:#f3f8ff;--card:rgba(255,255,255,.74);
+ --title-ink:#08284d;--lbl:#6d84a1;--r-card:26px;--r-inp:20px;--r-cta:20px;--r-btn:16px;--r-soc:20px;--r-ic:16px;--r-box:8px;
+ --title:31px;--cta-h:58px;--inp-h:58px;--cta-bg:linear-gradient(135deg,#2b7ae0 0%,#08499a 62%,#06397c 100%);--cta-ink:#fff;
+ --cta-sh:0 24px 48px -22px rgba(8,73,154,.7),inset 0 1px 0 rgba(255,255,255,.35);
+ --sh-sm:0 18px 40px -34px rgba(10,28,51,.55);--bd:1px solid rgba(255,255,255,.85);
+ --bar-fg:#08499a;--step-h:4px;--logo:112px;--r-sheet:30px;--r-toast:18px;--inp-bg:rgba(255,255,255,.82);--ph:#a6b8cd;
+ --splash-bg:linear-gradient(160deg,#e6f0ff 0%,#f0f6ff 55%,#fbfdff 100%);--focus-ring:rgba(8,73,154,.1)}
+body{background:
+ radial-gradient(58% 40% at 14% 4%,#d9e8ff 0%,transparent 62%),
+ radial-gradient(52% 38% at 88% 16%,#e7e2ff 0%,transparent 60%),
+ radial-gradient(70% 45% at 50% 100%,#dcefff 0%,transparent 62%),#f5f9ff;background-attachment:fixed}
+.motif{position:absolute;inset:0}
+.motif b{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 24px 60px -26px rgba(10,28,51,.35)}
+.motif b:nth-child(1){width:210px;height:210px;top:8%;right:-60px}
+.motif b:nth-child(2){width:140px;height:140px;bottom:14%;left:-40px;background:rgba(255,255,255,.38)}
+.screen{animation:stepIn .42s cubic-bezier(.2,.85,.2,1) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px) scale(.994)}to{opacity:1;transform:none}}
+.title{letter-spacing:-1.3px}
+.sub{font-size:12.5px;line-height:1.85}
+.inp,.stg,.social,.opt,.check .box{backdrop-filter:blur(18px);background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.92)}
+.inp{box-shadow:0 18px 36px -34px rgba(10,28,51,.5);transition:background .22s,box-shadow .22s,border-color .22s}
+.inp:focus-within{background:#fff;border-color:rgba(8,73,154,.4);box-shadow:0 0 0 4px rgba(8,73,154,.1),0 20px 40px -30px rgba(8,73,154,.6)}
+.inp .ok{width:20px;height:20px;border-radius:50%;display:none;place-items:center;background:#0e9f6e;color:#fff;flex:0 0 auto;box-shadow:0 6px 14px -8px rgba(14,159,110,.9)}
+.inp.good .ok{display:grid}
+.pw{display:none;gap:5px;margin:8px 2px 0}
+.pw.on{display:flex}
+.pw i{flex:1;height:3px;border-radius:3px;background:#e2ebf7;transition:background .25s}
+.pw i.on{background:#2b7ae0}
+/* splash */
+.sp-logo{position:relative;display:inline-grid;place-items:center}
+.sp-logo .halo{position:absolute;width:calc(var(--logo,112px) + 66px);height:calc(var(--logo,112px) + 66px);border-radius:50%;
+ background:radial-gradient(circle,rgba(8,73,154,.16),rgba(8,73,154,0) 68%);animation:halo 3.4s ease-in-out infinite}
+.sp-logo .h2{width:calc(var(--logo,112px) + 124px);height:calc(var(--logo,112px) + 124px);background:radial-gradient(circle,rgba(90,150,230,.13),transparent 66%);animation-delay:.45s}
+@keyframes halo{0%,100%{transform:scale(.94);opacity:.72}50%{transform:scale(1.06);opacity:1}}
+.sp-logo img{position:relative;z-index:2}
+.sp-inner{background:rgba(255,255,255,.52);border:1px solid rgba(255,255,255,.92);border-radius:36px;padding:34px 30px 30px;
+ backdrop-filter:blur(26px);box-shadow:0 50px 90px -56px rgba(10,28,51,.6),inset 0 1px 0 #fff}
+.sp-inner h1{font-size:29px;letter-spacing:-1.2px}
+.sp-tag{margin:8px 0 0;font-size:13px;color:#7d90a8;animation:fade .9s .15s ease both}
+.sp-cta{width:auto;min-width:196px;padding:0 32px;margin-top:28px;position:relative;isolation:isolate;animation:fade .9s .25s ease both}
+.sp-cta::before{content:'';position:absolute;inset:-16px -22px;border-radius:999px;z-index:-1;filter:blur(14px);
+ background:radial-gradient(58% 58% at 50% 50%,rgba(43,122,224,.5),rgba(43,122,224,0) 72%)}
+.sp-inner .foot{animation:fade .9s .35s ease both}
+.sp-note{display:flex;align-items:center;justify-content:center;gap:6px;margin:16px 0 0;font-size:10px;color:#93a3b8;animation:fade .9s .45s ease both}
+/* role rail */
+.roles.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:auto -20px;padding:6px 20px 14px;scrollbar-width:none}
+.roles.rail::-webkit-scrollbar{display:none}
+.roles.rail .role{flex:0 0 77%;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:258px;
+ padding:20px 18px;border-radius:26px;background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.92);
+ text-align:right;color:#0a1c33;font-family:inherit;cursor:pointer;width:auto;
+ backdrop-filter:blur(22px);box-shadow:0 30px 60px -46px rgba(10,28,51,.6);position:relative;overflow:hidden;
+ transform:scale(.965);opacity:.9;transition:transform .3s cubic-bezier(.2,.85,.2,1),opacity .3s,box-shadow .3s,border-color .3s}
+.roles.rail .role.on{transform:none;opacity:1;border-color:rgba(8,73,154,.32);box-shadow:0 34px 62px -40px rgba(8,73,154,.7)}
+.role-glow{position:absolute;left:-30%;right:-30%;bottom:-56px;height:130px;opacity:0;transition:opacity .32s;
+ background:radial-gradient(50% 62% at 50% 50%,rgba(43,122,224,.34),transparent 72%)}
+.roles.rail .role.on .role-glow{opacity:1}
+.roles.rail .role-av{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;color:#08499a;
+ background:linear-gradient(160deg,#eaf2ff,#dbe8fb);transition:.28s}
+.roles.rail .role.on .role-av{background:linear-gradient(150deg,#2b7ae0,#08499a);color:#fff;box-shadow:0 16px 30px -18px rgba(8,73,154,.85)}
+.roles.rail .role-t{flex:0 0 auto;padding-bottom:6px;margin-top:auto}
+.roles.rail .role-t b{display:block;font-size:19px;font-weight:700;letter-spacing:-.5px;color:#0a1c33}
+.roles.rail .role-t small{display:block;font-size:11.5px;line-height:1.8;color:#7c90aa;margin-top:7px}
+.roles.rail .role-tick{position:absolute;top:18px;left:18px;width:22px;height:22px;border-radius:50%;border:1px solid rgba(8,73,154,.22);
+ display:grid;place-items:center;color:#fff}
+.roles.rail .role.on .role-tick{background:#08499a;border-color:#08499a}
+.rail-dots{display:flex;gap:6px;justify-content:center;margin:0 0 16px}
+.rail-dots i{width:6px;height:6px;border-radius:50%;background:rgba(8,73,154,.2)}
+.rail-dots i.on{width:20px;border-radius:3px;background:#08499a}
+/* rest */
+.rtabs{display:flex;gap:4px;padding:4px;background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:999px;margin:2px 0 16px;backdrop-filter:blur(16px)}
+.rtab{flex:1;height:40px;border:0;border-radius:999px;background:none;font-family:inherit;font-size:12.5px;font-weight:700;color:#7d8fa6;cursor:pointer;transition:.22s}
+.rtab.on{background:#08499a;color:#fff;box-shadow:0 12px 24px -14px rgba(8,73,154,.8)}
+.otp{display:flex;gap:9px;margin:4px 0 12px;direction:ltr}
+.otp input{flex:1;min-width:0;height:66px;border-radius:20px;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.85);
+ backdrop-filter:blur(16px);text-align:center;font-family:'Plex L';font-size:25px;font-weight:600;color:#0a1c33;outline:none;
+ box-shadow:0 20px 36px -34px rgba(8,73,154,.55);transition:.2s}
+.otp input:focus{border-color:#08499a;box-shadow:0 0 0 3px rgba(8,73,154,.12)}
+.cd{font-family:'Plex L';font-size:11px;color:#93a3b8;margin-inline-start:4px}
+.stg.on{background:linear-gradient(150deg,#2b7ae0,#08499a);border-color:transparent;box-shadow:0 20px 38px -26px rgba(8,73,154,.8)}
+.primary{transition:transform .22s cubic-bezier(.2,.85,.2,1),box-shadow .22s}
+.primary:active{transform:scale(.985)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="sheet-wrap" class="sheet-wrap" aria-hidden="true"><div class="sheet-bg" data-close></div><div class="sheet" id="sheet"></div></div>
+<script>window.V={"id": "m7", "logo": "../../assets/opt/logo-mark.png", "icons": "line", "stroke": 1.5, "typeLayout": "rows", "stageLayout": "grid", "stepStyle": "bar", "motif": "<div class='motif'><b></b><b></b></div>"};</script>
+<script src="../core2g.js"></script>
+</body>
+</html>
