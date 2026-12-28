@@ -32,7 +32,7 @@ const S = {
   savedItems: ['chem3','bio3','py','ar3'],
   downloads: ['phys3:3','phys3:5','chem3:1'],
   steps: 248, stepsDay: null, stepsVids: {}, rewardCourse: '',
-  ctab: 0, copen: {}, qna: null, crate: null,
+  ctab: 0, qna: null, crate: null,
   fs: 1, rad: 1, hue: 212, sat: 82, lvl: 45, supType: 0, supMsg: '', fabHide: false,
   acct: { name: 'أحمد محمود', place: 'مصر — الجيزة', phone: '+20 106 138 6911',
           email: 'ahmed.mahmoud@gmail.com', phoneVerified: true, emailVerified: false,
@@ -73,7 +73,6 @@ function load(){
       if(d.notifRead) S.notifRead = true;
       if(typeof d.resumeHidden === 'boolean') S.resumeHidden = d.resumeHidden;
       if(d.secClosed && typeof d.secClosed === 'object') S.secClosed = d.secClosed;
-      if(d.copen && typeof d.copen === 'object') S.copen = d.copen;
       if(d.qna && typeof d.qna === 'object') S.qna = d.qna;
       if(d.crate && typeof d.crate === 'object') S.crate = d.crate;
     }
@@ -85,7 +84,7 @@ function save(){
       theme: S.theme, enrolled: S.enrolled, done: S.done, cart: S.cart,
       cartItems: S.cartItems, reserved: S.reserved,
       notes: S.notes, prefs: S.prefs, role: S.role, savedItems: S.savedItems, downloads: S.downloads,
-      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse, copen: S.copen, qna: S.qna, crate: S.crate,
+      steps: S.steps, stepsDay: S.stepsDay, stepsVids: S.stepsVids, rewardCourse: S.rewardCourse, qna: S.qna, crate: S.crate,
       resumeHidden: S.resumeHidden, secClosed: S.secClosed, avatar: S.avatar, acct: S.acct, fs: S.fs, rad: S.rad, hue: S.hue, sat: S.sat, lvl: S.lvl, notifRead: S.notifRead
     }));
   }catch(e){}
@@ -312,11 +311,18 @@ function renderFab(name){
 }
 
 /* ---------- صفحة الكورس: التابّين والسوايب ---------- */
+let paneObs = null;
 function syncPaneH(){
   const panes = document.getElementById('cpanes');
   if(!panes) return;
-  const p = document.getElementById('cpane-' + (S.ctab ? 1 : 0));
+  const i = Math.min(2, Math.max(0, S.ctab || 0));
+  const p = document.getElementById('cpane-' + i);
   if(p && p.offsetHeight) panes.style.height = p.offsetHeight + 'px';
+  if(typeof ResizeObserver !== 'undefined'){
+    if(!paneObs) paneObs = new ResizeObserver(function(){ syncPaneH(); });
+    paneObs.disconnect();
+    if(p) paneObs.observe(p);
+  }
 }
 function applyCourseTab(){
   const panes = document.getElementById('cpanes');
@@ -755,11 +761,9 @@ const ACT = {
   },
   chapTog(v){
     const k = String(v);
-    if(!S.copen) S.copen = {};
-    if(S.copen[k]) delete S.copen[k]; else S.copen[k] = 1;
-    save();
     const el = document.querySelector('[data-chap="' + k + '"]');
-    if(el) el.classList.toggle('open', !!S.copen[k]);
+    if(!el) return;
+    el.classList.toggle('open');
     syncPaneH();
     setTimeout(syncPaneH, 120);
     setTimeout(syncPaneH, 360);
