@@ -1,0 +1,268 @@
+/* ============================================================
+   الألعاب الدراسية — وحدة مستقلة (تمريض)
+   بتقرأ متغيرات المنصة كلها: الثيم، لون الأكسنت، الحواف، حجم الخط
+   ============================================================ */
+
+/* ---------- مركز الألعاب ---------- */
+.kg-tracks{display:flex;flex-wrap:wrap;gap:7px;padding:2px 2px 10px;margin:0}
+.kg-tracks::-webkit-scrollbar{display:none}
+.kg-track{
+  flex:0 0 auto;display:flex;align-items:center;gap:7px;
+  padding:8px 11px;border:0;border-radius:calc(14px * var(--rad));
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-2);
+  font-family:inherit;font-weight:700;font-size:calc(10.8px * var(--fs));letter-spacing:-.2px;
+  transition:transform .18s var(--tap),box-shadow .18s var(--tap);
+}
+.kg-track:active{transform:scale(.97)}
+.kg-track.on{background:var(--grad-accent);color:#f4f8fd;box-shadow:var(--out-sm),inset 0 1px 0 rgba(255,255,255,.35)}
+.kg-track i{font-style:normal;font-size:calc(9.6px * var(--fs));font-weight:600;opacity:.75}
+
+.kg-lead{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:11px 13px;margin:0 0 12px;border-radius:calc(16px * var(--rad));
+  background:var(--grad-soft);box-shadow:var(--in-sm);
+  font-size:calc(10.9px * var(--fs));line-height:1.65;color:var(--ink-2);
+}
+.kg-lead b{color:var(--ink);font-weight:700}
+.kg-lead svg{flex:0 0 auto;margin-top:1px;color:var(--accent)}
+
+.kg-gcard{
+  position:relative;display:block;width:100%;text-align:start;border:0;font-family:inherit;
+  padding:0;margin:0 0 12px;border-radius:calc(22px * var(--rad));
+  background:var(--grad);box-shadow:var(--out);overflow:hidden;
+  transition:transform .2s var(--tap),box-shadow .2s var(--tap);color:var(--ink);
+}
+.kg-gcard:active{transform:scale(.985);box-shadow:var(--out-sm)}
+.kg-gart{position:relative;display:block;height:104px;overflow:hidden;background:var(--grad-hero)}
+.kg-gart::after{content:'';position:absolute;inset:0;background:linear-gradient(200deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 46%,rgba(0,0,0,.28) 100%)}
+.kg-gart svg{position:absolute;inset:0;width:100%;height:100%}
+.kg-gtag{
+  position:absolute;top:10px;inset-inline-start:10px;z-index:3;
+  padding:4px 9px;border-radius:9px;font-size:calc(9.3px * var(--fs));font-weight:700;
+  background:rgba(255,255,255,.9);color:#0b2a52;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)
+}
+.kg-gbest{
+  position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;display:flex;align-items:center;gap:4px;
+  padding:4px 9px;border-radius:9px;font-size:calc(9.3px * var(--fs));font-weight:700;
+  background:rgba(6,22,44,.55);color:#eaf2fb;backdrop-filter:blur(6px)
+}
+.kg-gbody{display:block;padding:12px 14px 14px}
+.kg-gtitle{display:flex;align-items:center;gap:8px;font-size:calc(14.2px * var(--fs));font-weight:700;letter-spacing:-.3px;line-height:1.4}
+.kg-gtitle svg{color:var(--accent);flex:0 0 auto}
+.kg-ggoal{display:block;margin-top:6px;font-size:calc(10.7px * var(--fs));line-height:1.7;color:var(--ink-2)}
+.kg-gfoot{display:flex;align-items:center;gap:8px;margin-top:11px}
+.kg-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:9px;
+  font-size:calc(9.6px * var(--fs));font-weight:700;color:var(--ink-2);background:var(--grad-soft);box-shadow:var(--in-sm)
+}
+.kg-pill.acc{color:var(--accent);background:transparent;box-shadow:none;padding-inline-start:0}
+.kg-spacer{flex:1}
+
+.kg-soon{
+  display:flex;align-items:center;gap:10px;padding:12px 13px;margin-bottom:10px;
+  border-radius:calc(16px * var(--rad));background:var(--grad-soft);box-shadow:var(--in-sm)
+}
+.kg-soon b{display:block;font-size:calc(12.2px * var(--fs));letter-spacing:-.2px}
+.kg-soon span{display:block;font-size:calc(10.2px * var(--fs));color:var(--ink-3);margin-top:2px;line-height:1.6}
+.kg-soon .kg-soonic{
+  width:36px;height:36px;flex:0 0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink-3)
+}
+
+/* ---------- شاشة اللعبة ---------- */
+.kg-top{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+.kg-back{
+  width:38px;height:38px;flex:0 0 auto;border:0;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink);font-family:inherit
+}
+.kg-back:active{box-shadow:var(--in-sm)}
+.kg-topt{flex:1;min-width:0}
+.kg-topt b{display:block;font-size:calc(14.6px * var(--fs));font-weight:700;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kg-topt span{display:block;font-size:calc(9.9px * var(--fs));color:var(--ink-3);margin-top:2px}
+.kg-prog{display:flex;gap:4px;flex:0 0 auto}
+.kg-prog i{width:16px;height:4px;border-radius:2px;background:var(--line)}
+.kg-prog i.on{background:var(--accent)}
+
+.kg-goalcard{
+  padding:11px 13px;margin:0 0 12px;border-radius:calc(16px * var(--rad));
+  background:var(--grad-soft);box-shadow:var(--in-sm)
+}
+.kg-goalcard b{display:flex;align-items:center;gap:6px;font-size:calc(10.4px * var(--fs));color:var(--accent);letter-spacing:-.1px}
+.kg-goalcard p{margin:5px 0 0;font-size:calc(10.8px * var(--fs));line-height:1.7;color:var(--ink-2)}
+
+.kg-hint{display:flex;align-items:center;gap:6px;font-size:calc(9.9px * var(--fs));color:var(--ink-3);margin:0 2px 10px}
+.kg-hint svg{flex:0 0 auto;color:var(--accent)}
+
+/* ---------- لعبة ١: المونيتور ---------- */
+.kg-case{
+  position:relative;padding:12px 14px;margin-bottom:12px;border-radius:calc(18px * var(--rad));
+  background:var(--grad);box-shadow:var(--out-sm);overflow:hidden
+}
+.kg-case::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,0) 40%);opacity:.5}
+[data-theme="dark"] .kg-case::after{background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,0) 45%)}
+.kg-case-t{display:flex;align-items:center;gap:7px;font-size:calc(12.4px * var(--fs));font-weight:700;letter-spacing:-.2px}
+.kg-case-t svg{color:var(--accent);flex:0 0 auto}
+.kg-case-m{display:block;margin-top:4px;font-size:calc(10.2px * var(--fs));color:var(--ink-3);line-height:1.6}
+
+.kg-mon{
+  position:relative;margin:11px 0 0;border-radius:14px;padding:9px 11px 10px;
+  background:linear-gradient(160deg,#0d1b2a 0%,#07121d 60%,#040c14 100%);
+  box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 6px 16px -10px rgba(0,0,0,.6);overflow:hidden
+}
+.kg-mon-h{display:flex;align-items:center;gap:7px;font-size:calc(8.8px * var(--fs));font-weight:700;color:#5ef2b0;letter-spacing:.4px}
+.kg-mon-dot{width:6px;height:6px;border-radius:50%;background:#5ef2b0;box-shadow:0 0 8px #5ef2b0;animation:kgpulse 1.4s infinite}
+@keyframes kgpulse{0%,100%{opacity:1}50%{opacity:.25}}
+.kg-ecg{display:block;width:100%;height:34px;margin-top:4px}
+.kg-ecg path{stroke:#5ef2b0;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px rgba(94,242,176,.6))}
+.kg-ecg-track{animation:kgsweep 6s linear infinite}
+@keyframes kgsweep{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.kg-vitals{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 4px}
+.kg-vital{
+  position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 11px;
+  border:0;border-radius:calc(15px * var(--rad));font-family:inherit;text-align:start;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink);cursor:grab;
+  transition:transform .16s var(--tap),box-shadow .16s var(--tap),opacity .2s
+}
+.kg-vital:nth-child(5){grid-column:1 / -1}
+.kg-vital:active{cursor:grabbing}
+.kg-vital .kg-vn{font-size:calc(9.9px * var(--fs));color:var(--ink-3);font-weight:700;display:flex;align-items:center;gap:5px}
+.kg-vital .kg-vv{font-size:calc(19px * var(--fs));font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.15}
+.kg-vital .kg-vv em{font-style:normal;font-size:calc(9.6px * var(--fs));color:var(--ink-3);font-weight:600;margin-inline-start:3px;letter-spacing:0}
+.kg-vital .kg-vtag{
+  position:absolute;top:8px;inset-inline-end:9px;max-width:54%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(8.6px * var(--fs));font-weight:700;
+  padding:3px 7px;border-radius:7px;opacity:0;transform:scale(.8);transition:.18s var(--tap)
+}
+.kg-vital.assigned .kg-vtag{opacity:1;transform:scale(1)}
+.kg-vital.assigned{box-shadow:var(--in-sm)}
+.kg-vital.sel{box-shadow:0 0 0 2px var(--accent),var(--out-sm);transform:translateY(-2px)}
+.kg-vital.kg-dragging{opacity:.28}
+.kg-vital.ok .kg-vtag{background:rgba(47,122,90,.14);color:#1f6a4c}
+.kg-vital.hi .kg-vtag{background:rgba(190,110,40,.16);color:#8a5417}
+.kg-vital.lo .kg-vtag{background:rgba(160,50,60,.14);color:#8f2f3a}
+[data-theme="dark"] .kg-vital.ok .kg-vtag{background:rgba(111,179,151,.16);color:#8fd9bb}
+[data-theme="dark"] .kg-vital.hi .kg-vtag{background:rgba(192,143,87,.18);color:#e0ab72}
+[data-theme="dark"] .kg-vital.lo .kg-vtag{background:rgba(200,110,120,.16);color:#eda6ae}
+
+.kg-bins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 2px;position:sticky;bottom:8px}
+.kg-bin{
+  padding:13px 6px;border-radius:calc(14px * var(--rad));font-family:inherit;text-align:center;
+  border:1px dashed rgba(var(--accent-rgb),.30);
+  background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--ink-2);
+  font-size:calc(11px * var(--fs));font-weight:700;line-height:1.35;
+  transition:transform .16s var(--tap),box-shadow .16s var(--tap)
+}
+.kg-bin span{display:block;font-size:calc(8.8px * var(--fs));font-weight:600;color:var(--ink-3);margin-top:2px}
+.kg-bin.over{box-shadow:0 0 0 2px var(--accent),var(--out-sm);transform:translateY(-3px);color:var(--accent);border-color:transparent;background:var(--accent-soft)}
+.kg-bin:active{transform:scale(.97)}
+
+/* ---------- لعبة ٢: ترتيب الخطوات ---------- */
+.kg-steps{display:flex;flex-direction:column;gap:7px;margin:0 0 12px}
+.kg-step{
+  position:relative;display:flex;align-items:flex-start;gap:9px;padding:11px 12px;
+  border:0;border-radius:calc(15px * var(--rad));font-family:inherit;text-align:start;
+  background:var(--grad);box-shadow:var(--out-sm);color:var(--ink);cursor:grab;
+  font-size:calc(11.2px * var(--fs));line-height:1.65;font-weight:600;
+  transition:transform .18s var(--tap),box-shadow .18s var(--tap)
+}
+.kg-step:active{cursor:grabbing}
+.kg-step.sel{box-shadow:0 0 0 2px var(--accent),var(--out-sm)}
+.kg-step.kg-dragging{opacity:.3}
+.kg-step .kg-n{
+  width:22px;height:22px;flex:0 0 auto;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-size:calc(10px * var(--fs));font-weight:700;background:var(--grad-soft);box-shadow:var(--in-sm);color:var(--ink-2)
+}
+.kg-step.ok{box-shadow:inset 0 0 0 1.5px rgba(47,122,90,.5)}
+.kg-step.ok .kg-n{background:rgba(47,122,90,.15);color:#1f6a4c;box-shadow:none}
+.kg-step.bad{box-shadow:inset 0 0 0 1.5px rgba(170,60,70,.5)}
+.kg-step.bad .kg-n{background:rgba(170,60,70,.13);color:#8f2f3a;box-shadow:none}
+[data-theme="dark"] .kg-step.ok .kg-n{color:#8fd9bb}
+[data-theme="dark"] .kg-step.bad .kg-n{color:#eda6ae}
+.kg-gap{height:6px;border-radius:4px;margin:0 10px;transition:.18s var(--tap)}
+.kg-gap.over{height:20px;background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+
+/* ---------- لعبة ٣: خريطة الجسم ---------- */
+.kg-bodywrap{
+  position:relative;margin:0 auto 12px;width:100%;max-width:330px;
+  border-radius:calc(22px * var(--rad));background:var(--grad-soft);box-shadow:var(--in);
+  padding:8px 8px 4px
+}
+.kg-body{display:block;width:100%;height:auto}
+.kg-zone{cursor:pointer}
+.kg-zone circle{transition:.18s var(--tap)}
+.kg-zone .kg-zring{fill:rgba(var(--accent-rgb),.05);stroke:var(--accent);stroke-width:1.8;stroke-dasharray:4.5 3.5;opacity:.55}
+.kg-zone.over .kg-zring{opacity:1;stroke-width:2.4;stroke-dasharray:0;fill:rgba(var(--accent-rgb),.14)}
+.kg-zone.pick .kg-zring{opacity:1;fill:rgba(var(--accent-rgb),.16)}
+.kg-zone.good .kg-zring{stroke:#2f7a5a;opacity:1;fill:rgba(47,122,90,.18);stroke-dasharray:0}
+.kg-zone.bad .kg-zring{stroke:#a63c46;opacity:1;fill:rgba(166,60,70,.16);stroke-dasharray:0}
+.kg-syr{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;margin:0 auto 12px;
+  width:fit-content;border-radius:14px;background:var(--grad);box-shadow:var(--out-sm);
+  font-size:calc(10.6px * var(--fs));font-weight:700;color:var(--ink-2);cursor:grab
+}
+.kg-syr svg{color:var(--accent);flex:0 0 auto}
+.kg-syr.sel{box-shadow:0 0 0 2px var(--accent),var(--out-sm)}
+
+/* ---------- السحب ---------- */
+.kg-ghost{
+  position:fixed;left:0;top:0;z-index:9999;pointer-events:none;
+  transform-origin:center;filter:drop-shadow(0 14px 22px rgba(10,20,40,.35));
+  opacity:.96
+}
+.kg-ghost.kg-step,.kg-ghost.kg-vital{box-shadow:var(--out-sm)}
+
+/* ---------- النتيجة ---------- */
+.kg-res{
+  padding:16px 15px;margin-bottom:12px;border-radius:calc(22px * var(--rad));
+  background:var(--grad);box-shadow:var(--out);text-align:center
+}
+.kg-res-t{font-size:calc(15.5px * var(--fs));font-weight:700;letter-spacing:-.3px}
+.kg-res-s{display:block;margin-top:3px;font-size:calc(10.6px * var(--fs));color:var(--ink-3);line-height:1.6}
+.kg-ring{position:relative;width:118px;height:118px;margin:13px auto 6px}
+.kg-ring svg{width:118px;height:118px;transform:rotate(-90deg)}
+.kg-ring .bgc{fill:none;stroke:var(--line);stroke-width:9}
+.kg-ring .fgc{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .9s var(--tap)}
+.kg-ring b{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:calc(27px * var(--fs));font-weight:700;letter-spacing:-1px
+}
+.kg-ring b span{font-size:calc(9.4px * var(--fs));color:var(--ink-3);font-weight:600;letter-spacing:0;margin-top:1px}
+.kg-res-note{font-size:calc(10.8px * var(--fs));line-height:1.7;color:var(--ink-2);margin:6px 4px 0}
+.kg-res-acts{display:flex;gap:8px;margin-top:14px}
+.kg-res-acts .btn{flex:1}
+
+.kg-rev{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.kg-rv{
+  display:flex;gap:9px;padding:11px 12px;border-radius:calc(15px * var(--rad));
+  background:var(--grad-soft);box-shadow:var(--in-sm)
+}
+.kg-rv-i{
+  width:20px;height:20px;flex:0 0 auto;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:calc(10px * var(--fs));font-weight:700
+}
+.kg-rv-i.g{background:rgba(47,122,90,.15);color:#1f6a4c}
+.kg-rv-i.b{background:rgba(170,60,70,.13);color:#8f2f3a}
+[data-theme="dark"] .kg-rv-i.g{color:#8fd9bb}
+[data-theme="dark"] .kg-rv-i.b{color:#eda6ae}
+.kg-rv-b{flex:1;min-width:0}
+.kg-rv-b b{display:block;font-size:calc(11px * var(--fs));line-height:1.6;font-weight:700}
+.kg-rv-b span{display:block;margin-top:3px;font-size:calc(10.1px * var(--fs));line-height:1.7;color:var(--ink-2)}
+.kg-rv-b em{font-style:normal;color:var(--accent);font-weight:700}
+
+.kg-sec-t{font-size:calc(10.4px * var(--fs));font-weight:700;color:var(--ink-3);margin:2px 2px 8px;letter-spacing:.1px}
+.kg-note{font-size:calc(9.9px * var(--fs));color:var(--ink-3);line-height:1.7;margin:2px 2px 10px}
+
+/* الأزرار السفلية الثابتة جوه اللعبة */
+.kg-foot{
+  position:sticky;bottom:0;padding:10px 0 calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(238,241,246,0) 0%,var(--bg) 42%)
+}
+[data-theme="dark"] .kg-foot{background:linear-gradient(180deg,rgba(12,16,21,0) 0%,var(--bg) 42%)}
+.kg-foot .btn{width:100%}
+.kg-foot .btn[disabled],.kg-foot .btn.disabled{background:var(--grad-soft);color:var(--ink-3);box-shadow:var(--in-sm);opacity:1;border:1px dashed var(--line)}
+.kg-foot .btn[disabled]::after,.kg-foot .btn.disabled::after{display:none}
+
+@media (max-width:339px){
+  .kg-vitals{grid-template-columns:1fr}
+  .kg-vital:nth-child(5){grid-column:auto}
+}
