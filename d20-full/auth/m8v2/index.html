@@ -239,6 +239,13 @@ body.reveal-on .screen{animation:none!important}
 .alt-b{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:48px;border-radius:999px;background:#f6f9fe;
  border:1px solid #e9f0fa;color:#0a5cb8;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
 
+
+/* desktop: keep the phone column instead of stretching */
+@media (min-width:560px){
+  body{background:#eef3fa}
+  .splash{width:430px;left:50%;right:auto;transform:translateX(-50%);
+   box-shadow:0 40px 90px -50px rgba(4,20,42,.55)}
+}
 </style>
 </head>
 <body>
