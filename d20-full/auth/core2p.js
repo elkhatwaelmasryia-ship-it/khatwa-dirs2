@@ -57,8 +57,11 @@
         name: S.name, phone: S.phone, type: S.type, stage: S.stage, at: Date.now()
       }));
     }catch(e){}
-    /* النسخة المربوطة: المنصة جوه نفس اللينك */
-    go('tab_home');
+    var q = ['from=auth'];
+    if(S.type) q.push('t=' + encodeURIComponent(S.type));
+    if(S.stage) q.push('s=' + encodeURIComponent(S.stage));
+    /* الدخول على المنصة الأصلية نفسها */
+    location.replace(PLATFORM_URL + '?' + q.join('&') + '#/home');
   }
   window.addEventListener('hashchange', render);
   var timers = [];
