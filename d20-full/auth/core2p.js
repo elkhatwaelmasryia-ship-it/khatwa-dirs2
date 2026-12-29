@@ -149,6 +149,38 @@
     ['parent',  'ولي أمر', 'تابع مستوى ابنك بوضوح', 'parent'],
     ['teacher', 'مدرس', 'انشر كورساتك واكسب من مجهودك', 'teacher']
   ];
+  /* أفاتارات ملوّنة (وش + شعر + هدوم) جوه دايرة سماوي فاتح */
+  function avatar(kind){
+    var skin = '#f2c8a3', skin2 = '#e0b088', hairC = '#262a33', eye = '#262a33';
+    var shoulders = function(c){
+      return '<path d="M32 43.4c13 0 22 8.8 23.8 19.6.3 1.6-.9 3-2.5 3H10.7c-1.6 0-2.8-1.4-2.5-3C10 52.2 19 43.4 32 43.4z" fill="' + c + '"/>';
+    };
+    var neck = '<path d="M27.4 32.5h9.2v10c0 2.3-2 3.8-4.6 3.8s-4.6-1.5-4.6-3.8z" fill="' + skin2 + '"/>';
+    var ears = '<circle cx="20" cy="27" r="2.2" fill="' + skin + '"/><circle cx="44" cy="27" r="2.2" fill="' + skin + '"/>';
+    var head = '<circle cx="32" cy="26" r="11.9" fill="' + skin + '"/>';
+    var hair = '<path d="M20.1 23.6a11.9 11.9 0 0 1 23.8 0z" fill="' + hairC + '"/>';
+    var eyes = '<circle cx="27.4" cy="27.6" r="1.35" fill="' + eye + '"/><circle cx="36.6" cy="27.6" r="1.35" fill="' + eye + '"/>';
+    var mouth = '<path d="M29.3 32.6q2.7 2 5.4 0" stroke="' + eye + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>';
+    var body, extra = '';
+    if(kind === 'parent'){
+      body = shoulders('#1e3a60') +
+        '<path d="M25.8 43.8 32 52.4l6.2-8.6-2.9-1.6L32 46.4l-3.3-4.2z" fill="#eef3fa"/>' +
+        '<path d="M32 46.8l2.2 3.4-2.2 11.6-2.2-11.6z" fill="#2f6fd0"/>';
+      extra = '<path d="M20.8 29.4c.8 6.2 5.4 9.9 11.2 9.9s10.4-3.7 11.2-9.9c-1.7 3.5-5.7 5.3-11.2 5.3s-9.5-1.8-11.2-5.3z" fill="' + hairC + '"/>';
+    } else if(kind === 'teacher'){
+      body = shoulders('#2f6fd0') +
+        '<path d="M25.8 43.8 32 52.4l6.2-8.6-2.9-1.6L32 46.4l-3.3-4.2z" fill="#eef3fa"/>';
+      extra = '<g stroke="' + hairC + '" stroke-width="1.5" fill="none" stroke-linecap="round">' +
+        '<circle cx="27.4" cy="27.4" r="4.1"/><circle cx="36.6" cy="27.4" r="4.1"/>' +
+        '<path d="M31.5 27.4h1M23.3 26.6l-2-1.2M40.7 26.6l2-1.2"/></g>';
+    } else {
+      body = shoulders('#3d7fd6') +
+        '<path d="M26.4 43.8c1.4 2.4 3.1 3.8 5.6 3.8s4.2-1.4 5.6-3.8" stroke="#eef3fa" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+    }
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#e9f1fb"/>' +
+      body + neck + head + ears + hair + extra + eyes + mouth + '</svg>';
+  }
+
   VIEW.type = function(){
     return '<div class="screen ty">' +
       '<div class="tbar ty-tb">' + backBtn('home') +
@@ -159,7 +191,7 @@
       '<div class="ty-list">' + ROLES.map(function(c, k){
         var on = S.type === c[0];
         return '<button class="ty-c' + (on ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '" style="animation-delay:' + (0.04 + k * 0.07).toFixed(2) + 's">' +
-          '<span class="ty-av">' + svg(LINE[c[3]], 23) + '</span>' +
+          '<span class="ty-av">' + avatar(c[0]) + '</span>' +
           '<span class="ty-tx"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
           '<span class="ty-r">' + svg(LINE.check, 19) + '</span>' +
         '</button>';
