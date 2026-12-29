@@ -151,21 +151,22 @@
   ];
   VIEW.type = function(){
     return '<div class="screen ty">' +
-      '<div class="tbar">' + backBtn('home') +
+      '<div class="tbar ty-tb">' + backBtn('home') +
         '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي"></div>' +
       '</div>' +
-      '<h2 class="ty-h">أهلاً بيك!</h2>' +
-      '<p class="ty-s">اختار طريقك معانا، وهنظبط تجربتك على مقاسك.</p>' +
+      '<h2 class="ty-h ty-h1">أهلاً بيك! اختار طريقك معانا</h2>' +
+      '<p class="ty-s">هنجهّز لك التجربة المناسبة</p>' +
       '<div class="ty-list">' + ROLES.map(function(c, k){
         var on = S.type === c[0];
         return '<button class="ty-c' + (on ? ' on' : '') + '" data-act="type" data-v="' + c[0] + '" style="animation-delay:' + (0.04 + k * 0.07).toFixed(2) + 's">' +
           '<span class="ty-av">' + svg(LINE[c[3]], 23) + '</span>' +
           '<span class="ty-tx"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
-          '<span class="ty-r"><i></i></span>' +
+          '<span class="ty-r">' + svg(LINE.check, 19) + '</span>' +
         '</button>';
       }).join('') + '</div>' +
-      '<button class="btn primary ty-cta" data-act="typeNext">التالي</button>' +
-      '<p class="foot ty-foot">معندكش حساب؟ <button class="link" data-go="signup">اعمل حساب جديد</button></p>' +
+      '<button class="btn primary ty-cta" data-act="typeNext">تسجيل الدخول</button>' +
+      '<p class="foot ty-foot">معنديش حساب، <button class="link" data-go="signup">أنشئ حساب</button></p>' +
+      '<button class="demo" data-act="demo">دخول تجريبي</button>' +
       '<div class="ty-grow"></div>' +
     '</div>';
   };
@@ -632,6 +633,7 @@
       });
     },
     typeNext: function(){ go('account'); },
+    demo: function(){ enterPlatform(); },
     pick: function(v){
       var b = document.querySelector('.fk-btn[data-v="' + v + '"]');
       if(b) b.classList.add('on');
