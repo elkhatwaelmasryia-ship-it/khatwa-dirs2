@@ -102,14 +102,14 @@
   };
   /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['play',    7,  13,  92,  -6],
-    ['books',  57,   6, 136,   5],
-    ['cap',     3,  61, 136,   4],
-    ['pen',    61,  57, 126,  -8]
+    ['play',    1,   5, 172,  -6],
+    ['books',  50,   5, 186,   4],
+    ['cap',     1,  64, 186,   3],
+    ['pen',    50,  66, 172,  -6]
   ];
   function doodles(){
     return DD.map(function(d, i){
-      return '<svg class="dd" style="left:' + d[1] + '%;top:' + d[2] + '%;width:' + d[3] + 'px;height:' + d[3] + 'px;transform:rotate(' + d[4] + 'deg);animation-delay:' + (i * 1.1).toFixed(1) + 's" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">' + DOODLE[d[0]] + '</svg>';
+      return '<svg class="dd" style="left:' + d[1] + '%;top:' + d[2] + '%;width:' + d[3] + 'px;height:' + d[3] + 'px;transform:rotate(' + d[4] + 'deg);animation-delay:' + (i * 1.1).toFixed(1) + 's" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + DOODLE[d[0]] + '</svg>';
     }).join('');
   }
   VIEW.splash = function(){
