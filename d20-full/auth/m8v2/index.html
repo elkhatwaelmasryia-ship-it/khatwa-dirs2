@@ -253,11 +253,11 @@ body.reveal-on .screen{animation:none!important}
 .lds-bg .dd{position:absolute;color:#e6edf7;animation:ddFloat 11s ease-in-out infinite alternate}
 @keyframes ddFloat{from{translate:0 0}to{translate:0 -14px}}
 /* النقلة للشاشة الكحلي: الكحلي بيطلع من تحت فوق السبليش، واللوجو بيكبر ويطلع لفوق شوية */
-@keyframes ldsRise{from{translate:0 100%;scale:1.02}to{translate:0 0;scale:1}}
-@keyframes ldsLogoOut{from{transform:none}to{transform:translateY(-16px) scale(1.14)}}
-.lds-out .lds-logo{animation:ldsLogoOut .62s cubic-bezier(.3,.05,.2,1) both}
-@keyframes ldsInOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-10px) scale(1.05)}}
-.lds-out .lds-in{animation:ldsInOut .44s cubic-bezier(.4,0,.6,1) both}
+@keyframes ldsRise{from{translate:0 100%;scale:1.015}to{translate:0 0;scale:1}}
+@keyframes ldsLogoOut{from{transform:none}to{transform:translateY(-12px) scale(1.06)}}
+.lds-out .lds-logo{animation:ldsLogoOut .74s cubic-bezier(.33,0,.15,1) both}
+@keyframes ldsInOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
+.lds-out .lds-in{animation:ldsInOut .52s cubic-bezier(.4,0,.2,1) both}
 .lds-out .lds-bg{opacity:0;transition:opacity .3s ease}
 .lds-out .lds-bar{opacity:0;transition:opacity .2s ease}
 .lds-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
