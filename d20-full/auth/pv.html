@@ -117,14 +117,14 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
   var S={world:'parent'};
 
   /* ---------- بيانات العرض ---------- */
-  var KID={name:'زياد الشيّخ',stage:'ثالثة إعدادي',academy:'أكاديمية الخطوة',level:85,att:92,hw:'٨ من ١٠',avg:85};
+  var KID={name:'زياد الشيّخ',stage:'ثالثة إعدادي',academy:'أكاديمية الخطوة',level:85,att:92,hw:'8 من 10',avg:85};
   var SUBJ=[['الرياضيات','د. محمد أبو العينين',88,'أ'],['الفيزياء','د. أحمد الشريف',84,'أ-'],['الإنجليزي','د. منى السيد',79,'ب+'],['العلوم','د. شريف صبحي',90,'أ']];
-  var ATT=[['الفيزياء — الحركة في اتجاه واحد','اليوم ٤:٣٠ م','حضر','ok'],['الرياضيات — الدوال','أمس ٦:٠٠ م','حضر','ok'],['الإنجليزي — Unit 4','الأحد ٥:٠٠ م','متأخر ١٠ د','warn'],['العلوم — التفاعلات','السبت ٤:٠٠ م','حضر','ok']];
-  var ACTS=[['خلص حصة الفيزياء — الحركة في اتجاه واحد','اليوم'],['امتحان الرياضيات: ١٨ من ٢٠','أمس'],['سلّم واجب الإنجليزي','الأحد']];
-  var TEACH={name:'د. أحمد الشريف',subject:'الفيزياء',courses:3,students:124,earn:'٤٬٢٠٠ ج.م'};
+  var ATT=[['الفيزياء — الحركة في اتجاه واحد','اليوم 4:30 م','حضر','ok'],['الرياضيات — الدوال','أمس 6:00 م','حضر','ok'],['الإنجليزي — Unit 4','الأحد 5:00 م','متأخر 10 د','warn'],['العلوم — التفاعلات','السبت 4:00 م','حضر','ok']];
+  var ACTS=[['خلص حصة الفيزياء — الحركة في اتجاه واحد','اليوم'],['امتحان الرياضيات: 18 من 20','أمس'],['سلّم واجب الإنجليزي','الأحد']];
+  var TEACH={name:'د. أحمد الشريف',subject:'الفيزياء',courses:3,students:124,earn:'4,200 ج.م'};
   var TCOURSES=[['الفيزياء — ثانية ثانوي',46,20],['الفيزياء — ثالثة ثانوي',38,16],['الفيزياء — تأسيس',40,12]];
   var TSTUD=[['زياد الشيّخ','ثالثة إعدادي',85],['مريم حسن','ثانية ثانوي',92],['عمر خالد','ثالثة ثانوي',71],['نور الدين','تأسيس',64]];
-  var PAYS=[['ديسمبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok'],['نوفمبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok'],['أكتوبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok']];
+  var PAYS=[['ديسمبر 2026','1,400 ج.م','مدفوع','ok'],['نوفمبر 2026','1,400 ج.م','مدفوع','ok'],['أكتوبر 2026','1,400 ج.م','مدفوع','ok']];
 
   function hd(title,sub,back){
     return '<div class="hd">'+(back?'<button class="back" data-go="'+back+'" aria-label="رجوع">'+ic(I.arrow,17)+'</button>':'')+
@@ -152,15 +152,15 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
     return '<div class="screen">'+hd('واجهة ولي الأمر','متابعة ابنك خطوة بخطوة')+
       '<div class="body">'+
       '<div class="card"><div class="prof"><span class="av">ز</span><div><b>'+KID.name+'</b><small>'+KID.stage+' · '+KID.academy+'</small></div>'+
-        '<div class="ring"><b>'+KID.level+'٪</b><small>المستوى العام</small></div></div>'+
+        '<div class="ring"><b>'+KID.level+'%</b><small>المستوى العام</small></div></div>'+
         '<div class="bar"><i style="width:'+KID.level+'%"></i></div></div>'+
-      '<div class="stats"><div class="stat"><b>'+KID.att+'٪</b><small>الحضور</small></div>'+
+      '<div class="stats"><div class="stat"><b>'+KID.att+'%</b><small>الحضور</small></div>'+
         '<div class="stat"><b>'+KID.hw+'</b><small>الواجبات</small></div>'+
-        '<div class="stat"><b>'+KID.avg+'٪</b><small>المعدل</small></div></div>'+
+        '<div class="stat"><b>'+KID.avg+'%</b><small>المعدل</small></div></div>'+
       '<div class="sec"><b>متابعة سريعة</b><span>اضغط للتفاصيل</span></div>'+
-      '<button class="row" data-go="p/grades"><span class="ic">'+ic(I.chart,19)+'</span><span><b>الدرجات</b><small>٤ مواد · آخر امتحان ١٨/٢٠</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
-      '<button class="row" data-go="p/att"><span class="ic">'+ic(I.cal,19)+'</span><span><b>الحضور</b><small>٩٢٪ آخر ٣٠ يوم</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
-      '<button class="row" data-go="p/subs"><span class="ic">'+ic(I.card,19)+'</span><span><b>الاشتراك</b><small>الباقة الشهرية · التجديد ٥ يناير</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="p/grades"><span class="ic">'+ic(I.chart,19)+'</span><span><b>الدرجات</b><small>4 مواد · آخر امتحان 18/20</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="p/att"><span class="ic">'+ic(I.cal,19)+'</span><span><b>الحضور</b><small>92% آخر 30 يوم</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="p/subs"><span class="ic">'+ic(I.card,19)+'</span><span><b>الاشتراك</b><small>الباقة الشهرية · التجديد 5 يناير</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
       '<div class="sec"><b>آخر نشاط</b><span>اليوم</span></div>'+
       ACTS.map(function(a){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.check,18)+'</span><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span></div>'; }).join('')+
       '</div>'+nav(PNAV,'p/home')+'</div>';
@@ -172,15 +172,15 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
           '<span class="chip info" style="margin-inline-start:auto">'+s[3]+'</span></div>'+
           '<small style="display:block;font-size:10.5px;color:var(--soft);margin-top:4px">'+s[1]+'</small>'+
           '<div class="bar"><i style="width:'+s[2]+'%"></i></div>'+
-          '<div style="display:flex;justify-content:space-between;margin-top:7px"><small style="font-size:10.5px;color:var(--soft)">'+s[2]+'٪</small><small style="font-size:10.5px;color:var(--soft)">من ١٠٠</small></div></div>';
+          '<div style="display:flex;justify-content:space-between;margin-top:7px"><small style="font-size:10.5px;color:var(--soft)">'+s[2]+'%</small><small style="font-size:10.5px;color:var(--soft)">من 100</small></div></div>';
       }).join('')+'</div>'+nav(PNAV,'p/grades')+'</div>';
   }
   function pAtt(){
-    return '<div class="screen">'+hd('الحضور','آخر ٤ حصص','p/home')+
+    return '<div class="screen">'+hd('الحضور','آخر 4 حصص','p/home')+
       '<div class="body"><div class="stats" style="margin-bottom:12px">'+
-        '<div class="stat"><b>٩٢٪</b><small>نسبة الحضور</small></div>'+
-        '<div class="stat"><b>٢٣</b><small>حصة حضرها</small></div>'+
-        '<div class="stat"><b>٢</b><small>غياب</small></div></div>'+
+        '<div class="stat"><b>92%</b><small>نسبة الحضور</small></div>'+
+        '<div class="stat"><b>23</b><small>حصة حضرها</small></div>'+
+        '<div class="stat"><b>2</b><small>غياب</small></div></div>'+
       ATT.map(function(a){
         return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.cal,18)+'</span><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span>'+
           '<span class="chip '+a[3]+'" style="margin-inline-start:auto">'+a[2]+'</span></div>';
@@ -190,17 +190,17 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
     return '<div class="screen">'+hd('الاشتراك','الباقة والمدفوعات','p/home')+
       '<div class="body"><div class="card"><div style="display:flex;align-items:center;gap:10px">'+
         '<b style="font-size:14px;color:var(--title)">الباقة الشهرية</b><span class="chip ok" style="margin-inline-start:auto">نشطة</span></div>'+
-        '<p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8">٣ كورسات + متابعة أسبوعية + تقارير لولي الأمر.</p>'+
+        '<p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8">3 كورسات + متابعة أسبوعية + تقارير لولي الأمر.</p>'+
         '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">'+
-          '<b style="font-size:20px;color:var(--title)">٣٥٠ ج.م</b><small style="font-size:10.5px;color:var(--soft)">كل شهر</small></div>'+
+          '<b style="font-size:20px;color:var(--title)">350 ج.م</b><small style="font-size:10.5px;color:var(--soft)">كل شهر</small></div>'+
         '<button class="cta" data-act="soon">ادفع الاشتراك</button></div>'+
-      '<div class="sec"><b>سجل المدفوعات</b><span>٣ فواتير</span></div>'+
+      '<div class="sec"><b>سجل المدفوعات</b><span>3 فواتير</span></div>'+
       PAYS.map(function(p){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.card,18)+'</span><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="chip '+p[3]+'" style="margin-inline-start:auto">'+p[2]+'</span></div>'; }).join('')+
       '<p class="hint">الدفع الإلكتروني هيتوصل بنفس طريقة المنصة قبل التشغيل.</p></div>'+nav(PNAV,'p/subs')+'</div>';
   }
   function pAlerts(){
-    var N=[['امتحان رياضيات يوم الخميس','الساعة ٦:٠٠ م — مطلوب مراجعة الفصل التاني','info'],['تقرير الأسبوع جاهز','معدل زياد ٨٥٪ بزيادة ٤ نقط','ok'],['فاتورة يناير','التجديد يوم ٥ يناير','warn']];
-    return '<div class="screen">'+hd('الإشعارات','٣ إشعارات','p/home')+
+    var N=[['امتحان رياضيات يوم الخميس','الساعة 6:00 م — مطلوب مراجعة الفصل التاني','info'],['تقرير الأسبوع جاهز','معدل زياد 85% بزيادة 4 نقط','ok'],['فاتورة يناير','التجديد يوم 5 يناير','warn']];
+    return '<div class="screen">'+hd('الإشعارات','3 إشعارات','p/home')+
       '<div class="body">'+N.map(function(n){
         return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.bell,18)+'</span><span><b>'+n[0]+'</b><small>'+n[1]+'</small></span>'+
           '<span class="chip '+n[2]+'" style="margin-inline-start:auto">جديد</span></div>';
@@ -214,16 +214,16 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
         '<div class="stats" style="margin-top:14px"><div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.courses+'</b><small>كورسات</small></div>'+
         '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.students+'</b><small>طالب</small></div>'+
         '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.earn+'</b><small>أرباح الشهر</small></div></div></div>'+
-      '<div class="sec"><b>حصص النهاردة</b><span>٢ حصص</span></div>'+
-      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — الحركة في اتجاه واحد</b><small>٤:٣٠ م · ثانية ثانوي · ٤٦ طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
-      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — العزم والقصور</b><small>٧:٠٠ م · ثالثة ثانوي · ٣٨ طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
+      '<div class="sec"><b>حصص النهاردة</b><span>2 حصص</span></div>'+
+      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — الحركة في اتجاه واحد</b><small>4:30 م · ثانية ثانوي · 46 طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
+      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — العزم والقصور</b><small>7:00 م · ثالثة ثانوي · 38 طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
       '<div class="sec"><b>إجراءات سريعة</b><span></span></div>'+
       '<button class="row" data-go="t/upload"><span class="ic">'+ic(I.up,18)+'</span><span><b>رفع محتوى / واجب</b><small>درس جديد أو امتحان لطلابك</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
       '<button class="row" data-go="t/students"><span class="ic">'+ic(I.users,18)+'</span><span><b>متابعة الطلاب</b><small>تقدم كل طالب ونسب الحضور</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
       '</div>'+nav(TNAV,'t/home')+'</div>';
   }
   function tCourses(){
-    return '<div class="screen">'+hd('كورساتي','٣ كورسات','t/home')+
+    return '<div class="screen">'+hd('كورساتي','3 كورسات','t/home')+
       '<div class="body">'+TCOURSES.map(function(c){
         return '<div class="card"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:13.5px;color:var(--ink)">'+c[0]+'</b></div>'+
           '<small style="display:block;font-size:10.5px;color:var(--soft);margin-top:5px">'+c[1]+' طالب · '+c[2]+' حصة</small>'+
@@ -233,13 +233,13 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
       }).join('')+'</div>'+nav(TNAV,'t/courses')+'</div>';
   }
   function tStudents(){
-    return '<div class="screen">'+hd('طلابي','١٢٤ طالب','t/home')+
+    return '<div class="screen">'+hd('طلابي','124 طالب','t/home')+
       '<div class="body">'+TSTUD.map(function(s){
         return '<div class="card" style="padding:13px"><div style="display:flex;align-items:center;gap:11px">'+
           '<span class="av" style="width:38px;height:38px;flex:0 0 38px;font-size:14px">'+s[0].charAt(0)+'</span>'+
           '<div style="flex:1;min-width:0"><b style="display:block;font-size:12.5px;color:var(--ink)">'+s[0]+'</b>'+
           '<small style="display:block;font-size:10px;color:var(--soft);margin-top:2px">'+s[1]+'</small></div>'+
-          '<b style="font-size:12.5px;color:var(--blue-d)">'+s[2]+'٪</b></div>'+
+          '<b style="font-size:12.5px;color:var(--blue-d)">'+s[2]+'%</b></div>'+
           '<div class="bar"><i style="width:'+s[2]+'%"></i></div></div>';
       }).join('')+'</div>'+nav(TNAV,'t/students')+'</div>';
   }
@@ -256,11 +256,11 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
   function tEarn(){
     return '<div class="screen">'+hd('الأرباح','ملخص الشهر','t/home')+
       '<div class="body"><div class="card" style="text-align:center"><small style="font-size:11px;color:var(--soft)">إجمالي أرباح ديسمبر</small>'+
-        '<div style="font-size:28px;font-weight:700;color:var(--title);margin-top:6px">١٬٤٠٠ <span style="font-size:14px;color:var(--soft)">ج.م</span></div>'+
-        '<div class="stats" style="margin-top:14px"><div class="stat" style="box-shadow:none;background:#f7fafe"><b>٤٦</b><small>اشتراك</small></div>'+
-        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>٦٥٪</b><small>نصيبك</small></div>'+
-        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>٥ يناير</b><small>التحويل</small></div></div></div>'+
-      '<div class="sec"><b>التحويلات</b><span>آخر ٣ شهور</span></div>'+
+        '<div style="font-size:28px;font-weight:700;color:var(--title);margin-top:6px">1,400 <span style="font-size:14px;color:var(--soft)">ج.م</span></div>'+
+        '<div class="stats" style="margin-top:14px"><div class="stat" style="box-shadow:none;background:#f7fafe"><b>46</b><small>اشتراك</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>65%</b><small>نصيبك</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>5 يناير</b><small>التحويل</small></div></div></div>'+
+      '<div class="sec"><b>التحويلات</b><span>آخر 3 شهور</span></div>'+
       PAYS.map(function(p){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.money,18)+'</span><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="chip '+p[3]+'" style="margin-inline-start:auto">'+p[2]+'</span></div>'; }).join('')+
       '</div>'+nav(TNAV,'t/earnings')+'</div>';
   }
@@ -272,8 +272,11 @@ body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:va
   function go(r){ location.hash = '#/'+r; }
   function render(){
     var r=route(); if(!V[r]) r='start';
-    var old=app.querySelector('.screen');
-    if(old){ var g=old.cloneNode(true); g.classList.add('scr-out'); g.style.pointerEvents='none'; app.appendChild(g); setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); },240); }
+    var olds=app.querySelectorAll('.screen');
+    for(var i=0;i<olds.length;i++){ (function(g){
+      g.classList.add('scr-out'); g.style.pointerEvents='none';
+      setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); },240);
+    })(olds[i]); }
     app.insertAdjacentHTML('beforeend', V[r]());
     var cur=app.querySelectorAll('.screen'); if(cur.length>1){ /* keep the newest on top */ }
   }
