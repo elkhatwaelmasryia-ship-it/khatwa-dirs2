@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3fa">
+<title>الخطوة أكاديمي — واجهة ولي الأمر والمدرس</title>
+<style>
+@font-face{font-family:'Noto';src:url('../noto-arabic.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{
+  --ink:#0a1c33;--title:#071f3f;--muted:#6b7f94;--soft:#8ba0b8;--line:#e6eef8;
+  --blue:#1461c4;--blue-d:#08499a;--bg:#f4f8fd;
+  --cta:linear-gradient(180deg,#4f90dd,#2265b8);
+  --card-sh:0 18px 34px -30px rgba(8,45,96,.7);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:'Noto','Segoe UI',Tahoma,sans-serif;background:#e9eef6;color:var(--ink);display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:430px;height:100vh;overflow:hidden;background:var(--bg)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,#f8fbff,#eef4fb);
+  animation:scr .34s cubic-bezier(.22,.9,.2,1) both}
+@keyframes scr{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scr-out{animation:scrOut .22s ease forwards}
+@keyframes scrOut{to{opacity:0;transform:translateY(-6px)}}
+.body{flex:1;min-height:0;overflow-y:auto;padding:0 14px 14px}
+.hd{display:flex;align-items:center;gap:10px;padding:16px 14px 10px}
+.hd .back{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;color:#0a2a52;cursor:pointer;padding:0;box-shadow:0 8px 18px -16px rgba(8,45,96,.8)}
+.hd h1{margin:0;font-size:19px;font-weight:700;color:var(--title);letter-spacing:-.4px}
+.hd .sub{margin:2px 0 0;font-size:11px;color:var(--soft)}
+.hd .spacer{flex:1}
+.card{background:#fff;border:1px solid rgba(230,238,248,.9);border-radius:22px;padding:16px;box-shadow:var(--card-sh)}
+.card + .card{margin-top:10px}
+.prof{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;flex:0 0 52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;
+  background:linear-gradient(160deg,#4f90dd,#1d5aa8);box-shadow:0 12px 24px -14px rgba(29,90,168,.7)}
+.prof b{display:block;font-size:15px;color:var(--ink)}
+.prof small{display:block;font-size:11px;color:var(--soft);margin-top:3px}
+.ring{margin-inline-start:auto;text-align:center}
+.ring b{display:block;font-size:17px;color:var(--blue-d)}
+.ring small{font-size:9.5px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+.stat{background:#fff;border:1px solid rgba(230,238,248,.9);border-radius:18px;padding:12px 10px;text-align:center;box-shadow:var(--card-sh)}
+.stat b{display:block;font-size:16px;color:var(--title)}
+.stat small{display:block;font-size:9.5px;color:var(--soft);margin-top:4px}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
+.sec b{font-size:14px;color:var(--title)}
+.sec span{font-size:11px;color:var(--soft)}
+.row{display:flex;align-items:center;gap:11px;width:100%;background:#fff;border:1px solid rgba(230,238,248,.9);
+  border-radius:18px;padding:14px;margin-bottom:9px;font:inherit;text-align:right;cursor:pointer;box-shadow:var(--card-sh);
+  transition:transform .18s,box-shadow .22s}
+.row:active{transform:scale(.988)}
+.row .ic{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:#eef5ff;color:var(--blue)}
+.row b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.row small{display:block;font-size:10.5px;color:var(--soft);margin-top:3px}
+.row .end{margin-inline-start:auto;color:#b9c8da;display:flex;align-items:center;gap:6px}
+.row .val{font-size:12px;font-weight:700;color:var(--blue-d)}
+.bar{height:7px;border-radius:99px;background:#e8eef7;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#4f90dd,#1d5aa8)}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:4px 9px;border-radius:99px}
+.ok{background:#e7f7ee;color:#1a8a4c}
+.warn{background:#fff5e6;color:#a86a12}
+.off{background:#fdecec;color:#b4453f}
+.info{background:#eaf2fe;color:#1d5aa8}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:0 10px 10px;padding:9px 10px;background:#fff;
+  border-radius:24px;box-shadow:0 18px 40px -24px rgba(8,45,96,.45),0 2px 8px rgba(8,45,96,.05)}
+.nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:7px 2px;
+  border-radius:15px;color:#7f93ac;font:inherit;font-size:9.5px;font-weight:600;cursor:pointer;transition:background .22s,color .22s}
+.nav button.on{background:#e7effb;color:var(--blue-d)}
+.cta{display:block;width:100%;margin-top:12px;padding:15px;border:0;border-radius:16px;background:var(--cta);color:#fff;
+  font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 16px 30px -18px rgba(8,73,154,.55)}
+.cta.ghost{background:#fff;color:var(--blue-d);border:1.5px solid #d7e5f7;box-shadow:none}
+.pick{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.pick button{display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:24px;
+  padding:18px;font:inherit;text-align:right;cursor:pointer;box-shadow:var(--card-sh);transition:border-color .22s,transform .18s}
+.pick button:active{transform:scale(.988)}
+.pick .pic{width:54px;height:54px;flex:0 0 54px;border-radius:18px;display:grid;place-items:center;background:#eef5ff;color:var(--blue)}
+.pick b{display:block;font-size:15px;color:var(--title)}
+.pick small{display:block;font-size:11px;color:var(--soft);margin-top:4px}
+.fld{margin-bottom:11px}
+.fld label{display:block;font-size:11px;color:var(--muted);margin:0 4px 6px;font-weight:600}
+.fld input,.fld textarea,.fld select{width:100%;border:1.5px solid var(--line);border-radius:15px;padding:13px 14px;font:inherit;
+  font-size:12.5px;color:var(--ink);background:#fff;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:#b9d2f2;box-shadow:0 0 0 3px rgba(60,123,192,.12)}
+.fld textarea{min-height:84px;resize:none}
+.toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%) translateY(10px);background:#0a2a52;color:#fff;
+  font-size:12px;padding:11px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.28s;z-index:80}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.hint{font-size:10.5px;color:var(--soft);margin:10px 4px 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+  'use strict';
+  var app=document.getElementById('app'), toastEl=document.getElementById('toast'), tt=0;
+  function toast(m){ toastEl.textContent=m; toastEl.classList.add('show'); clearTimeout(tt); tt=setTimeout(function(){toastEl.classList.remove('show');},2100); }
+  var I={
+    back:'<path d="M9 6l6 6-6 6"/>',
+    home:'<path d="M4 10.6 12 4.2l8 6.4V20a1 1 0 0 1-1 1h-4.2v-6H9.2v6H5a1 1 0 0 1-1-1z"/>',
+    chart:'<path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/>',
+    card:'<rect x="2.6" y="5" width="18.8" height="14" rx="3.2"/><path d="M2.6 9.6h18.8"/>',
+    bell:'<path d="M18 8.6a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7z"/><path d="M10.4 20a1.9 1.9 0 0 0 3.2 0"/>',
+    user:'<circle cx="12" cy="8.2" r="3.5"/><path d="M5.2 19.4c1.2-3.1 3.8-4.8 6.8-4.8s5.6 1.7 6.8 4.8"/>',
+    users:'<circle cx="9" cy="8.4" r="3.1"/><path d="M3.4 19c.8-2.9 2.9-4.5 5.6-4.5s4.8 1.6 5.6 4.5"/><circle cx="17.4" cy="9.6" r="2.3"/><path d="M16.6 14.7c2.2.2 3.7 1.6 4.2 4.1"/>',
+    play:'<rect x="3.2" y="6.4" width="12.6" height="11.2" rx="3"/><path d="M15.8 10.8l4.6-2.7v7.8l-4.6-2.7z"/>',
+    money:'<circle cx="12" cy="12" r="8.4"/><path d="M12 7.6v8.8M14.6 9.8c-.6-.7-1.5-1-2.6-1-1.5 0-2.6.7-2.6 1.9s1 1.6 2.6 2c1.7.4 2.7 1 2.7 2.2s-1.2 1.9-2.7 1.9c-1.2 0-2.1-.4-2.7-1.1"/>',
+    cal:'<rect x="3.4" y="5.4" width="17.2" height="15" rx="3"/><path d="M3.4 10h17.2M8.2 3.6v3.4M15.8 3.6v3.4"/>',
+    check:'<path d="M4.5 12.5l5 5 10-11"/>',
+    up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+    arrow:'<path d="M15 6l-6 6 6 6"/>'
+  };
+  function ic(p,s){ return '<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'; }
+
+  var S={world:'parent'};
+
+  /* ---------- بيانات العرض ---------- */
+  var KID={name:'زياد الشيّخ',stage:'ثالثة إعدادي',academy:'أكاديمية الخطوة',level:85,att:92,hw:'٨ من ١٠',avg:85};
+  var SUBJ=[['الرياضيات','د. محمد أبو العينين',88,'أ'],['الفيزياء','د. أحمد الشريف',84,'أ-'],['الإنجليزي','د. منى السيد',79,'ب+'],['العلوم','د. شريف صبحي',90,'أ']];
+  var ATT=[['الفيزياء — الحركة في اتجاه واحد','اليوم ٤:٣٠ م','حضر','ok'],['الرياضيات — الدوال','أمس ٦:٠٠ م','حضر','ok'],['الإنجليزي — Unit 4','الأحد ٥:٠٠ م','متأخر ١٠ د','warn'],['العلوم — التفاعلات','السبت ٤:٠٠ م','حضر','ok']];
+  var ACTS=[['خلص حصة الفيزياء — الحركة في اتجاه واحد','اليوم'],['امتحان الرياضيات: ١٨ من ٢٠','أمس'],['سلّم واجب الإنجليزي','الأحد']];
+  var TEACH={name:'د. أحمد الشريف',subject:'الفيزياء',courses:3,students:124,earn:'٤٬٢٠٠ ج.م'};
+  var TCOURSES=[['الفيزياء — ثانية ثانوي',46,20],['الفيزياء — ثالثة ثانوي',38,16],['الفيزياء — تأسيس',40,12]];
+  var TSTUD=[['زياد الشيّخ','ثالثة إعدادي',85],['مريم حسن','ثانية ثانوي',92],['عمر خالد','ثالثة ثانوي',71],['نور الدين','تأسيس',64]];
+  var PAYS=[['ديسمبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok'],['نوفمبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok'],['أكتوبر ٢٠٢٦','١٬٤٠٠ ج.م','مدفوع','ok']];
+
+  function hd(title,sub,back){
+    return '<div class="hd">'+(back?'<button class="back" data-go="'+back+'" aria-label="رجوع">'+ic(I.arrow,17)+'</button>':'')+
+      '<div><h1>'+title+'</h1>'+(sub?'<p class="sub">'+sub+'</p>':'')+'</div><div class="spacer"></div></div>';
+  }
+  function nav(items,active){
+    return '<nav class="nav">'+items.map(function(it){
+      return '<button class="'+(it[0]===active?'on':'')+'" data-go="'+it[0]+'">'+ic(it[2],20)+'<span>'+it[1]+'</span></button>';
+    }).join('')+'</nav>';
+  }
+  var PNAV=[['p/home','الرئيسية',I.home],['p/grades','الدرجات',I.chart],['p/subs','الاشتراك',I.card],['p/alerts','الإشعارات',I.bell]];
+  var TNAV=[['t/home','الرئيسية',I.home],['t/courses','كورساتي',I.play],['t/students','طلابي',I.users],['t/earnings','الأرباح',I.money]];
+
+  /* ---------- اختيار الواجهة ---------- */
+  function start(){
+    return '<div class="screen"><div class="hd"><div><h1>الخطوة أكاديمي</h1><p class="sub">واجهة ولي الأمر وواجهة المدرس</p></div></div>'+
+      '<div class="body"><div class="pick">'+
+        '<button data-go="p/home"><span class="pic">'+ic(I.users,24)+'</span><span><b>ولي أمر</b><small>متابعة مستوى ابنك، الدرجات، الحضور، والاشتراك</small></span></button>'+
+        '<button data-go="t/home"><span class="pic">'+ic(I.play,24)+'</span><span><b>مدرس</b><small>كورساتك، طلابك، رفع المحتوى، والأرباح</small></span></button>'+
+      '</div><p class="hint">الشاشتين بنفس هوية المنصة والخط نفسه، وكل شاشة فيها رجوع.</p></div></div>';
+  }
+
+  /* ---------- ولي الأمر ---------- */
+  function pHome(){
+    return '<div class="screen">'+hd('واجهة ولي الأمر','متابعة ابنك خطوة بخطوة')+
+      '<div class="body">'+
+      '<div class="card"><div class="prof"><span class="av">ز</span><div><b>'+KID.name+'</b><small>'+KID.stage+' · '+KID.academy+'</small></div>'+
+        '<div class="ring"><b>'+KID.level+'٪</b><small>المستوى العام</small></div></div>'+
+        '<div class="bar"><i style="width:'+KID.level+'%"></i></div></div>'+
+      '<div class="stats"><div class="stat"><b>'+KID.att+'٪</b><small>الحضور</small></div>'+
+        '<div class="stat"><b>'+KID.hw+'</b><small>الواجبات</small></div>'+
+        '<div class="stat"><b>'+KID.avg+'٪</b><small>المعدل</small></div></div>'+
+      '<div class="sec"><b>متابعة سريعة</b><span>اضغط للتفاصيل</span></div>'+
+      '<button class="row" data-go="p/grades"><span class="ic">'+ic(I.chart,19)+'</span><span><b>الدرجات</b><small>٤ مواد · آخر امتحان ١٨/٢٠</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="p/att"><span class="ic">'+ic(I.cal,19)+'</span><span><b>الحضور</b><small>٩٢٪ آخر ٣٠ يوم</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="p/subs"><span class="ic">'+ic(I.card,19)+'</span><span><b>الاشتراك</b><small>الباقة الشهرية · التجديد ٥ يناير</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<div class="sec"><b>آخر نشاط</b><span>اليوم</span></div>'+
+      ACTS.map(function(a){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.check,18)+'</span><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span></div>'; }).join('')+
+      '</div>'+nav(PNAV,'p/home')+'</div>';
+  }
+  function pGrades(){
+    return '<div class="screen">'+hd('الدرجات','آخر تحديث النهاردة',  'p/home')+
+      '<div class="body">'+SUBJ.map(function(s){
+        return '<div class="card"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:13.5px;color:var(--ink)">'+s[0]+'</b>'+
+          '<span class="chip info" style="margin-inline-start:auto">'+s[3]+'</span></div>'+
+          '<small style="display:block;font-size:10.5px;color:var(--soft);margin-top:4px">'+s[1]+'</small>'+
+          '<div class="bar"><i style="width:'+s[2]+'%"></i></div>'+
+          '<div style="display:flex;justify-content:space-between;margin-top:7px"><small style="font-size:10.5px;color:var(--soft)">'+s[2]+'٪</small><small style="font-size:10.5px;color:var(--soft)">من ١٠٠</small></div></div>';
+      }).join('')+'</div>'+nav(PNAV,'p/grades')+'</div>';
+  }
+  function pAtt(){
+    return '<div class="screen">'+hd('الحضور','آخر ٤ حصص','p/home')+
+      '<div class="body"><div class="stats" style="margin-bottom:12px">'+
+        '<div class="stat"><b>٩٢٪</b><small>نسبة الحضور</small></div>'+
+        '<div class="stat"><b>٢٣</b><small>حصة حضرها</small></div>'+
+        '<div class="stat"><b>٢</b><small>غياب</small></div></div>'+
+      ATT.map(function(a){
+        return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.cal,18)+'</span><span><b>'+a[0]+'</b><small>'+a[1]+'</small></span>'+
+          '<span class="chip '+a[3]+'" style="margin-inline-start:auto">'+a[2]+'</span></div>';
+      }).join('')+'</div>'+nav(PNAV,'p/home')+'</div>';
+  }
+  function pSubs(){
+    return '<div class="screen">'+hd('الاشتراك','الباقة والمدفوعات','p/home')+
+      '<div class="body"><div class="card"><div style="display:flex;align-items:center;gap:10px">'+
+        '<b style="font-size:14px;color:var(--title)">الباقة الشهرية</b><span class="chip ok" style="margin-inline-start:auto">نشطة</span></div>'+
+        '<p style="margin:8px 0 0;font-size:11.5px;color:var(--muted);line-height:1.8">٣ كورسات + متابعة أسبوعية + تقارير لولي الأمر.</p>'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">'+
+          '<b style="font-size:20px;color:var(--title)">٣٥٠ ج.م</b><small style="font-size:10.5px;color:var(--soft)">كل شهر</small></div>'+
+        '<button class="cta" data-act="soon">ادفع الاشتراك</button></div>'+
+      '<div class="sec"><b>سجل المدفوعات</b><span>٣ فواتير</span></div>'+
+      PAYS.map(function(p){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.card,18)+'</span><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="chip '+p[3]+'" style="margin-inline-start:auto">'+p[2]+'</span></div>'; }).join('')+
+      '<p class="hint">الدفع الإلكتروني هيتوصل بنفس طريقة المنصة قبل التشغيل.</p></div>'+nav(PNAV,'p/subs')+'</div>';
+  }
+  function pAlerts(){
+    var N=[['امتحان رياضيات يوم الخميس','الساعة ٦:٠٠ م — مطلوب مراجعة الفصل التاني','info'],['تقرير الأسبوع جاهز','معدل زياد ٨٥٪ بزيادة ٤ نقط','ok'],['فاتورة يناير','التجديد يوم ٥ يناير','warn']];
+    return '<div class="screen">'+hd('الإشعارات','٣ إشعارات','p/home')+
+      '<div class="body">'+N.map(function(n){
+        return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.bell,18)+'</span><span><b>'+n[0]+'</b><small>'+n[1]+'</small></span>'+
+          '<span class="chip '+n[2]+'" style="margin-inline-start:auto">جديد</span></div>';
+      }).join('')+'</div>'+nav(PNAV,'p/alerts')+'</div>';
+  }
+
+  /* ---------- المدرس ---------- */
+  function tHome(){
+    return '<div class="screen">'+hd('واجهة المدرس','كل اللي بيخص كورساتك')+
+      '<div class="body"><div class="card"><div class="prof"><span class="av">أ</span><div><b>'+TEACH.name+'</b><small>'+TEACH.subject+' · مدرس بالخطوة أكاديمي</small></div></div>'+
+        '<div class="stats" style="margin-top:14px"><div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.courses+'</b><small>كورسات</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.students+'</b><small>طالب</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>'+TEACH.earn+'</b><small>أرباح الشهر</small></div></div></div>'+
+      '<div class="sec"><b>حصص النهاردة</b><span>٢ حصص</span></div>'+
+      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — الحركة في اتجاه واحد</b><small>٤:٣٠ م · ثانية ثانوي · ٤٦ طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
+      '<div class="row" style="cursor:default"><span class="ic">'+ic(I.play,18)+'</span><span><b>الفيزياء — العزم والقصور</b><small>٧:٠٠ م · ثالثة ثانوي · ٣٨ طالب</small></span><span class="chip info" style="margin-inline-start:auto">مجدولة</span></div>'+
+      '<div class="sec"><b>إجراءات سريعة</b><span></span></div>'+
+      '<button class="row" data-go="t/upload"><span class="ic">'+ic(I.up,18)+'</span><span><b>رفع محتوى / واجب</b><small>درس جديد أو امتحان لطلابك</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '<button class="row" data-go="t/students"><span class="ic">'+ic(I.users,18)+'</span><span><b>متابعة الطلاب</b><small>تقدم كل طالب ونسب الحضور</small></span><span class="end">'+ic(I.arrow,15)+'</span></button>'+
+      '</div>'+nav(TNAV,'t/home')+'</div>';
+  }
+  function tCourses(){
+    return '<div class="screen">'+hd('كورساتي','٣ كورسات','t/home')+
+      '<div class="body">'+TCOURSES.map(function(c){
+        return '<div class="card"><div style="display:flex;align-items:center;gap:10px"><b style="font-size:13.5px;color:var(--ink)">'+c[0]+'</b></div>'+
+          '<small style="display:block;font-size:10.5px;color:var(--soft);margin-top:5px">'+c[1]+' طالب · '+c[2]+' حصة</small>'+
+          '<div style="display:flex;gap:8px;margin-top:12px">'+
+            '<button class="cta ghost" style="margin:0;flex:1;padding:11px;font-size:11.5px" data-act="soon">إدارة الكورس</button>'+
+            '<button class="cta" style="margin:0;flex:1;padding:11px;font-size:11.5px" data-go="t/upload">رفع محتوى</button></div></div>';
+      }).join('')+'</div>'+nav(TNAV,'t/courses')+'</div>';
+  }
+  function tStudents(){
+    return '<div class="screen">'+hd('طلابي','١٢٤ طالب','t/home')+
+      '<div class="body">'+TSTUD.map(function(s){
+        return '<div class="card" style="padding:13px"><div style="display:flex;align-items:center;gap:11px">'+
+          '<span class="av" style="width:38px;height:38px;flex:0 0 38px;font-size:14px">'+s[0].charAt(0)+'</span>'+
+          '<div style="flex:1;min-width:0"><b style="display:block;font-size:12.5px;color:var(--ink)">'+s[0]+'</b>'+
+          '<small style="display:block;font-size:10px;color:var(--soft);margin-top:2px">'+s[1]+'</small></div>'+
+          '<b style="font-size:12.5px;color:var(--blue-d)">'+s[2]+'٪</b></div>'+
+          '<div class="bar"><i style="width:'+s[2]+'%"></i></div></div>';
+      }).join('')+'</div>'+nav(TNAV,'t/students')+'</div>';
+  }
+  function tUpload(){
+    return '<div class="screen">'+hd('رفع محتوى','درس أو واجب جديد','t/courses')+
+      '<div class="body"><div class="card">'+
+        '<div class="fld"><label>عنوان الدرس</label><input id="f1" placeholder="مثال: الحركة في اتجاه واحد"></div>'+
+        '<div class="fld"><label>الكورس</label><select id="f2"><option>الفيزياء — ثانية ثانوي</option><option>الفيزياء — ثالثة ثانوي</option><option>الفيزياء — تأسيس</option></select></div>'+
+        '<div class="fld"><label>ملاحظات للطلاب</label><textarea id="f3" placeholder="اللي محتاجين يركزوا عليه"></textarea></div>'+
+        '<button class="cta" data-act="publish">انشر الدرس</button>'+
+        '<button class="cta ghost" data-act="soon">إضافة واجب</button></div>'+
+      '<p class="hint">رفع الفيديو نفسه بيتم من المنصة بعد ما الدرس يتنشر.</p></div>'+nav(TNAV,'t/home')+'</div>';
+  }
+  function tEarn(){
+    return '<div class="screen">'+hd('الأرباح','ملخص الشهر','t/home')+
+      '<div class="body"><div class="card" style="text-align:center"><small style="font-size:11px;color:var(--soft)">إجمالي أرباح ديسمبر</small>'+
+        '<div style="font-size:28px;font-weight:700;color:var(--title);margin-top:6px">١٬٤٠٠ <span style="font-size:14px;color:var(--soft)">ج.م</span></div>'+
+        '<div class="stats" style="margin-top:14px"><div class="stat" style="box-shadow:none;background:#f7fafe"><b>٤٦</b><small>اشتراك</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>٦٥٪</b><small>نصيبك</small></div>'+
+        '<div class="stat" style="box-shadow:none;background:#f7fafe"><b>٥ يناير</b><small>التحويل</small></div></div></div>'+
+      '<div class="sec"><b>التحويلات</b><span>آخر ٣ شهور</span></div>'+
+      PAYS.map(function(p){ return '<div class="row" style="cursor:default"><span class="ic">'+ic(I.money,18)+'</span><span><b>'+p[0]+'</b><small>'+p[1]+'</small></span><span class="chip '+p[3]+'" style="margin-inline-start:auto">'+p[2]+'</span></div>'; }).join('')+
+      '</div>'+nav(TNAV,'t/earnings')+'</div>';
+  }
+
+  var V={'start':start,'p/home':pHome,'p/grades':pGrades,'p/att':pAtt,'p/subs':pSubs,'p/alerts':pAlerts,
+         't/home':tHome,'t/courses':tCourses,'t/students':tStudents,'t/upload':tUpload,'t/earnings':tEarn};
+
+  function route(){ return (location.hash||'').replace(/^#\/?/,'') || 'start'; }
+  function go(r){ location.hash = '#/'+r; }
+  function render(){
+    var r=route(); if(!V[r]) r='start';
+    var old=app.querySelector('.screen');
+    if(old){ var g=old.cloneNode(true); g.classList.add('scr-out'); g.style.pointerEvents='none'; app.appendChild(g); setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); },240); }
+    app.insertAdjacentHTML('beforeend', V[r]());
+    var cur=app.querySelectorAll('.screen'); if(cur.length>1){ /* keep the newest on top */ }
+  }
+  document.addEventListener('click', function(e){
+    var t=e.target.closest('[data-go],[data-act]'); if(!t) return;
+    if(t.hasAttribute('data-go')){ e.preventDefault(); go(t.getAttribute('data-go')); return; }
+    var a=t.getAttribute('data-act');
+    if(a==='soon') toast('هيتوصل قريب — الشاشة دي جاهزة للربط');
+    if(a==='publish'){
+      var v=document.getElementById('f1');
+      if(!v || !v.value.trim()){ toast('اكتب عنوان الدرس الأول'); return; }
+      toast('الدرس اتنشر — الطلاب هيتنبهوا');
+      v.value='';
+    }
+  });
+  window.addEventListener('hashchange', render);
+  render();
+})();
+</script>
+</body>
+</html>
