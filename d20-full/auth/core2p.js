@@ -4,7 +4,7 @@
   var V = window.V || {};
   var LOGO = V.logo || '../../assets/opt/logo-mark.png';
   var app = document.getElementById('app');
-  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup' };
+  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup', chips:true };
 
   var LINE = {
     back:'<path d="M9 6l6 6-6 6"/>',
@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','account','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','account','signup','otp','stage','login','forgot','done','chat'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   /* replace مش push: المسار كله بياخد خطوة واحدة في الهيستوري، فالرجوع من المنصة
      ميرجعش على شاشة الكود ولا أي شاشة تانية من مسار الدخول */
@@ -460,6 +460,72 @@
     paintReqs();
   }
 
+  /* ---- المساعد الذكي: بار سفلي + شاشة شات ---- */
+  var AI_ICON = '<path d="M12 3.6l1.85 4.5 4.5 1.85-4.5 1.85L12 16.3l-1.85-4.5L5.65 9.95l4.5-1.85z"/><path d="M17.9 15.3l.85 2.05 2.05.85-2.05.85-.85 2.05-.85-2.05-2.05-.85 2.05-.85z"/>';
+  var BARI = [
+    ['home','الرئيسية','<path d="M4 10.6 12 4.2l8 6.4V20a1 1 0 0 1-1 1h-4.2v-6H9.2v6H5a1 1 0 0 1-1-1z"/>'],
+    ['courses','كورساتي','<rect x="3.2" y="6.4" width="12.6" height="11.2" rx="3"/><path d="M15.8 10.8l4.6-2.7v7.8l-4.6-2.7z"/>'],
+    ['explore','استكشف','<circle cx="9" cy="8.4" r="3.1"/><path d="M3.4 19c.8-2.9 2.9-4.5 5.6-4.5s4.8 1.6 5.6 4.5"/><circle cx="17.4" cy="9.6" r="2.3"/><path d="M16.6 14.7c2.2.2 3.7 1.6 4.2 4.1"/>'],
+    ['account','حسابي','<circle cx="12" cy="8.2" r="3.5"/><path d="M5.2 19.4c1.2-3.1 3.8-4.8 6.8-4.8s5.6 1.7 6.8 4.8"/>']
+  ];
+  function barItem(it, active){
+    return '<button class="bar-i' + (active === it[0] ? ' on' : '') + '" data-act="barTab" data-v="' + it[0] + '">' +
+      svg(it[2], 21) + '<span>' + it[1] + '</span></button>';
+  }
+  function BAR(active){
+    var h = BARI.slice(0, 2).map(function(it){ return barItem(it, active); }).join('');
+    h += '<button class="bar-ai' + (active === 'ai' ? ' on' : '') + '" data-go="chat" aria-label="مساعد خطوة">' + svg(AI_ICON, 23) + '</button>';
+    h += BARI.slice(2).map(function(it){ return barItem(it, active); }).join('');
+    return '<nav class="bar">' + h + '</nav>';
+  }
+
+  var CH = [{a:1, t:'أهلاً بيك يا زياد\nأنا مساعد خطوة. أقدر أشرحلك أي درس، أرشّحلك كورس على مستواك، أو أجاوبك على أي سؤال عن المنصة.'}];
+  var CHIPS = ['اشرحلي درس بطريقة سهلة','رشّحلي كورس على مستواي','إيه نظام النقاط؟'];
+  var REPLIES = {
+    'اشرحلي درس بطريقة سهلة':'تمام. اكتبلي اسم الدرس أو المادة، وأنا هقسّمه لك ٣ أجزاء قصيرة، ومع كل جزء مثال من الواقع، وفي الآخر ٣ أسئلة أتأكد إنك فهمت.',
+    'رشّحلي كورس على مستواي':'على أساس مرحلتك، أرشّحلك «تأسيس الرياضيات» و«الإنجليزي — محادثة». الاتنين بيبدأوا من الصفر، ومع كل حصة ملف PDF وواجب قصير. تحب أفتحلك واحد فيهم؟',
+    'إيه نظام النقاط؟':'كل فيديو تخلّصه = +٢ نقطة، وكل ١٥ دقيقة على المنصة = +١ نقطة، و٣٦٥ نقطة = كورس مجاني. رصيدك وتاريخ نقاطك في صفحة «حسابي».'
+  };
+  function chList(){
+    var h = CH.map(function(m){ return '<div class="msg ' + (m.a ? 'a' : 'u') + '">' + m.t + '</div>'; }).join('');
+    if(S.chips) h += '<div class="chips">' + CHIPS.map(function(c){
+      return '<button class="chip" data-act="chatChip" data-v="' + c + '">' + c + '</button>'; }).join('') + '</div>';
+    return h;
+  }
+  function chScroll(){ var b = document.getElementById('chbody'); if(b) b.scrollTop = b.scrollHeight; }
+  function pushMsg(a, text){
+    S.chips = false;
+    CH.push({a: !!a, t: text});
+    var b = document.getElementById('chbody'); if(!b) return;
+    b.innerHTML = chList() + '<div class="typing"><i></i><i></i><i></i></div>';
+    chScroll();
+  }
+  function replyFor(v){
+    var r = REPLIES[v] || 'وصلني سؤالك. أقدر أساعدك في الكورسات والاشتراك والنقاط، أو أشرحلك أي درس خطوة بخطوة — قوللي أكتر عن اللي محتاجه.';
+    setTimeout(function(){
+      var b = document.getElementById('chbody'); if(!b) return;
+      CH.push({a:true, t:r});
+      b.innerHTML = chList();
+      chScroll();
+    }, 950);
+  }
+
+  VIEW.chat = function(){
+    return '<div class="screen ch">' +
+      '<div class="ch-hd">' + backBtn('home') +
+        '<span class="ch-av"><img src="../../assets/opt/logo-circle.png" alt=""></span>' +
+        '<div class="ch-id"><b>مساعد خطوة<span class="ch-live"><i></i>متصل الآن</span></b>' +
+          '<small>مساعدك الذكي — بيفهم مصري</small></div>' +
+      '</div>' +
+      '<div class="ch-body" id="chbody">' + chList() + '</div>' +
+      '<div class="ch-in">' +
+        '<input id="chText" class="ch-fld" placeholder="اكتب رسالتك…" autocomplete="off">' +
+        '<button class="ch-send" data-act="chatSend" aria-label="إرسال">' + svg('<path d="M20.4 3.6 3.2 10.4l6.6 2.3 2.3 6.6z"/><path d="M20.4 3.6 9.8 12.7"/>', 19) + '</button>' +
+      '</div>' +
+      BAR('ai') +
+    '</div>';
+  };
+
   var NO_ENTER = false;
   var ghostTimer = 0;
   function crossFade(){
@@ -592,6 +658,14 @@
   }
 
   var ACT = {
+    chatSend: function(){
+      var el = document.getElementById('chText'); if(!el) return;
+      var v = (el.value || '').trim(); if(!v) return;
+      el.value = '';
+      pushMsg(false, v); replyFor(v);
+    },
+    chatChip: function(v){ pushMsg(false, v); replyFor(v); },
+    barTab: function(){ toast('التنقل الحقيقي جوه المنصة — دي معاينة للبار'); },
     togglePass: function(v){
       var inp = document.getElementById(v); if(!inp) return;
       var show = inp.type === 'password';
@@ -688,6 +762,7 @@
   });
   document.addEventListener('keydown', function(e){
     var id = e.target.id || '';
+    if(id === 'chText' && e.key === 'Enter'){ e.preventDefault(); ACT.chatSend(); return; }
     if(/^o[0-3]$/.test(id) && e.key === 'Backspace' && !e.target.value){
       var n = parseInt(id.slice(1), 10);
       if(n > 0){ var pv = document.getElementById('o' + (n - 1)); if(pv){ pv.focus(); pv.value = ''; e.preventDefault(); } }
