@@ -22,7 +22,7 @@ body{font-family:'Noto Ar','Plex Ar',system-ui,sans-serif}
  --bar-fg:#08499a;--step-h:3px;--logo:106px;--r-sheet:28px;--r-toast:999px;--focus-ring:rgba(8,73,154,.08)}
 body{background:radial-gradient(70% 45% at 50% -6%,#eaf2ff 0%,transparent 62%),#fbfdff;background-attachment:fixed}
 .motif{position:absolute;inset:0;background:radial-gradient(45% 30% at 50% 8%,rgba(20,97,196,.09),transparent 70%)}
-.screen{animation:rise .46s cubic-bezier(.22,.9,.2,1) both}
+.screen{animation:rise .54s cubic-bezier(.22,1,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .title{letter-spacing:-1.5px;line-height:1.18}
 .sub{font-size:13px;line-height:1.85}
@@ -86,7 +86,20 @@ body{background:radial-gradient(70% 45% at 50% -6%,#eaf2ff 0%,transparent 62%),#
 .cd{font-family:'Plex L';font-size:11px;color:#93a3b8;margin-inline-start:4px}
 .stg{border-radius:18px}
 .stg.on{background:linear-gradient(150deg,#1461c4,#08499a);border-color:transparent;box-shadow:0 20px 36px -26px rgba(8,73,154,.8)}
-.social{border-radius:999px;background:#f6f9fe;border:1px solid #e9f0fa}
+.social{border-radius:999px;background:#f6f9fe;border:1px solid #e9f0fa;transition:background .24s ease,color .24s ease,border-color .24s ease,transform .24s ease}
+.social.apple{background:#000;border-color:#000;color:#fff}
+.social.apple span{color:#fff}
+.social.google{background:#fff;border:1px solid #e6ecf5}
+/* شاشة: عندك حساب؟ */
+.qa-list{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.qa-card{display:flex;align-items:center;gap:14px;width:100%;padding:18px 16px;border-radius:22px;background:#fff;
+ border:1px solid var(--line);box-shadow:0 12px 30px -22px rgba(8,45,96,.55);text-align:right;cursor:pointer;font:inherit;
+ transition:transform .22s cubic-bezier(.2,.85,.2,1),box-shadow .22s ease}
+.qa-card:active{transform:scale(.985)}
+.qa-ic{width:46px;height:46px;border-radius:15px;background:#eef4fd;color:#0a5cb8;display:grid;place-items:center;flex:0 0 auto}
+.qa-tx b{display:block;font-size:15px;font-weight:700;color:var(--title-ink)}
+.qa-tx small{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+.qa-ch{margin-inline-start:auto;color:#a8bcd4;display:flex}
 .primary{border-radius:999px;transition:transform .22s cubic-bezier(.2,.9,.2,1),box-shadow .22s}
 .primary:active{transform:scale(.985)}
 .foot{color:#93a3b8}
