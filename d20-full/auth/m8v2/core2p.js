@@ -100,13 +100,12 @@
     play:'<circle cx="12" cy="12" r="8.4"/><path d="M10.4 8.4l5.8 3.6-5.8 3.6z"/>',
     star:'<path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.8l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>'
   };
+  /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['books', 58,  -2, 208,   7],
-    ['cap',   -10,  60, 200,   6],
-    ['pen',    64,  58, 188, -10],
-    ['bulb',    6,  20,  96,   4],
-    ['star',   74,  26,  72, -12],
-    ['play',   42,  74,  86,  -6]
+    ['play',    3,  11,  62,  -6],
+    ['books',  56,   4, 148,   6],
+    ['cap',    -9,  60, 150,   5],
+    ['pen',    62,  57, 138,  -9]
   ];
   function doodles(){
     return DD.map(function(d, i){
@@ -117,7 +116,7 @@
     return '<div class="splash lds">' +
       '<div class="lds-bg">' + doodles() + '</div>' +
       '<div class="lds-in">' +
-        '<img class="lds-logo" src="../../assets/opt/logo.png" alt="الخطوة أكاديمي">' +
+        '<img class="lds-logo" src="../../assets/opt/logo-word-hd.png" alt="الخطوة أكاديمي">' +
         '<span class="lds-bar"><i></i></span>' +
       '</div>' +
     '</div>';
@@ -459,15 +458,20 @@
 
   function splashOut(){
     var sp = document.querySelector('.splash.lds');
-    if(!sp){ NO_ENTER = true; go('home'); return; }
-    document.body.appendChild(sp);
-    void sp.offsetWidth;
     NO_ENTER = true;
     go('home');
+    var home = document.querySelector('#app .splash.s8');
+    if(!sp || !home) return;
+    /* السبليش يفضل تحت والهوم الكحلي يطلع فوقه من تحت — مفيش fade للشاشة كلها */
+    app.insertBefore(sp, home);
+    void sp.offsetWidth;
+    home.style.animation = 'none';
+    void home.offsetWidth;
+    home.style.animation = 'ldsRise .66s cubic-bezier(.22,.9,.2,1) both';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       sp.classList.add('lds-out');
     }); });
-    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 820);
+    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 780);
   }
 
   function paintType(){
