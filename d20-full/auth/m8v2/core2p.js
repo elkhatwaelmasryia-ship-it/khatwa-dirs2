@@ -102,10 +102,10 @@
   };
   /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['play',    1,   5, 172,  -6],
-    ['books',  50,   5, 186,   4],
-    ['cap',     1,  64, 186,   3],
-    ['pen',    50,  66, 172,  -6]
+    ['play',   -3,   5, 158,  -8],
+    ['books',  60,  12, 164,   7],
+    ['cap',    -2,  58, 164,   5],
+    ['pen',    62,  64, 158,  -7]
   ];
   function doodles(){
     return DD.map(function(d, i){
@@ -268,20 +268,24 @@
   };
 
   VIEW.account = function(){
-    return '<div class="screen qa">' +
+    return '<div class="screen fk-scr">' +
       backBtn('type') +
       '<h2 class="title">عندك حساب؟</h2>' +
-      '<p class="sub">اختار وهنكمّل على طول.</p>' +
-      '<div class="qa-list">' +
-        '<button class="qa-card" data-go="login">' +
-          '<span class="qa-ic">' + svg(LINE.user, 22) + '</span>' +
-          '<span class="qa-tx"><b>عندي حساب</b><small>ادخل برقم موبايلك وكلمة السر</small></span>' +
-          '<span class="qa-ch">' + svg(LINE.back, 18) + '</span>' +
+      '<p class="sub">اختار خطوتك وهنكمّل معاك.</p>' +
+      '<div class="fk">' +
+        '<svg class="fk-svg" viewBox="0 0 360 560" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
+          '<path class="fk-stem" d="M180 560V300" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
+          '<path class="fk-br" d="M180 300C180 250 130 236 92 208" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
+          '<path class="fk-br fk-br2" d="M180 300C180 250 230 236 268 208" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle class="fk-dot" cx="180" cy="300" r="6" fill="#0a5cb8"/>' +
+        '</svg>' +
+        '<button class="fk-btn fk-l" data-act="pick" data-v="login">' +
+          '<span class="fk-node">' + svg(LINE.user, 30) + '</span>' +
+          '<span class="fk-t"><b>عندي حساب</b><small>ادخل بموبايلك</small></span>' +
         '</button>' +
-        '<button class="qa-card" data-go="signup">' +
-          '<span class="qa-ic">' + svg('<path d="M12 5v14M5 12h14"/>', 22) + '</span>' +
-          '<span class="qa-tx"><b>معنديش حساب</b><small>اعمل حساب جديد في دقيقة</small></span>' +
-          '<span class="qa-ch">' + svg(LINE.back, 18) + '</span>' +
+        '<button class="fk-btn fk-r" data-act="pick" data-v="signup">' +
+          '<span class="fk-node">' + svg('<path d="M12 5v14M5 12h14"/>', 30) + '</span>' +
+          '<span class="fk-t"><b>حساب جديد</b><small>ابدأ في دقيقة</small></span>' +
         '</button>' +
       '</div>' +
     '</div>';
@@ -613,6 +617,11 @@
       });
     },
     typeNext: function(){ go('account'); },
+    pick: function(v){
+      var b = document.querySelector('.fk-btn[data-v="' + v + '"]');
+      if(b) b.classList.add('on');
+      setTimeout(function(){ go(v); }, 230);
+    },
     typeGo: function(v){ S.type = v; go('signup'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
