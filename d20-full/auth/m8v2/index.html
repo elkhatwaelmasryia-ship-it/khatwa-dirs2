@@ -149,7 +149,7 @@ body{background:radial-gradient(70% 45% at 50% -6%,#eaf2ff 0%,transparent 62%),#
 .r-go svg{transform:scaleX(-1)}
 
 /* ---- type: typographic (light) ---- */
-.screen.typo{padding:22px 20px 30px;color:var(--ink);overflow:hidden;background:none}
+.screen.typo{padding:22px 22px 30px;color:var(--ink);overflow:hidden;background:none}
 .typo .tbar{display:flex;align-items:center;gap:10px;margin:0 0 6px}
 .typo .tbar .back{margin:0}
 .typo-brand{display:flex;align-items:center;gap:8px}
@@ -357,38 +357,41 @@ body.reveal-on .screen{animation:none!important}
 /* official logo lockups (from khatwa-logo-official.pdf) */
 .brand img.lock{width:auto;height:46px;object-fit:contain;filter:none}
 .typo-brand img.lock2{width:auto;height:40px;object-fit:contain;filter:none}
+.ty-tb .typo-brand{line-height:0}
+.ty-tb .typo-brand img.lock2{height:54px}
 .lds-bar{margin-top:38px}
 /* ---- type: three choice cards ---- */
 .ty-h{margin:16px 0 0;font-size:27px;font-weight:700;letter-spacing:-1.1px;color:#071f3f}
-.ty-s{margin:8px 0 20px;font-size:13px;line-height:1.9;color:#7b8ea6}
-.ty-list{display:flex;flex-direction:column;gap:12px}
-.ty-c{display:flex;align-items:center;gap:13px;width:100%;text-align:right;font-family:inherit;cursor:pointer;
- background:#fff;border:1px solid #e9f0fa;border-radius:20px;padding:15px 16px;
+.ty-s{margin:6px 0 0;font-size:14px;line-height:1.9;color:#64778e}
+.ty-list{display:flex;flex-direction:column;gap:14px;margin-top:11px}
+.ty-c{display:flex;align-items:center;gap:14px;width:100%;text-align:right;font-family:inherit;cursor:pointer;
+ background:#fff;border:1px solid #e9f0fa;border-radius:26px;padding:12px 16px;
  box-shadow:0 18px 34px -32px rgba(8,23,43,.55);
  transition:background .26s,border-color .26s,box-shadow .26s,transform .2s cubic-bezier(.2,.9,.2,1);
  animation:tyIn .44s cubic-bezier(.22,.9,.2,1) both}
 @keyframes tyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .ty-c:active{transform:scale(.985)}
-.ty-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
- background:#f2f7fe;color:#0a5cb8;transition:background .26s,color .26s}
+.ty-av{width:62px;height:62px;border-radius:50%;overflow:hidden;display:grid;place-items:center;flex:0 0 auto;
+ background:#e9f1fb;transition:background .26s,box-shadow .26s}
+.ty-av svg{width:62px;height:62px;display:block}
 .ty-tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
-.ty-tx b{font-size:15.5px;font-weight:700;color:#08172b;letter-spacing:-.3px;transition:color .26s}
-.ty-tx small{font-size:11.5px;color:#8ba0b8;line-height:1.55}
-.ty-r{width:22px;height:22px;flex:0 0 auto;display:grid;place-items:center;color:#08499a;opacity:0;transform:scale(.5);
+.ty-tx b{font-size:16px;font-weight:700;color:#08172b;letter-spacing:-.3px;transition:color .26s}
+.ty-tx small{font-size:12.5px;color:#6b7f94;line-height:1.55}
+.ty-r{width:22px;height:22px;flex:0 0 auto;display:grid;place-items:center;color:#3c7bc0;opacity:0;transform:scale(.5);
  transition:opacity .2s ease,transform .26s cubic-bezier(.3,1.5,.5,1)}
-.ty-c.on{background:linear-gradient(180deg,#f8fbff,#eef6ff);border-color:#b9d2f2;
- box-shadow:inset 0 0 0 1.5px #08499a,0 24px 44px -32px rgba(8,73,154,.6)}
+.ty-c.on{background:#edf3fa;border-color:#3c7bc0;
+ box-shadow:inset 0 0 0 1.2px #3c7bc0,0 20px 38px -32px rgba(60,123,192,.55)}
 .ty-c.on .ty-r{opacity:1;transform:none}
-.ty-c.on .ty-av{background:#e2edfd;color:#08499a}
+.ty-c.on .ty-av{background:#dfeafa;color:#08499a}
 .ty-c.on .ty-tx b{color:#08499a}
-.ty-cta{margin-top:26px}
-.ty-tb{position:relative;justify-content:center}
-.ty-tb .back{position:absolute;right:0;top:50%;transform:translateY(-50%);margin:0}
-.ty-h1{font-size:22.5px;letter-spacing:-.6px;margin:12px 0 0}
+.ty-cta{margin-top:21px;background:linear-gradient(180deg,#4f90dd,#2a6cbe 58%,#1d5aa8);box-shadow:0 16px 30px -18px rgba(8,73,154,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.ty-tb{position:relative;justify-content:center;padding-top:31px;align-items:flex-start}
+.ty-tb .back{position:absolute;right:0;top:0;transform:none;margin:0}
+.ty-h1{font-size:24.5px;letter-spacing:-.6px;margin:4px 0 0}
 .ty .ty-h1,.ty .ty-s{text-align:center}
 .ty-r svg{stroke-width:2.5}
-.demo{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:12.5px;font-weight:600;color:#8ea3bb;cursor:pointer;padding:6px 10px}
-.ty-foot{margin:16px 0 0}
+.demo{display:block;margin:26px auto 0;background:none;border:0;font:inherit;font-size:13.5px;font-weight:600;color:#8ea3bb;cursor:pointer;padding:6px 10px}
+.ty-foot{margin:13px 0 0;font-size:15px}
 .ty-grow{flex:1;min-height:20px}
 /* ---- smoother screen entrance ---- */
 .screen{animation:scr .38s cubic-bezier(.22,.9,.2,1) both;will-change:opacity,transform}
