@@ -88,7 +88,7 @@ body{background:radial-gradient(70% 45% at 50% -6%,#eaf2ff 0%,transparent 62%),#
 .stg.on{background:linear-gradient(150deg,#1461c4,#08499a);border-color:transparent;box-shadow:0 20px 36px -26px rgba(8,73,154,.8)}
 .social{border-radius:999px;background:#f6f9fe;border:1px solid #e9f0fa;transition:background .24s ease,color .24s ease,border-color .24s ease,transform .24s ease}
 /* شاشة الاختيار: الخطوة بتتفرّع */
-.fk{position:relative;width:100%;max-width:360px;margin:78px auto 0;height:400px}
+.fk{position:relative;width:100%;max-width:360px;margin:6px auto 0;height:560px}
 .fk-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .fk-stem,.fk-br{stroke-dasharray:300;stroke-dashoffset:300}
 .fk-stem{animation:fkDraw .55s .06s cubic-bezier(.4,0,.2,1) forwards}
@@ -97,17 +97,17 @@ body{background:radial-gradient(70% 45% at 50% -6%,#eaf2ff 0%,transparent 62%),#
 @keyframes fkDraw{to{stroke-dashoffset:0}}
 .fk-dot{opacity:0;animation:fkDot .4s .42s ease forwards}
 @keyframes fkDot{from{opacity:0;r:0}to{opacity:1;r:6}}
-.fk-btn{position:absolute;top:32%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;
+.fk-btn{position:absolute;top:37.2%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:12px;
  background:none;border:0;padding:10px;font:inherit;cursor:pointer;
  opacity:0;animation:fkPop .5s .8s cubic-bezier(.2,.9,.25,1.06) forwards}
-.fk-l{left:19.4%}
-.fk-r{left:80.6%}
+.fk-l{left:25.6%}
+.fk-r{left:74.4%}
 @keyframes fkPop{from{opacity:0;transform:translate(-50%,-38%) scale(.72)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .fk-node{width:84px;height:84px;border-radius:50%;background:#fff;border:1.5px solid #dbe7f7;display:grid;place-items:center;color:#0a5cb8;
- box-shadow:0 6px 14px -14px rgba(8,45,96,.3);transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
+ box-shadow:0 10px 20px -18px rgba(8,45,96,.28);transition:background .22s ease,color .22s ease,border-color .22s ease,transform .22s ease}
 .fk-btn:active .fk-node{transform:scale(.95)}
 .fk-btn.on .fk-node{background:#0a5cb8;border-color:#0a5cb8;color:#fff;transform:scale(1.06)}
-.fk-t{position:relative;z-index:2;white-space:nowrap}
+.fk-t{position:relative;z-index:2;padding:3px 10px;white-space:nowrap}
 .fk-t b{display:block;font-size:14.5px;font-weight:700;color:var(--title-ink);text-align:center;white-space:nowrap}
 .fk-t small{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;text-align:center;white-space:nowrap}
 .social.apple{background:#000;border-color:#000;color:#fff}
