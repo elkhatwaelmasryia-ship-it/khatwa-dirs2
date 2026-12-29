@@ -102,10 +102,10 @@
   };
   /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['play',   -3,   5, 158,  -8],
-    ['books',  60,  12, 164,   7],
-    ['cap',    -2,  58, 164,   5],
-    ['pen',    62,  64, 158,  -7]
+    ['play',   0.8,  2.4, 152,  -8],
+    ['books', 57.5,  2.4, 160,   7],
+    ['cap',    0.8, 78,   160,   5],
+    ['pen',   58.5, 78.5, 152,  -7]
   ];
   function doodles(){
     return DD.map(function(d, i){
@@ -237,7 +237,7 @@
 
   VIEW.signup = function(){
     return '<div class="screen su">' +
-      backBtn('type') + steps(0) +
+      backBtn('account') + steps(0) +
       '<h2 class="title">إنشاء حساب</h2>' +
       '<p class="sub">دقيقة واحدة وتكون جاهز تبدأ أول خطوة.</p>' +
       roleTabs() +
@@ -268,31 +268,32 @@
   };
 
   VIEW.account = function(){
-    return '<div class="screen fk-scr">' +
-      backBtn('type') +
-      '<h2 class="title">عندك حساب؟</h2>' +
-      '<p class="sub">اختار خطوتك وهنكمّل معاك.</p>' +
-      '<div class="fk">' +
-        '<svg class="fk-svg" viewBox="0 0 360 560" preserveAspectRatio="none" fill="none" aria-hidden="true">' +
-          '<path class="fk-stem" d="M180 560V300" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
-          '<path class="fk-br" d="M180 300C180 250 130 236 92 208" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
-          '<path class="fk-br fk-br2" d="M180 300C180 250 230 236 268 208" stroke="#c6d8f0" stroke-width="3" stroke-linecap="round"/>' +
-          '<circle class="fk-dot" cx="180" cy="300" r="6" fill="#0a5cb8"/>' +
-        '</svg>' +
-        '<button class="fk-btn fk-l" data-act="pick" data-v="login">' +
-          '<span class="fk-node">' + svg(LINE.user, 30) + '</span>' +
-          '<span class="fk-t"><b>عندي حساب</b><small>ادخل بموبايلك</small></span>' +
-        '</button>' +
-        '<button class="fk-btn fk-r" data-act="pick" data-v="signup">' +
-          '<span class="fk-node">' + svg('<path d="M12 5v14M5 12h14"/>', 30) + '</span>' +
-          '<span class="fk-t"><b>حساب جديد</b><small>ابدأ في دقيقة</small></span>' +
-        '</button>' +
+    var pk = S.pick || 'login';
+    var cards = [
+      ['login',  'عندي حساب', 'ادخل بموبايلك وكمّل من حيث وقفت', 'user'],
+      ['signup', 'حساب جديد', 'ابدأ في دقيقة واحدة وابدأ أول خطوة', 'plus']
+    ];
+    return '<div class="screen ty">' +
+      '<div class="tbar">' + backBtn('type') +
+        '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي"></div>' +
       '</div>' +
+      '<h2 class="ty-h">عندك حساب؟</h2>' +
+      '<p class="ty-s">اختار خطوتك وهنكمّل معاك على طول.</p>' +
+      '<div class="ty-list">' + cards.map(function(c, k){
+        return '<button class="ty-c' + (pk === c[0] ? ' on' : '') + '" data-act="pick" data-v="' + c[0] + '" style="animation-delay:' + (0.04 + k * 0.07).toFixed(2) + 's">' +
+          '<span class="ty-av">' + (c[3] === 'plus' ? svg('<path d="M12 5v14M5 12h14"/>', 23) : svg(LINE.user, 23)) + '</span>' +
+          '<span class="ty-tx"><b>' + c[1] + '</b><small>' + c[2] + '</small></span>' +
+          '<span class="ty-r"><i></i></span>' +
+        '</button>';
+      }).join('') + '</div>' +
+      '<button class="btn primary ty-cta" data-act="pickNext">' + (pk === 'signup' ? 'إنشاء حساب' : 'تسجيل الدخول') + '</button>' +
+      '<div class="ty-grow"></div>' +
     '</div>';
   };
 
   VIEW.login = function(){
     return shell(
+      backBtn('account') +
       '<div class="head">' + brand() + '</div>' +
       '<h2 class="title">نوّرت من تاني</h2>' +
       '<p class="sub">ادخل بحسابك وكمّل من حيث وقفت.</p>' +
@@ -618,11 +619,15 @@
     },
     typeNext: function(){ go('account'); },
     pick: function(v){
-      var b = document.querySelector('.fk-btn[data-v="' + v + '"]');
-      if(b) b.classList.add('on');
-      setTimeout(function(){ go(v); }, 230);
+      S.pick = v;
+      Array.prototype.forEach.call(document.querySelectorAll('.ty-c'), function(b){
+        b.classList.toggle('on', b.getAttribute('data-v') === v);
+      });
+      var cta = document.querySelector('.ty-cta');
+      if(cta) cta.textContent = (v === 'signup') ? 'إنشاء حساب' : 'تسجيل الدخول';
     },
-    typeGo: function(v){ S.type = v; go('signup'); },
+    pickNext: function(){ go(S.pick || 'login'); },
+    typeGo: function(v){ S.type = v; go('account'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
     stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } enterPlatform(); },
