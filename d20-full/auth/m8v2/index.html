@@ -387,7 +387,10 @@ body.reveal-on .screen{animation:none!important}
 .ty-foot{margin:16px 0 0}
 .ty-grow{flex:1;min-height:20px}
 /* ---- smoother screen entrance ---- */
-.screen{animation:scr .34s cubic-bezier(.22,.9,.2,1) both}
+.screen{animation:scr .38s cubic-bezier(.22,.9,.2,1) both;will-change:opacity,transform}
+.scr-out *{animation:none!important;transition:none!important}
+.scr-out{animation:scrOut .24s cubic-bezier(.4,0,.2,1) both!important}
+@keyframes scrOut{from{opacity:1}to{opacity:0}}
 @keyframes scr{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (min-width:560px){
   body{background:#eef3fa}

@@ -102,10 +102,10 @@
   };
   /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['play',   0.8,  2.4, 152,  -8],
-    ['books', 57.5,  2.4, 160,   7],
-    ['cap',    0.8, 78,   160,   5],
-    ['pen',   58.5, 78.5, 152,  -7]
+    ['play',   0.4,  1.6, 126,  -8],
+    ['books', 66.5,  1.6, 126,   7],
+    ['cap',    0.4, 82,   126,   5],
+    ['pen',   66.5, 82.5, 126,  -7]
   ];
   function doodles(){
     return DD.map(function(d, i){
@@ -428,10 +428,24 @@
   }
 
   var NO_ENTER = false;
+  var ghostTimer = 0;
+  function crossFade(){
+    var old = app.querySelector('.screen');
+    if(!old || old.classList.contains('splash')) return;
+    var g = old.cloneNode(true);
+    g.className = old.className + ' scr-out';
+    g.style.position = 'fixed';
+    g.style.top = '0'; g.style.left = '0'; g.style.right = '0'; g.style.bottom = '0';
+    g.style.zIndex = '60'; g.style.pointerEvents = 'none'; g.style.overflow = 'hidden';
+    document.body.appendChild(g);
+    clearTimeout(ghostTimer);
+    ghostTimer = setTimeout(function(){ if(g.parentNode) g.parentNode.removeChild(g); }, 260);
+  }
   function render(){
     clearTimers();
     var r = route();
     if(ROUTES.indexOf(r) < 0) r = 'splash';
+    if(!NO_ENTER) crossFade();
     app.innerHTML = VIEW[r]();
     document.body.setAttribute('data-screen', r);
     if(NO_ENTER){
