@@ -73,7 +73,7 @@
     return '<div class="screen">' + inner + '</div>';
   }
   function brand(){
-    return '<div class="brand"><img class="lock" src="../../assets/opt/logo-official.png" alt="الخطوة أكاديمي"></div>';
+    return '<div class="brand"><img class="lock" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي"></div>';
   }
   function backBtn(to){
     return '<button class="back" data-go="' + to + '" aria-label="رجوع">' + svg(LINE.back, 18) + '</button>';
@@ -102,10 +102,10 @@
   };
   /* ٤ أيقونات بس: كتب فوق يمين، طاقية تحت شمال، قلم تحت يمين، وعلامة التشغيل فوق شمال */
   var DD = [
-    ['play',    5,  12,  50,  -6],
-    ['books',  60,   7, 116,   6],
-    ['cap',     0,  63, 116,   5],
-    ['pen',    66,  60, 106,  -9]
+    ['play',    7,  13,  92,  -6],
+    ['books',  57,   6, 136,   5],
+    ['cap',     3,  61, 136,   4],
+    ['pen',    61,  57, 126,  -8]
   ];
   function doodles(){
     return DD.map(function(d, i){
@@ -116,7 +116,7 @@
     return '<div class="splash lds">' +
       '<div class="lds-bg">' + doodles() + '</div>' +
       '<div class="lds-in">' +
-        '<img class="lds-logo" src="../../assets/opt/logo-official.png" alt="الخطوة أكاديمي">' +
+        '<img class="lds-logo" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي">' +
         '<span class="lds-bar"><i></i></span>' +
       '</div>' +
     '</div>';
@@ -152,7 +152,7 @@
   VIEW.type = function(){
     return '<div class="screen ty">' +
       '<div class="tbar">' + backBtn('home') +
-        '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official.png" alt="الخطوة أكاديمي"></div>' +
+        '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي"></div>' +
       '</div>' +
       '<h2 class="ty-h">أهلاً بيك!</h2>' +
       '<p class="ty-s">اختار طريقك معانا، وهنظبط تجربتك على مقاسك.</p>' +
@@ -173,7 +173,7 @@
   function tIdx(){ var i = 0; TYPES.forEach(function(c, k){ if(c[0] === S.type) i = k; }); return i; }
   function tbar8(){
     return '<div class="tbar">' + backBtn('home') +
-      '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official.png" alt="الخطوة أكاديمي"></div></div>';
+      '<div class="typo-brand"><img class="lock2" src="../../assets/opt/logo-official-v2.png?v=2" alt="الخطوة أكاديمي"></div></div>';
   }
   var BUST = '<circle cx="40" cy="26" r="16"/><path d="M40 44c-20 0-32 16-32 44v42h64v-42c0-28-12-44-32-44z"/>';
   var SIL = {
@@ -467,11 +467,11 @@
     void sp.offsetWidth;
     home.style.animation = 'none';
     void home.offsetWidth;
-    home.style.animation = 'ldsRise .66s cubic-bezier(.22,.9,.2,1) both';
+    home.style.animation = 'ldsRise .8s cubic-bezier(.33,0,.15,1) both';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       sp.classList.add('lds-out');
     }); });
-    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 780);
+    setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 900);
   }
 
   function paintType(){
