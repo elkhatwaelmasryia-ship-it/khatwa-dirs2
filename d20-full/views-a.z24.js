@@ -604,7 +604,7 @@ V.home = function(){
   const max = Math.max.apply(null, DB.week.map(w => w.v));
   const feat = DB.packages.filter(p => p.featured)[0];
   const others = DB.packages.filter(p => !p.featured);
-  const HOME_PHOTO = ['phy3', 'statics', 'engchem'];
+  const HOME_PHOTO = ['math', 'py', 'ar'];
   const homePkgs = function(){
     const ph = HOME_PHOTO.map(function(id){ return DB.packages.filter(function(p){ return p.id === id; })[0]; }).filter(Boolean);
     return ph.slice(0, 2).concat([feat]).filter(Boolean);

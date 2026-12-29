@@ -650,7 +650,11 @@ const ACT = {
   },
   pkgInfo(id){
     const p = DB.packages.filter(x => x.id === id)[0];
-    if(!p) return;
+    if(!p){
+      const c0 = DB.courses.filter(x => x.id === id)[0];
+      if(c0){ go('course/' + c0.id); return; }
+      return;
+    }
     openSheet('<h3>' + p.title + '</h3>' +
       '<p class="small muted" style="margin:0 0 12px">' + p.sub + ' · ' + p.courses + ' كورسات · ' + p.hours + ' ساعة</p>' +
       '<div class="stack">' + p.items.map(i => '<div class="inline small" style="gap:8px">' + icon('check', 14) + '<span>' + i + '</span></div>').join('') + '</div>' +
