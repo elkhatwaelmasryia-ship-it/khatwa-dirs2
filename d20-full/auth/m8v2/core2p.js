@@ -4,7 +4,7 @@
   var V = window.V || {};
   var LOGO = V.logo || '../../assets/opt/logo-mark.png';
   var app = document.getElementById('app');
-  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup', chips:true };
+  var S = { name:'', phone:'', pass:'', pass2:'', type:'student', stage:'', terms:false, code:'', flow:'signup', chips:true, tab:'tab_home' };
 
   var LINE = {
     back:'<path d="M9 6l6 6-6 6"/>',
@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','account','signup','otp','stage','login','forgot','done','chat'];
+  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','account','signup','otp','stage','login','forgot','done','chat','tab_home','tab_courses','tab_explore','tab_account'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   /* replace مش push: المسار كله بياخد خطوة واحدة في الهيستوري، فالرجوع من المنصة
      ميرجعش على شاشة الكود ولا أي شاشة تانية من مسار الدخول */
@@ -57,11 +57,8 @@
         name: S.name, phone: S.phone, type: S.type, stage: S.stage, at: Date.now()
       }));
     }catch(e){}
-    var q = ['from=auth'];
-    if(S.type) q.push('t=' + encodeURIComponent(S.type));
-    if(S.stage) q.push('s=' + encodeURIComponent(S.stage));
-    /* replace: الرجوع من المنصة ميرجعش على مسار الدخول */
-    location.replace(PLATFORM_URL + '?' + q.join('&') + '#/home');
+    /* النسخة المربوطة: المنصة جوه نفس اللينك */
+    go('tab_home');
   }
   window.addEventListener('hashchange', render);
   var timers = [];
@@ -292,7 +289,7 @@
         '<span class="rq" id="rq-mix"><i>' + svg(LINE.check, 10) + '</i>حرف كبير ورمز</span>' +
         '<span class="rq" id="rq-match"><i>' + svg(LINE.check, 10) + '</i>كلمتا السر متطابقتين</span>' +
       '</div>' +
-      '<div class="check" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
+      '<div class="check' + (S.terms ? ' on' : '') + '" id="terms" data-act="toggleTerms"><span class="box">' + svg(LINE.check, 12) + '</span><span>أوافق على <b>الشروط والأحكام</b> و<b>سياسة الخصوصية</b>.</span></div>' +
       '<div class="su-bot">' +
         '<button class="btn primary" data-act="signup">التالي</button>' +
         '<p class="foot">عندك حساب بالفعل؟ <button class="link" data-go="login">سجّل الدخول</button></p>' +
@@ -469,7 +466,7 @@
     ['account','حسابي','<circle cx="12" cy="8.2" r="3.5"/><path d="M5.2 19.4c1.2-3.1 3.8-4.8 6.8-4.8s5.6 1.7 6.8 4.8"/>']
   ];
   function barItem(it, active){
-    return '<button class="bar-i' + (active === it[0] ? ' on' : '') + '" data-act="barTab" data-v="' + it[0] + '">' +
+    return '<button class="bar-i' + (active === it[0] ? ' on' : '') + '" data-go="tab_' + it[0] + '">' +
       svg(it[2], 21) + '<span>' + it[1] + '</span></button>';
   }
   function BAR(active){
@@ -510,9 +507,64 @@
     }, 950);
   }
 
+  function tbh(title){
+    return '<div class="tb-hd"><div class="tb-br"><img src="../../assets/opt/logo-mark.png" alt=""><span>الخطوة أكاديمي</span></div></div>' +
+      (title ? '<h1 class="tb-ttl">' + title + '</h1>' : '');
+  }
+  var COURSES = [
+    ['الفيزياء — الحركة في اتجاه واحد','د. أحمد الشريف',62,'٤ من ٨ حصص'],
+    ['الرياضيات — التأسيس','د. محمد أبو العينين',34,'٣ من ٩ حصص'],
+    ['الإنجليزي — محادثة','د. منى السيد',88,'٧ من ٨ حصص']
+  ];
+  function courseCard(c){
+    return '<div class="tb-card"><div class="tb-th"><span>' + c[0].split('—')[0].trim() + '</span></div>' +
+      '<div class="tb-cc"><b>' + c[0] + '</b><small>' + c[1] + '</small>' +
+      '<div class="tb-prog"><i style="width:' + c[2] + '%"></i></div>' +
+      '<span class="tb-meta">' + c[3] + ' · ' + c[2] + '٪</span></div></div>';
+  }
+  VIEW.tab_home = function(){
+    return '<div class="screen tb">' +
+      '<div class="tb-body">' + tbh('') +
+        '<div class="tb-hi"><b>أهلًا يا زياد</b><h1>كمّل خطوتك <em>النهاردة</em>.</h1></div>' +
+        '<div class="tb-hero"><small>تابع من حيث وقفت</small><b>الفيزياء — الحركة في اتجاه واحد</b>' +
+          '<div class="tb-prog"><i style="width:62%"></i></div>' +
+          '<div class="tb-hrow"><span>٦٢٪ · الحصة ٤ من ٨</span><button class="tb-play" data-act="soon">كمّل</button></div></div>' +
+        '<div class="tb-sec"><b>كورساتك</b><button class="tb-more" data-go="tab_courses">الكل</button></div>' +
+        courseCard(COURSES[0]) + courseCard(COURSES[1]) +
+      '</div>' + BAR('home') + '</div>';
+  };
+  VIEW.tab_courses = function(){
+    return '<div class="screen tb">' +
+      '<div class="tb-body">' + tbh('كورساتي') +
+        '<div class="tb-chips"><button class="on">الكل</button><button>قيد التقدم</button><button>مكتمل</button></div>' +
+        COURSES.map(courseCard).join('') +
+      '</div>' + BAR('courses') + '</div>';
+  };
+  VIEW.tab_explore = function(){
+    var cats = [['رياضيات','٢٤ كورس'],['فيزياء','١٨ كورس'],['إنجليزي','١٦ كورس'],['برمجة','١٢ كورس']];
+    return '<div class="screen tb">' +
+      '<div class="tb-body">' + tbh('استكشف') +
+        '<div class="tb-search">' + svg('<circle cx="11" cy="11" r="6.4"/><path d="M15.8 15.8 20 20"/>', 17) + '<span>دوّر على كورس أو مدرس…</span></div>' +
+        '<div class="tb-grid">' + cats.map(function(c){
+          return '<button class="tb-tile" data-act="soon"><b>' + c[0] + '</b><small>' + c[1] + '</small></button>'; }).join('') + '</div>' +
+      '</div>' + BAR('explore') + '</div>';
+  };
+  VIEW.tab_account = function(){
+    var rows = [['نقاطي','٣٦٥ نقطة = كورس مجاني'],['كورساتي','٣ كورسات'],['الإشعارات','٢ جديد'],['المساعدة والدعم','']];
+    return '<div class="screen tb">' +
+      '<div class="tb-body">' + tbh('حسابي') +
+        '<div class="tb-prof"><span class="tb-av">ز</span><div class="tb-pi"><b>زياد الشيّخ</b>' +
+          '<small>' + (S.type === 'parent' ? 'ولي أمر' : S.type === 'teacher' ? 'مدرس' : 'طالب') + ' — الصف الثالث الإعدادي</small></div>' +
+          '<span class="tb-pts">١٤٠ نقطة</span></div>' +
+        '<div class="tb-list">' + rows.map(function(r){
+          return '<button class="tb-row" data-act="soon"><b>' + r[0] + '</b><small>' + r[1] + '</small>' + svg('<path d="M9 6l6 6-6 6"/>', 16) + '</button>'; }).join('') + '</div>' +
+        '<button class="tb-out" data-go="splash">تسجيل الخروج</button>' +
+      '</div>' + BAR('account') + '</div>';
+  };
+
   VIEW.chat = function(){
     return '<div class="screen ch">' +
-      '<div class="ch-hd">' + backBtn('home') +
+      '<div class="ch-hd">' + backBtn(S.tab || 'tab_home') +
         '<span class="ch-av"><img src="../../assets/opt/logo-circle.png" alt=""></span>' +
         '<div class="ch-id"><b>مساعد خطوة<span class="ch-live"><i></i>متصل الآن</span></b>' +
           '<small>مساعدك الذكي — بيفهم مصري</small></div>' +
@@ -545,6 +597,7 @@
     var r = route();
     if(ROUTES.indexOf(r) < 0) r = 'splash';
     if(!NO_ENTER) crossFade();
+    if(r.indexOf('tab_') === 0) S.tab = r;
     app.innerHTML = VIEW[r]();
     document.body.setAttribute('data-screen', r);
     if(NO_ENTER){
@@ -658,6 +711,7 @@
   }
 
   var ACT = {
+    soon: function(){ toast('قريب جدًا — الشاشة دي بتتبني'); },
     chatSend: function(){
       var el = document.getElementById('chText'); if(!el) return;
       var v = (el.value || '').trim(); if(!v) return;
@@ -691,9 +745,7 @@
       if(code.length !== 4){ toast('اكتب الـ٤ أرقام'); return; }
       S.code = code;
       if(S.flow === 'reset'){ toast('الكود صح — تقدر تحط كلمة سر جديدة'); go('login'); return; }
-      if(S.flow === 'login'){ enterPlatform(); return; }
-      if(S.type === 'student'){ go('stage'); return; }
-      enterPlatform();
+      go('stage');
     },
     login: function(){
       var ph = document.getElementById('phone'), ps = document.getElementById('pass');
