@@ -18,7 +18,7 @@
     phone:'<rect x="5" y="2.8" width="14" height="18.4" rx="3"/><path d="M10.6 18.2h2.8"/>',
     shield:'<path d="M12 3.2l7 2.8v5.4c0 4.2-2.9 7.6-7 9.4-4.1-1.8-7-5.2-7-9.4V6z"/><path d="M9 12l2.2 2.2L15.4 10"/>',
     google:'<path fill="#4285F4" stroke="none" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.4z"/><path fill="#34A853" stroke="none" d="M12 22c2.7 0 4.9-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1a5.9 5.9 0 01-5.6-4.1H3.1v2.6A10 10 0 0012 22z"/><path fill="#FBBC05" stroke="none" d="M6.4 14a6 6 0 010-3.8V7.6H3.1a10 10 0 000 8.9L6.4 14z"/><path fill="#EA4335" stroke="none" d="M12 5.9c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 003.1 7.6L6.4 10A5.9 5.9 0 0112 5.9z"/>',
-    apple:'<path fill="#0b1420" stroke="none" d="M16.1 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.4zM14.3 5.6c.6-.7 1-1.7.9-2.6-.9.1-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2z"/>'
+    apple:'<path fill="currentColor" stroke="none" d="M16.1 12.7c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.8-1.5 0-2.8.9-3.6 2.2-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2 .8-1.2 1.2-2.3 1.2-2.4-.1 0-2.2-.9-2.2-3.4zM14.3 5.6c.6-.7 1-1.7.9-2.6-.9.1-1.9.6-2.5 1.3-.6.6-1 1.6-.9 2.5 1 .1 1.9-.5 2.5-1.2z"/>'
   };
 
   function svg(p, size){
@@ -39,7 +39,7 @@
     clearTimeout(toastEl._t); toastEl._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2300);
   }
 
-  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','signup','otp','stage','login','forgot','done'];
+  var ROUTES = ['splash','load1','load2','load3','home','type','type1','type2','type3','account','signup','otp','stage','login','forgot','done'];
   function route(){ return location.hash.replace('#/','') || 'splash'; }
   /* replace مش push: المسار كله بياخد خطوة واحدة في الهيستوري، فالرجوع من المنصة
      ميرجعش على شاشة الكود ولا أي شاشة تانية من مسار الدخول */
@@ -267,6 +267,26 @@
     '</div>';
   };
 
+  VIEW.account = function(){
+    return '<div class="screen qa">' +
+      backBtn('type') +
+      '<h2 class="title">عندك حساب؟</h2>' +
+      '<p class="sub">اختار وهنكمّل على طول.</p>' +
+      '<div class="qa-list">' +
+        '<button class="qa-card" data-go="login">' +
+          '<span class="qa-ic">' + svg(LINE.user, 22) + '</span>' +
+          '<span class="qa-tx"><b>عندي حساب</b><small>ادخل برقم موبايلك وكلمة السر</small></span>' +
+          '<span class="qa-ch">' + svg(LINE.back, 18) + '</span>' +
+        '</button>' +
+        '<button class="qa-card" data-go="signup">' +
+          '<span class="qa-ic">' + svg('<path d="M12 5v14M5 12h14"/>', 22) + '</span>' +
+          '<span class="qa-tx"><b>معنديش حساب</b><small>اعمل حساب جديد في دقيقة</small></span>' +
+          '<span class="qa-ch">' + svg(LINE.back, 18) + '</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  };
+
   VIEW.login = function(){
     return shell(
       '<div class="head">' + brand() + '</div>' +
@@ -289,8 +309,8 @@
       '<button class="btn primary" data-act="login">سجّل الدخول</button>' +
       '<div class="or"><i></i><span>أو</span><i></i></div>' +
       '<div class="socials">' +
-        '<button class="btn social" data-act="social" data-v="جوجل">' + solid(LINE.google, 18) + '<span>جوجل</span></button>' +
-        '<button class="btn social" data-act="social" data-v="أبل">' + solid(LINE.apple, 18) + '<span>أبل</span></button>' +
+        '<button class="btn social google" data-act="social" data-v="جوجل">' + solid(LINE.google, 18) + '<span>جوجل</span></button>' +
+        '<button class="btn social apple" data-act="social" data-v="أبل">' + solid(LINE.apple, 18) + '<span>أبل</span></button>' +
       '</div>' +
       '<p class="foot">معندكش حساب؟ <button class="link" data-go="signup">إنشاء حساب جديد</button></p>'
     );
@@ -592,7 +612,7 @@
         b.classList.toggle('on', b.getAttribute('data-v') === v);
       });
     },
-    typeNext: function(){ go('login'); },
+    typeNext: function(){ go('account'); },
     typeGo: function(v){ S.type = v; go('signup'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
     stage: function(v){ S.stage = v; render(); },
