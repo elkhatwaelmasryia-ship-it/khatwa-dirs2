@@ -116,7 +116,8 @@
     return '<div class="splash lds">' +
       '<div class="lds-bg">' + doodles() + '</div>' +
       '<div class="lds-in">' +
-        '<img class="lds-logo" src="../../assets/opt/logo-word-hd.png" alt="الخطوة أكاديمي">' +
+        '<img class="lds-logo" src="../../assets/opt/logo-word-blue.png" alt="الخطوة أكاديمي">' +
+        '<span class="lds-academy">ACADEMY</span>' +
         '<span class="lds-bar"><i></i></span>' +
       '</div>' +
     '</div>';
