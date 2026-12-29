@@ -388,22 +388,46 @@
     );
   };
 
+  var STG2 = [
+    ['إعدادي','١ · ٢ · ٣ إعدادي',['أولى إعدادي','تانية إعدادي','تالتة إعدادي']],
+    ['ثانوي','١ · ٢ · ٣ ثانوي',['أولى ثانوي','تانية ثانوي','تالتة ثانوي']],
+    ['طالب جامعي','كليات ومعاهد عليا',null],
+    ['أزهري','الثانوية الأزهرية',null],
+    ['طالب دبلومات','دبلوم فني وصحي',null],
+    ['معادلة مع د. أحمد الشيخ','معادلة دبلوم / معهد',['معادلة دبلوم','معادلة معهد']],
+    ['طالب تابع لأكاديمية الخطوة','٥ أقسام',['طالب تمريض','طالب مساحة وخرائط','إدارة الأعمال ونظم المعلومات','قضايا جوية','تبريد وتكييف']]
+  ];
+  function stageCur(){
+    for(var i = 0; i < STG2.length; i++){ if(STG2[i][0] === S.stage) return STG2[i]; }
+    return null;
+  }
+  function paintStage(){
+    var wrap = document.getElementById('subwrap'); if(!wrap) return;
+    var cur = stageCur(), subs = cur && cur[2];
+    wrap.innerHTML = subs
+      ? '<div class="subq"><b>اختار ' + cur[0] + '</b>' +
+          '<button class="sback" data-act="stageBack">رجوع</button></div>' +
+        '<div class="subgrid">' + subs.map(function(s){
+          return '<button class="subb' + (S.stageSub === s ? ' on' : '') + '" data-act="stageSub" data-v="' + s + '">' + s + '</button>';
+        }).join('') + '</div>'
+      : '';
+    var cta = document.getElementById('stageCta');
+    if(cta) cta.disabled = !(S.stage && (!subs || S.stageSub));
+    var g = document.querySelector('.stages');
+    if(g) Array.prototype.forEach.call(g.children, function(b){
+      b.classList.toggle('on', b.getAttribute('data-v') === S.stage);
+    });
+  }
   VIEW.stage = function(){
-    var ST = [
-      ['معادلة','ثانوية عامة قديمة'], ['دبلوم معادلة','دبلوم + معادلة'],
-      ['معهد','معاهد فنية وصحية'], ['طالب الأكاديمية','داخل الأكاديمية'],
-      ['أزهري','الثانوية الأزهرية'], ['جامعي','كليات ومعاهد عليا'],
-      ['ثانوي','١ / ٢ / ٣ ثانوي'], ['إعدادي','١ / ٢ / ٣ إعدادي'],
-      ['ابتدائي','من ١ لـ ٦ ابتدائي'], ['خريج','بعد التخرج']
-    ];
     return shell(
       backBtn('otp') + steps(2) +
       '<h2 class="title">مرحلتك الدراسية</h2>' +
       '<p class="sub">على أساسها بنعرضلك الكورسات والمحاضرين المناسبين ليك.</p>' +
-      '<div class="stages grid">' + ST.map(function(s){
+      '<div class="stages grid">' + STG2.map(function(s){
         return '<button class="stg' + (S.stage === s[0] ? ' on' : '') + '" data-act="stage" data-v="' + s[0] + '"><b>' + s[0] + '</b><small>' + s[1] + '</small></button>';
       }).join('') + '</div>' +
-      '<button class="btn primary" data-act="stageNext">يلا نبدأ</button>'
+      '<div id="subwrap"></div>' +
+      '<button class="btn primary" id="stageCta" data-act="stageNext"' + (S.stage && (!stageCur() || !stageCur()[2] || S.stageSub) ? '' : ' disabled') + '>يلا نبدأ</button>'
     );
   };
 
@@ -802,8 +826,15 @@
     },
     typeGo: function(v){ S.type = v; go('account'); },
     typeStep: function(d){ var O = ['student','parent','teacher']; var i = O.indexOf(S.type); if(i < 0) i = 0; S.type = O[(i + (d > 0 ? 1 : 2)) % 3]; render(); },
-    stage: function(v){ S.stage = v; render(); },
-    stageNext: function(){ if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; } enterPlatform(); },
+    stage: function(v){ S.stage = v; S.stageSub = ''; paintStage(); },
+    stageSub: function(v){ S.stageSub = v; paintStage(); },
+    stageBack: function(){ S.stage = ''; S.stageSub = ''; render(); },
+    stageNext: function(){
+      if(!S.stage){ toast('اختار مرحلتك الدراسية'); return; }
+      var cur = stageCur();
+      if(cur && cur[2] && !S.stageSub){ toast('اختار ' + cur[0] + ' الأول'); return; }
+      enterPlatform();
+    },
     finish: function(){ enterPlatform(); }
   };
 
